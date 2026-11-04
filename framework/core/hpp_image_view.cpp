@@ -16,7 +16,6 @@
  */
 
 #include "core/hpp_image_view.h"
-#include "common/hpp_vk_common.h"
 #include "core/device.h"
 #include "core/hpp_image.h"
 #include <vulkan/vulkan_format_traits.hpp>
