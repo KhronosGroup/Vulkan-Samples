@@ -29,4 +29,9 @@ add_sample_with_tags(
     "multi_draw_indirect/glsl/cull.comp"
     "multi_draw_indirect/glsl/cull_address.comp"
     "multi_draw_indirect/glsl/multi_draw_indirect.vert"
-    "multi_draw_indirect/glsl/multi_draw_indirect.frag")
+    "multi_draw_indirect/glsl/multi_draw_indirect.frag"
+    SHADER_FILES_SLANG
+    "multi_draw_indirect/slang/cull.comp.slang"
+    "multi_draw_indirect/slang/cull_address.comp.slang"
+    "multi_draw_indirect/slang/multi_draw_indirect.vert.slang"
+    "multi_draw_indirect/slang/multi_draw_indirect.frag.slang")
