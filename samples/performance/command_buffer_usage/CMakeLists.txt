@@ -27,4 +27,7 @@ add_sample(
     DESCRIPTION "Primary and secondary command buffers, allocation and recycling."
     SHADER_FILES_GLSL
         "base/glsl/base.vert"
-        "base/glsl/base.frag")
+        "base/glsl/base.frag"
+    SHADER_FILES_SLANG
+        "base/slang/base.vert.slang"
+        "base/slang/base.frag.slang")

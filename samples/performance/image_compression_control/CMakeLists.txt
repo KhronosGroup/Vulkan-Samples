@@ -27,4 +27,7 @@ add_sample(
     DESCRIPTION "Save memory footprint and bandwidth with visually lossless compression"
     SHADER_FILES_GLSL
         "postprocessing/glsl/postprocessing.vert"
-        "postprocessing/glsl/chromatic_aberration.frag")
+        "postprocessing/glsl/chromatic_aberration.frag"
+    SHADER_FILES_SLANG
+        "postprocessing/slang/postprocessing.vert.slang"
+        "postprocessing/slang/chromatic_aberration.frag.slang")

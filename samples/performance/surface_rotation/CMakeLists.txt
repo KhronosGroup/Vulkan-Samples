@@ -27,4 +27,7 @@ add_sample(
     DESCRIPTION "The benefits of pre rotating your scene."
     SHADER_FILES_GLSL
         "base/glsl/base.vert"
-        "base/glsl/base.frag")
+        "base/glsl/base.frag"
+    SHADER_FILES_SLANG
+        "base/slang/base.vert.slang"
+        "base/slang/base.frag.slang")

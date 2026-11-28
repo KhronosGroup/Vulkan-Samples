@@ -30,4 +30,6 @@ add_sample(
         "base/glsl/base.frag"
     GLSLC_ADDITIONAL_ARGUMENTS
         "-I .."
-    )
+    SHADER_FILES_SLANG
+        "base/slang/base.vert.slang"
+        "base/slang/base.frag.slang")
