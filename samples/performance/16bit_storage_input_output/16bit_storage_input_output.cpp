@@ -192,11 +192,20 @@ void KHR16BitStorageInputOutputSample::request_device_extensions(std::unordered_
 	requested_extensions[VK_KHR_16BIT_STORAGE_EXTENSION_NAME] = vkb::RequestMode::Optional;
 	// 16-bit storage depends on this extension as well.
 	requested_extensions[VK_KHR_STORAGE_BUFFER_STORAGE_CLASS_EXTENSION_NAME] = vkb::RequestMode::Optional;
+	if (get_shading_language() == vkb::ShadingLanguage::SLANG)
+	{
+		requested_extensions[VK_KHR_SHADER_FLOAT16_INT8_EXTENSION_NAME] = vkb::RequestMode::Optional;
+	}
 }
 
 void KHR16BitStorageInputOutputSample::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
 {
 	REQUEST_REQUIRED_FEATURE(gpu, VkPhysicalDevice16BitStorageFeatures, storageInputOutput16);
+	supports_16bit_storage = true;
+	if (get_shading_language() == vkb::ShadingLanguage::SLANG)
+	{
+		supports_16bit_storage = REQUEST_OPTIONAL_FEATURE(gpu, VkPhysicalDeviceFloat16Int8FeaturesKHR, shaderFloat16);
+	}
 }
 
 void KHR16BitStorageInputOutputSample::update(float delta_time)
@@ -228,7 +237,7 @@ void KHR16BitStorageInputOutputSample::draw_gui()
 	}
 	else
 	{
-		label = "Enable 16-bit InputOutput (noop - unsupported by device)";
+		label = "Enable 16-bit InputOutput (noop - shaderFloat16 unsupported by device)";
 	}
 
 	get_gui().show_options_window(

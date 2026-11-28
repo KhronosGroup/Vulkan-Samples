@@ -31,4 +31,9 @@ add_sample_with_tags(
                 "16bit_storage_input_output/glsl/16bit_storage_input_output_enabled.vert"
                 "16bit_storage_input_output/glsl/16bit_storage_input_output_enabled.frag"
                 "16bit_storage_input_output/glsl/16bit_storage_input_output_disabled.vert"
-                "16bit_storage_input_output/glsl/16bit_storage_input_output_disabled.frag")
+                "16bit_storage_input_output/glsl/16bit_storage_input_output_disabled.frag"
+        SHADER_FILES_SLANG
+                "16bit_storage_input_output/slang/16bit_storage_input_output_enabled.vert.slang"
+                "16bit_storage_input_output/slang/16bit_storage_input_output_enabled.frag.slang"
+                "16bit_storage_input_output/slang/16bit_storage_input_output_disabled.vert.slang"
+                "16bit_storage_input_output/slang/16bit_storage_input_output_disabled.frag.slang")

@@ -60,7 +60,10 @@ There's two aspects to 16-bit support, storage and arithmetic.
 
 With storage support, the main goal is to reduce bandwidth and memory requirements.
 With 16-bit arithmetic, we will be able to improve arithmetic throughput.
-This sample focuses on storage only, so the sample takes care not to enable any 16-bit arithmetic features.
+This sample focuses on storage only, and the GLSL shaders do not require 16-bit arithmetic features.
+The Slang compiler currently emits the SPIR-V `Float16` capability for the 16-bit interfaces, so the Slang variant also requires `shaderFloat16`.
+If that feature is unavailable, the Slang variant remains in 32-bit mode.
+The shader calculations still use 32-bit arithmetic.
 
 If a device only supports 16-bit storage, but not arithmetic, we need to be somewhat careful when writing shaders.
 

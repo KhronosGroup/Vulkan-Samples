@@ -31,4 +31,10 @@ add_sample_with_tags(
         "16bit_arithmetic/glsl/compute_buffer.comp"
         "16bit_arithmetic/glsl/compute_buffer_fp16.comp"
         "16bit_arithmetic/glsl/compute_buffer_fp16_fallback.comp"
+    SHADER_FILES_SLANG
+        "16bit_arithmetic/slang/visualize.vert.slang"
+        "16bit_arithmetic/slang/visualize.frag.slang"
+        "16bit_arithmetic/slang/compute_buffer.comp.slang"
+        "16bit_arithmetic/slang/compute_buffer_fp16.comp.slang"
+        "16bit_arithmetic/slang/compute_buffer_fp16_fallback.comp.slang"
     )
