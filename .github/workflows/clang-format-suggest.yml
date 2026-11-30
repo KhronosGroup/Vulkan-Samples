@@ -1,0 +1,48 @@
+name: Clang Format Suggestions
+
+# Runs after "Quality Checks" and turns a failed Clang Format Check into review suggestions
+# the pull request author can apply with one click. It uses workflow_run so it has a token
+# that can comment on pull requests from forks. It therefore never checks out or executes
+# pull request code: the patch artifact is parsed as text and only sent to the GitHub API.
+
+on:
+  workflow_run:
+    workflows: ["Quality Checks"]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  suggest:
+    name: Suggest clang-format fixes
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure'
+    steps:
+      # Default branch only, never the pull request.
+      - uses: actions/checkout@v4
+      - name: Download patch
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: clang-format-fix
+          path: clang-format-fix
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Post suggestions
+        if: steps.download.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # The artifact is untrusted: accept only a plain number, and only if that pull
+          # request is open and its head is the commit this run tested.
+          PR_NUMBER="$(head -c 20 clang-format-fix/pr-number | tr -cd '0-9')"
+          if [ -z "$PR_NUMBER" ]; then echo "No pull request number"; exit 0; fi
+          PR_HEAD="$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq 'select(.state == "open") | .head.sha')"
+          if [ "$PR_HEAD" != "$HEAD_SHA" ]; then echo "Pull request moved on or does not match, skipping"; exit 0; fi
+          export PR_NUMBER
+          python3 .github/scripts/clang_format_suggest.py clang-format-fix/clang-format.patch
