@@ -370,7 +370,7 @@ vk::Format select_blendable_format(vk::PhysicalDevice             physical_devic
 	for (auto const &format : format_priority_list)
 	{
 		vk::FormatProperties properties = physical_device.getFormatProperties(format);
-		if (properties.optimalTilingFeatures & vk::FormatFeatureFlagBits::eColorAttachment)
+		if (properties.optimalTilingFeatures & vk::FormatFeatureFlagBits::eColorAttachmentBlend)
 		{
 			return format;
 		}

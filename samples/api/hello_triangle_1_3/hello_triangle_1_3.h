@@ -171,7 +171,7 @@ class HelloTriangleV13 : public vkb::Application
 	VkSurfaceFormatKHR select_surface_format(
 	    VkPhysicalDevice             gpu,
 	    VkSurfaceKHR                 surface,
-	    std::vector<VkFormat> const &format_priority_list = {VK_FORMAT_R8G8B8A8_UNORM, VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_R5G6B5_UNORM_PACK16});
+	    std::vector<VkFormat> const &format_priority_list = {VK_FORMAT_R8G8B8A8_SRGB, VK_FORMAT_B8G8R8A8_SRGB, VK_FORMAT_A8B8G8R8_SRGB_PACK32});
 
   private:
 	Context context;
