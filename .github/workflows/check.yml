@@ -71,6 +71,22 @@ jobs:
         run: |
           echo "changes=$(echo $(git diff -U0 --no-color $TARGET_BRANCH | python3 -m clang_format.clang_format_diff -p1 -v -sort-include))" >> $GITHUB_OUTPUT
           echo "$(echo $(git diff -U0 --no-color $TARGET_BRANCH | python3 -m clang_format.clang_format_diff -p1 -v -sort-include))" >> clang-issues.diff
+      - name: Create formatting patch
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir clang-format-fix
+          git diff -U0 --no-color $TARGET_BRANCH | python3 -m clang_format.clang_format_diff -p1 -sort-include -i
+          git diff -U0 --no-color > clang-format-fix/clang-format.patch
+          echo "${{ github.event.pull_request.number }}" > clang-format-fix/pr-number
+      - name: Upload formatting patch
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-format-fix
+          path: clang-format-fix
+          retention-days: 3
       - name: Count Diff Lines
         continue-on-error: true
         id: count-diff
