@@ -96,3 +96,6 @@ if (IOS)
             "-framework IOSurface"
             )
 endif ()
+
+set_target_properties(apps PROPERTIES FOLDER "components")
+

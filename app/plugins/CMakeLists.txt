@@ -104,3 +104,5 @@ set_target_properties(plugins PROPERTIES POSITION_INDEPENDENT_CODE ON)        # 
 if(VKB_USE_PCH)
     target_precompile_headers(plugins REUSE_FROM framework)
 endif()
+
+set_target_properties(plugins PROPERTIES FOLDER "components")
