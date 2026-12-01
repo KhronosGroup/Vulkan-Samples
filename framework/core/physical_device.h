@@ -58,8 +58,8 @@ class PhysicalDevice
 	                                                                     vk::PhysicalDeviceMemoryProperties,
 	                                                                     VkPhysicalDeviceMemoryProperties>::type;
 	using PhysicalDevicePropertiesType       = typename std::conditional<bindingType == vkb::BindingType::Cpp,
-                                                                   vk::PhysicalDeviceProperties,
-                                                                   VkPhysicalDeviceProperties>::type;
+	                                                                     vk::PhysicalDeviceProperties,
+	                                                                     VkPhysicalDeviceProperties>::type;
 	using PhysicalDeviceType =
 	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDevice, VkPhysicalDevice>::type;
 	using QueueFamilyPropertiesType = typename std::

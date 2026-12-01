@@ -176,8 +176,8 @@ class Device : public vkb::core::VulkanResource<
 	                                                                 bool              free = true,
 	                                                                 vk::Semaphore     signal_semaphore = nullptr) const;
 	vkb::core::HPPQueue const &get_queue_by_flags_impl(vk::QueueFlags queue_flags, uint32_t queue_index) const;
-	void                       init(std::unordered_map<std::string, vkb::RequestMode> const      &requested_extensions,
-	                                std::function<void(vkb::core::PhysicalDevice<bindingType> &)> request_gpu_features);
+	void init(std::unordered_map<std::string, vkb::RequestMode> const      &requested_extensions,
+	          std::function<void(vkb::core::PhysicalDevice<bindingType> &)> request_gpu_features);
 
   private:
 	std::unique_ptr<vkb::core::CommandPoolCpp>    command_pool;

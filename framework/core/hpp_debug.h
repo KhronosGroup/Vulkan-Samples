@@ -178,8 +178,8 @@ class HPPScopedDebugLabel final
 };
 
 #if defined(VKB_DEBUG) || defined(VKB_VALIDATION_LAYERS)
-inline VKAPI_ATTR vk::Bool32 VKAPI_CALL
-                  debug_utils_messenger_callback(vk::DebugUtilsMessageSeverityFlagBitsEXT      message_severity,
+inline VKAPI_ATTR vk::Bool32
+    VKAPI_CALL    debug_utils_messenger_callback(vk::DebugUtilsMessageSeverityFlagBitsEXT      message_severity,
                                                  vk::DebugUtilsMessageTypeFlagsEXT             message_type,
                                                  vk::DebugUtilsMessengerCallbackDataEXT const *callback_data,
                                                  void                                         *user_data)
