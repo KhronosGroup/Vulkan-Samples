@@ -108,7 +108,7 @@ class PhysicalDevice
 	PhysicalDeviceFeaturesType               &get_mutable_requested_features();
 	PhysicalDevicePropertiesType const       &get_properties() const;
 	uint32_t                                  get_queue_family_performance_query_passes(
-	    QueryPoolPerformanceCreateInfoKHRType const *perf_query_create_info) const;
+	                                     QueryPoolPerformanceCreateInfoKHRType const *perf_query_create_info) const;
 	std::vector<QueueFamilyPropertiesType> const &get_queue_family_properties() const;
 	PhysicalDeviceFeaturesType const             &get_requested_features() const;
 	PhysicalDeviceFeaturesType const             &get_supported_features() const;
