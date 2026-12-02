@@ -188,14 +188,14 @@ void FragmentShadingRateDynamic::create_shading_rate_attachment()
 			// Flush it below to release the command buffer and fence after completion.
 			auto                          transition_cmd = get_device().create_command_buffer(VK_COMMAND_BUFFER_LEVEL_PRIMARY, true);
 			const VkImageSubresourceRange range{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
-			vkb::image_layout_transition(transition_cmd, shading_rate_image_compute->get_handle(),
-			                             VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
-			                             0, 0,
-			                             VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, range);
-			vkb::image_layout_transition(transition_cmd, frequency_content_image->get_handle(),
-			                             VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
-			                             0, 0,
-			                             VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, range);
+			vkb::common::image_layout_transition(transition_cmd, shading_rate_image_compute->get_handle(),
+			                                     VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+			                                     0, 0,
+			                                     VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, range);
+			vkb::common::image_layout_transition(transition_cmd, frequency_content_image->get_handle(),
+			                                     VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+			                                     0, 0,
+			                                     VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, range);
 			get_device().flush_command_buffer(transition_cmd, queue);
 		}
 	}
@@ -696,7 +696,7 @@ void FragmentShadingRateDynamic::setup_descriptor_sets()
 		                                                &frequency_descriptor),
 		        vkb::initializers::write_descriptor_set(descriptor_set, VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 4,
 		                                                &shading_image),
-		    };
+		};
 		vkUpdateDescriptorSets(get_device().get_handle(), static_cast<uint32_t>(write_descriptor_sets.size()),
 		                       write_descriptor_sets.data(), 0, nullptr);
 	}
