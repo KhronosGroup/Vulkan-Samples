@@ -72,11 +72,12 @@ The link:https://github.com/arm/neural-graphics-model-gym[Neural Graphics Model 
 
 == VGF Loading
 
-Firstly, we load the binary file into memory:
+Firstly, we load the binary file into memory, reading it from the app-specific external files directory on Android.
 
 [source,cpp,options="nowrap"]
 ----
-std::vector<uint8_t> vgf_buffer = vkb::filesystem::get()->read_file_binary(vgf_file_path);
+auto fs         = vkb::filesystem::get();
+auto vgf_buffer = fs->read_file_binary(fs->external_storage_directory() / vgf_file_path);
 ----
 
 We then decode the headers and validate them:
