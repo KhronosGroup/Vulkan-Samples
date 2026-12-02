@@ -269,7 +269,7 @@ HPPSwapchain::HPPSwapchain(HPPSwapchain &old_swapchain, const vk::Extent2D &exte
 
 HPPSwapchain::HPPSwapchain(HPPSwapchain &old_swapchain, const uint32_t image_count) :
     HPPSwapchain{old_swapchain,
-                old_swapchain.device,
+                 old_swapchain.device,
                  old_swapchain.surface,
                  old_swapchain.properties.present_mode,
                  old_swapchain.present_mode_priority_list,

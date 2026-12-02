@@ -696,7 +696,7 @@ void FragmentShadingRateDynamic::setup_descriptor_sets()
 		                                                &frequency_descriptor),
 		        vkb::initializers::write_descriptor_set(descriptor_set, VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 4,
 		                                                &shading_image),
-		};
+		    };
 		vkUpdateDescriptorSets(get_device().get_handle(), static_cast<uint32_t>(write_descriptor_sets.size()),
 		                       write_descriptor_sets.data(), 0, nullptr);
 	}
