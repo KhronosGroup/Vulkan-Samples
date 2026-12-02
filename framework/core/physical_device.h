@@ -41,28 +41,38 @@ template <vkb::BindingType bindingType>
 class PhysicalDevice
 {
   public:
-	using Bool32Type              = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::Bool32, VkBool32>::type;
-	using DeviceCreateInfoType    = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::DeviceCreateInfo, VkDeviceCreateInfo>::type;
-	using FormatPropertiesType    = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::FormatProperties, VkFormatProperties>::type;
-	using FormatType              = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::Format, VkFormat>::type;
-	using MemoryPropertyFlagsType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::MemoryPropertyFlags, VkMemoryPropertyFlags>::type;
-	using PerformanceCounterDescriptionKHRType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PerformanceCounterDescriptionKHR, VkPerformanceCounterDescriptionKHR>::type;
-	using PerformanceCounterKHRType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PerformanceCounterKHR, VkPerformanceCounterKHR>::type;
-	using PhysicalDeviceFeaturesType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDeviceFeatures, VkPhysicalDeviceFeatures>::type;
-	using PhysicalDeviceMemoryPropertiesType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDeviceMemoryProperties, VkPhysicalDeviceMemoryProperties>::type;
-	using PhysicalDevicePropertiesType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDeviceProperties, VkPhysicalDeviceProperties>::type;
-	using PhysicalDeviceType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDevice, VkPhysicalDevice>::type;
-	using QueueFamilyPropertiesType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::QueueFamilyProperties, VkQueueFamilyProperties>::type;
-	using QueryPoolPerformanceCreateInfoKHRType =
-	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::QueryPoolPerformanceCreateInfoKHR, VkQueryPoolPerformanceCreateInfoKHR>::type;
-	using StructureTypeType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::StructureType, VkStructureType>::type;
-	using SurfaceKHRType    = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::SurfaceKHR, VkSurfaceKHR>::type;
+	using Bool32Type = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using DeviceCreateInfoType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::DeviceCreateInfo, VkDeviceCreateInfo>::type;
+	using FormatPropertiesType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::FormatProperties, VkFormatProperties>::type;
+	using FormatType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::Format, VkFormat>::type;
+	using MemoryPropertyFlagsType = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vk::MemoryPropertyFlags, VkMemoryPropertyFlags>::type;
+	using PerformanceCounterDescriptionKHRType = typename std::conditional<bindingType == vkb::BindingType::Cpp,
+	                                                                       vk::PerformanceCounterDescriptionKHR,
+	                                                                       VkPerformanceCounterDescriptionKHR>::type;
+	using PerformanceCounterKHRType            = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vk::PerformanceCounterKHR, VkPerformanceCounterKHR>::type;
+	using PhysicalDeviceFeaturesType = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDeviceFeatures, VkPhysicalDeviceFeatures>::type;
+	using PhysicalDeviceMemoryPropertiesType = typename std::conditional<bindingType == vkb::BindingType::Cpp,
+	                                                                     vk::PhysicalDeviceMemoryProperties,
+	                                                                     VkPhysicalDeviceMemoryProperties>::type;
+	using PhysicalDevicePropertiesType       = typename std::conditional<bindingType == vkb::BindingType::Cpp,
+	                                                                     vk::PhysicalDeviceProperties,
+	                                                                     VkPhysicalDeviceProperties>::type;
+	using PhysicalDeviceType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::PhysicalDevice, VkPhysicalDevice>::type;
+	using QueueFamilyPropertiesType = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vk::QueueFamilyProperties, VkQueueFamilyProperties>::type;
+	using QueryPoolPerformanceCreateInfoKHRType = typename std::conditional<bindingType == vkb::BindingType::Cpp,
+	                                                                        vk::QueryPoolPerformanceCreateInfoKHR,
+	                                                                        VkQueryPoolPerformanceCreateInfoKHR>::type;
+	using StructureTypeType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::StructureType, VkStructureType>::type;
+	using SurfaceKHRType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::SurfaceKHR, VkSurfaceKHR>::type;
 
   public:
 	PhysicalDevice(vkb::core::Instance<bindingType> &instance, PhysicalDeviceType physical_device);
@@ -88,14 +98,17 @@ class PhysicalDevice
 	template <typename T>
 	T get_extension_features() const;
 
-	FormatPropertiesType                          get_format_properties(FormatType format) const;
-	PhysicalDeviceType                            get_handle() const;
-	vkb::core::Instance<bindingType>             &get_instance() const;
-	PhysicalDeviceMemoryPropertiesType const     &get_memory_properties() const;
-	uint32_t                                      get_memory_type(uint32_t bits, MemoryPropertyFlagsType properties, Bool32Type *memory_type_found = nullptr) const;
-	PhysicalDeviceFeaturesType                   &get_mutable_requested_features();
-	PhysicalDevicePropertiesType const           &get_properties() const;
-	uint32_t                                      get_queue_family_performance_query_passes(QueryPoolPerformanceCreateInfoKHRType const *perf_query_create_info) const;
+	FormatPropertiesType                      get_format_properties(FormatType format) const;
+	PhysicalDeviceType                        get_handle() const;
+	vkb::core::Instance<bindingType>         &get_instance() const;
+	PhysicalDeviceMemoryPropertiesType const &get_memory_properties() const;
+	uint32_t                                  get_memory_type(uint32_t                bits,
+	                                                          MemoryPropertyFlagsType properties,
+	                                                          Bool32Type             *memory_type_found = nullptr) const;
+	PhysicalDeviceFeaturesType               &get_mutable_requested_features();
+	PhysicalDevicePropertiesType const       &get_properties() const;
+	uint32_t                                  get_queue_family_performance_query_passes(
+	    QueryPoolPerformanceCreateInfoKHRType const *perf_query_create_info) const;
 	std::vector<QueueFamilyPropertiesType> const &get_queue_family_properties() const;
 	PhysicalDeviceFeaturesType const             &get_requested_features() const;
 	PhysicalDeviceFeaturesType const             &get_supported_features() const;
@@ -146,7 +159,9 @@ class PhysicalDevice
   private:
 	template <typename FeatureType>
 	FeatureType get_extension_features_impl() const;
-	uint32_t    get_memory_type_impl(uint32_t bits, vk::MemoryPropertyFlags properties, vk::Bool32 *memory_type_found = nullptr) const;
+	uint32_t    get_memory_type_impl(uint32_t                bits,
+	                                 vk::MemoryPropertyFlags properties,
+	                                 vk::Bool32             *memory_type_found = nullptr) const;
 	void        init();
 
   private:
@@ -157,25 +172,30 @@ class PhysicalDevice
 	vk::PhysicalDeviceMemoryProperties     memory_properties;              // The GPU memory properties
 	vk::PhysicalDeviceProperties           properties;                     // The GPU properties
 	std::vector<vk::QueueFamilyProperties> queue_family_properties;        // The GPU queue family properties
-	vk::PhysicalDeviceFeatures             requested_features;             // The features that will be requested to be enabled in the logical device
-	vk::PhysicalDeviceFeatures             supported_features;             // The features that this GPU supports
+	vk::PhysicalDeviceFeatures
+	    requested_features;        // The features that will be requested to be enabled in the logical device
+	vk::PhysicalDeviceFeatures supported_features;        // The features that this GPU supports
 };
 
 using PhysicalDeviceC   = PhysicalDevice<vkb::BindingType::C>;
 using PhysicalDeviceCpp = PhysicalDevice<vkb::BindingType::Cpp>;
 
-#define ENABLE_OPTIONAL_FEATURE(gpu, scb, Feature, flag) gpu.enable_optional_feature<Feature>(scb, &Feature::flag, #Feature, #flag)
-#define ENABLE_REQUIRED_FEATURE(gpu, scb, Feature, flag) gpu.enable_required_feature<Feature>(scb, &Feature::flag, #Feature, #flag)
+#define ENABLE_OPTIONAL_FEATURE(gpu, scb, Feature, flag) \
+	gpu.enable_optional_feature<Feature>(scb, &Feature::flag, #Feature, #flag)
+#define ENABLE_REQUIRED_FEATURE(gpu, scb, Feature, flag) \
+	gpu.enable_required_feature<Feature>(scb, &Feature::flag, #Feature, #flag)
 
 template <>
-inline PhysicalDevice<vkb::BindingType::C>::PhysicalDevice(vkb::core::InstanceC &instance, VkPhysicalDevice physical_device) :
+inline PhysicalDevice<vkb::BindingType::C>::PhysicalDevice(vkb::core::InstanceC &instance,
+                                                           VkPhysicalDevice      physical_device) :
     instance{reinterpret_cast<vkb::core::InstanceCpp &>(instance)}, handle{physical_device}
 {
 	init();
 }
 
 template <>
-inline PhysicalDevice<vkb::BindingType::Cpp>::PhysicalDevice(vkb::core::InstanceCpp &instance, vk::PhysicalDevice physical_device) :
+inline PhysicalDevice<vkb::BindingType::Cpp>::PhysicalDevice(vkb::core::InstanceCpp &instance,
+                                                             vk::PhysicalDevice      physical_device) :
     instance{instance}, handle{physical_device}
 {
 	init();
@@ -269,7 +289,8 @@ inline FeatureType PhysicalDevice<bindingType>::get_extension_features_impl() co
 	// We cannot request extension features if the physical device properties 2 instance extension isn't enabled
 	if (!instance.is_extension_enabled(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME))
 	{
-		throw std::runtime_error("Couldn't request feature from device as " + std::string(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME) +
+		throw std::runtime_error("Couldn't request feature from device as " +
+		                         std::string(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME) +
 		                         " isn't enabled!");
 	}
 
@@ -278,7 +299,8 @@ inline FeatureType PhysicalDevice<bindingType>::get_extension_features_impl() co
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::FormatPropertiesType PhysicalDevice<bindingType>::get_format_properties(FormatType format) const
+inline typename PhysicalDevice<bindingType>::FormatPropertiesType
+    PhysicalDevice<bindingType>::get_format_properties(FormatType format) const
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -310,13 +332,16 @@ inline vkb::core::Instance<bindingType> &PhysicalDevice<bindingType>::get_instan
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::PhysicalDeviceMemoryPropertiesType const &PhysicalDevice<bindingType>::get_memory_properties() const
+inline typename PhysicalDevice<bindingType>::PhysicalDeviceMemoryPropertiesType const &
+    PhysicalDevice<bindingType>::get_memory_properties() const
 {
 	return memory_properties;
 }
 
 template <vkb::BindingType bindingType>
-inline uint32_t PhysicalDevice<bindingType>::get_memory_type(uint32_t bits, MemoryPropertyFlagsType properties, Bool32Type *memory_type_found) const
+inline uint32_t PhysicalDevice<bindingType>::get_memory_type(uint32_t                bits,
+                                                             MemoryPropertyFlagsType properties,
+                                                             Bool32Type             *memory_type_found) const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -324,12 +349,15 @@ inline uint32_t PhysicalDevice<bindingType>::get_memory_type(uint32_t bits, Memo
 	}
 	else
 	{
-		return get_memory_type_impl(bits, static_cast<vk::MemoryPropertyFlags>(properties), reinterpret_cast<vk::Bool32 *>(memory_type_found));
+		return get_memory_type_impl(
+		    bits, static_cast<vk::MemoryPropertyFlags>(properties), reinterpret_cast<vk::Bool32 *>(memory_type_found));
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline uint32_t PhysicalDevice<bindingType>::get_memory_type_impl(uint32_t bits, vk::MemoryPropertyFlags properties, vk::Bool32 *memory_type_found) const
+inline uint32_t PhysicalDevice<bindingType>::get_memory_type_impl(uint32_t                bits,
+                                                                  vk::MemoryPropertyFlags properties,
+                                                                  vk::Bool32             *memory_type_found) const
 {
 	for (uint32_t i = 0; i < memory_properties.memoryTypeCount; i++)
 	{
@@ -359,20 +387,22 @@ inline uint32_t PhysicalDevice<bindingType>::get_memory_type_impl(uint32_t bits,
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::PhysicalDeviceFeaturesType &PhysicalDevice<bindingType>::get_mutable_requested_features()
+inline typename PhysicalDevice<bindingType>::PhysicalDeviceFeaturesType &
+    PhysicalDevice<bindingType>::get_mutable_requested_features()
 {
 	return requested_features;
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::PhysicalDevicePropertiesType const &PhysicalDevice<bindingType>::get_properties() const
+inline typename PhysicalDevice<bindingType>::PhysicalDevicePropertiesType const &
+    PhysicalDevice<bindingType>::get_properties() const
 {
 	return properties;
 }
 
 template <vkb::BindingType bindingType>
-uint32_t
-    PhysicalDevice<bindingType>::get_queue_family_performance_query_passes(QueryPoolPerformanceCreateInfoKHRType const *perf_query_create_info) const
+uint32_t PhysicalDevice<bindingType>::get_queue_family_performance_query_passes(
+    QueryPoolPerformanceCreateInfoKHRType const *perf_query_create_info) const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -380,12 +410,14 @@ uint32_t
 	}
 	else
 	{
-		return handle.getQueueFamilyPerformanceQueryPassesKHR(reinterpret_cast<vk::QueryPoolPerformanceCreateInfoKHR const &>(*perf_query_create_info));
+		return handle.getQueueFamilyPerformanceQueryPassesKHR(
+		    reinterpret_cast<vk::QueryPoolPerformanceCreateInfoKHR const &>(*perf_query_create_info));
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline std::vector<typename PhysicalDevice<bindingType>::QueueFamilyPropertiesType> const &PhysicalDevice<bindingType>::get_queue_family_properties() const
+inline std::vector<typename PhysicalDevice<bindingType>::QueueFamilyPropertiesType> const &
+    PhysicalDevice<bindingType>::get_queue_family_properties() const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -398,13 +430,15 @@ inline std::vector<typename PhysicalDevice<bindingType>::QueueFamilyPropertiesTy
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::PhysicalDeviceFeaturesType const &PhysicalDevice<bindingType>::get_requested_features() const
+inline typename PhysicalDevice<bindingType>::PhysicalDeviceFeaturesType const &
+    PhysicalDevice<bindingType>::get_requested_features() const
 {
 	return requested_features;
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::PhysicalDeviceFeaturesType const &PhysicalDevice<bindingType>::get_supported_features() const
+inline typename PhysicalDevice<bindingType>::PhysicalDeviceFeaturesType const &
+    PhysicalDevice<bindingType>::get_supported_features() const
 {
 	return supported_features;
 }
@@ -418,21 +452,25 @@ inline bool PhysicalDevice<bindingType>::has_high_priority_graphics_queue() cons
 template <vkb::BindingType bindingType>
 inline bool PhysicalDevice<bindingType>::is_extension_supported(const std::string &requested_extension) const
 {
-	return std::ranges::find_if(device_extensions,
-	                            [requested_extension](auto &device_extension) { return std::strcmp(device_extension.extensionName, requested_extension.c_str()) == 0; }) != device_extensions.end();
+	return std::ranges::find_if(device_extensions, [requested_extension](auto &device_extension) {
+		       return std::strcmp(device_extension.extensionName, requested_extension.c_str()) == 0;
+	       }) != device_extensions.end();
 }
 
 template <vkb::BindingType bindingType>
-inline typename PhysicalDevice<bindingType>::Bool32Type PhysicalDevice<bindingType>::is_present_supported(SurfaceKHRType surface,
-                                                                                                          uint32_t       queue_family_index) const
+inline typename PhysicalDevice<bindingType>::Bool32Type
+    PhysicalDevice<bindingType>::is_present_supported(SurfaceKHRType surface, uint32_t queue_family_index) const
 {
 	return surface ? handle.getSurfaceSupportKHR(queue_family_index, surface) : false;
 }
 
 template <vkb::BindingType bindingType>
 template <typename Feature>
-inline typename PhysicalDevice<bindingType>::Bool32Type
-    PhysicalDevice<bindingType>::enable_optional_feature(vkb::StructureChainBuilder<bindingType, DeviceCreateInfoType> &scb, Bool32Type Feature::*flag, std::string const &featureName, std::string const &flagName) const
+inline typename PhysicalDevice<bindingType>::Bool32Type PhysicalDevice<bindingType>::enable_optional_feature(
+    vkb::StructureChainBuilder<bindingType, DeviceCreateInfoType> &scb,
+    Bool32Type Feature::*flag,
+    std::string const   &featureName,
+    std::string const   &flagName) const
 {
 	Bool32Type supported = get_extension_features<Feature>().*flag;
 	if (supported)
@@ -448,8 +486,11 @@ inline typename PhysicalDevice<bindingType>::Bool32Type
 
 template <vkb::BindingType bindingType>
 template <typename Feature>
-inline void
-    PhysicalDevice<bindingType>::enable_required_feature(vkb::StructureChainBuilder<bindingType, DeviceCreateInfoType> &scb, Bool32Type Feature::*flag, std::string const &featureName, std::string const &flagName) const
+inline void PhysicalDevice<bindingType>::enable_required_feature(
+    vkb::StructureChainBuilder<bindingType, DeviceCreateInfoType> &scb,
+    Bool32Type Feature::*flag,
+    std::string const   &featureName,
+    std::string const   &flagName) const
 {
 	if (get_extension_features<Feature>().*flag)
 	{
@@ -457,7 +498,8 @@ inline void
 	}
 	else
 	{
-		throw std::runtime_error(std::string("Requested required feature <") + featureName + "::" + flagName + "> is not supported");
+		throw std::runtime_error(std::string("Requested required feature <") + featureName + "::" + flagName +
+		                         "> is not supported");
 	}
 }
 
