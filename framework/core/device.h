@@ -181,10 +181,10 @@ class Device : public vkb::core::VulkanResource<
 	                                                                 bool              free = true,
 	                                                                 vk::Semaphore     signal_semaphore = nullptr) const;
 	vkb::core::HPPQueue const &get_queue_by_flags_impl(vk::QueueFlags queue_flags, uint32_t queue_index) const;
-	void                       init(
-	    std::unordered_map<std::string, vkb::RequestMode> const                             &requested_extensions,
-	    std::function<void(vkb::core::PhysicalDevice<bindingType> &)>                        request_gpu_features,
-	    std::function<void(vkb::StructureChainBuilder<bindingType, DeviceCreateInfoType> &)> extend_device_create_info);
+	void                                   init(
+	                                      std::unordered_map<std::string, vkb::RequestMode> const                             &requested_extensions,
+	                                      std::function<void(vkb::core::PhysicalDevice<bindingType> &)>                        request_gpu_features,
+	                                      std::function<void(vkb::StructureChainBuilder<bindingType, DeviceCreateInfoType> &)> extend_device_create_info);
 
   private:
 	std::unique_ptr<vkb::core::CommandPoolCpp>    command_pool;
@@ -369,10 +369,10 @@ inline typename Device<bindingType>::CommandPoolType
 template <vkb::BindingType bindingType>
 inline std::pair<typename Device<bindingType>::ImageType, typename Device<bindingType>::DeviceMemoryType>
     Device<bindingType>::create_image(FormatType              format,
-	                                  Extent2DType const     &extent,
-	                                  uint32_t                mip_levels,
-	                                  ImageUsageFlagsType     usage,
-	                                  MemoryPropertyFlagsType properties) const
+                                      Extent2DType const     &extent,
+                                      uint32_t                mip_levels,
+                                      ImageUsageFlagsType     usage,
+                                      MemoryPropertyFlagsType properties) const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -382,11 +382,11 @@ inline std::pair<typename Device<bindingType>::ImageType, typename Device<bindin
 	{
 		return static_cast<std::pair<VkImage, VkDeviceMemory>>(
 		    create_image_impl(static_cast<vk::Device>(this->get_handle()),
-			                  static_cast<VkFormat>(format),
-			                  static_cast<VkExtent2D>(extent),
-			                  mip_levels,
-			                  static_cast<VkImageUsageFlags>(usage),
-			                  static_cast<VkMemoryPropertyFlags>(properties)));
+		                      static_cast<VkFormat>(format),
+		                      static_cast<VkExtent2D>(extent),
+		                      mip_levels,
+		                      static_cast<VkImageUsageFlags>(usage),
+		                      static_cast<VkMemoryPropertyFlags>(properties)));
 	}
 }
 
@@ -640,11 +640,11 @@ inline vk::CommandBuffer
 template <vkb::BindingType bindingType>
 inline std::pair<vk::Image, vk::DeviceMemory>
     Device<bindingType>::create_image_impl(vk::Device              device,
-	                                       vk::Format              format,
-	                                       vk::Extent2D const     &extent,
-	                                       uint32_t                mip_levels,
-	                                       vk::ImageUsageFlags     usage,
-	                                       vk::MemoryPropertyFlags properties) const
+                                           vk::Format              format,
+                                           vk::Extent2D const     &extent,
+                                           uint32_t                mip_levels,
+                                           vk::ImageUsageFlags     usage,
+                                           vk::MemoryPropertyFlags properties) const
 {
 	vk::ImageCreateInfo image_create_info{.imageType   = vk::ImageType::e2D,
 	                                      .format      = format,
@@ -717,7 +717,7 @@ vkb::core::HPPQueue const &Device<bindingType>::get_queue_by_flags_impl(vk::Queu
 		    assert(!queue.empty());
 		    vk::QueueFamilyProperties const &properties = queue[0].get_properties();
 		    return ((properties.queueFlags & required_queue_flags) == required_queue_flags) &&
-			       (queue_index < properties.queueCount);
+		           (queue_index < properties.queueCount);
 	    });
 
 	if (queueIt == queues.end())
