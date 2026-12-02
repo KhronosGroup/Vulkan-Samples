@@ -1,5 +1,5 @@
 /* Copyright (c) 2019-2026, Arm Limited and Contributors
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -82,7 +82,10 @@ ExitCode Platform::initialize(const std::vector<Plugin *> &plugins_)
 			auto [it, inserted] = command_map.insert(std::make_pair(command.first, plugin));
 			if (!inserted)
 			{
-				LOGE("Command \"{}\" from plugin \"{}\" is already listed for plugin \"{}\"!", command.first, plugin->get_name(), it->second->get_name());
+				LOGE("Command \"{}\" from plugin \"{}\" is already listed for plugin \"{}\"!",
+				     command.first,
+				     plugin->get_name(),
+				     it->second->get_name());
 			}
 		}
 		for (auto const &option : plugin->get_options())
@@ -90,7 +93,10 @@ ExitCode Platform::initialize(const std::vector<Plugin *> &plugins_)
 			auto [it, inserted] = option_map.insert(std::make_pair(option.first, plugin));
 			if (!inserted)
 			{
-				LOGE("Option \"{}\" from plugin \"{}\" is already listed for plugin \"{}\"!", option.first, plugin->get_name(), it->second->get_name());
+				LOGE("Option \"{}\" from plugin \"{}\" is already listed for plugin \"{}\"!",
+				     option.first,
+				     plugin->get_name(),
+				     it->second->get_name());
 			}
 		}
 	}
@@ -110,7 +116,9 @@ ExitCode Platform::initialize(const std::vector<Plugin *> &plugins_)
 	}
 	else
 	{
-		LOGE("Command \"{}\" advertised by plugin \"{}\" was not handled!", argumentDeque[0], commandIt->second->get_name());
+		LOGE("Command \"{}\" advertised by plugin \"{}\" was not handled!",
+		     argumentDeque[0],
+		     commandIt->second->get_name());
 		return ExitCode::Help;
 	}
 	// and then there are options only
@@ -133,7 +141,9 @@ ExitCode Platform::initialize(const std::vector<Plugin *> &plugins_)
 		}
 		else
 		{
-			LOGE("Option \"{}\" advertised by plugin \"{}\" was not handled!", argumentDeque[0], optionIt->second->get_name());
+			LOGE("Option \"{}\" advertised by plugin \"{}\" was not handled!",
+			     argumentDeque[0],
+			     optionIt->second->get_name());
 			return ExitCode::Help;
 		}
 	}
@@ -271,9 +281,7 @@ void Platform::update()
 			delta_time = simulation_frame_time;
 		}
 
-		active_app->update_overlay(delta_time, [=, this]() {
-			on_update_ui_overlay(*active_app->get_drawer());
-		});
+		active_app->update_overlay(delta_time, [=, this]() { on_update_ui_overlay(*active_app->get_drawer()); });
 		active_app->update(delta_time);
 
 		if (auto *app = dynamic_cast<VulkanSampleCpp *>(active_app.get()))
@@ -399,12 +407,15 @@ void Platform::set_focus(bool _focused)
 
 void Platform::set_window_properties(const Window::OptionalProperties &properties)
 {
-	window_properties.title         = properties.title.has_value() ? properties.title.value() : window_properties.title;
-	window_properties.mode          = properties.mode.has_value() ? properties.mode.value() : window_properties.mode;
-	window_properties.resizable     = properties.resizable.has_value() ? properties.resizable.value() : window_properties.resizable;
-	window_properties.vsync         = properties.vsync.has_value() ? properties.vsync.value() : window_properties.vsync;
-	window_properties.extent.width  = properties.extent.width.has_value() ? properties.extent.width.value() : window_properties.extent.width;
-	window_properties.extent.height = properties.extent.height.has_value() ? properties.extent.height.value() : window_properties.extent.height;
+	window_properties.title = properties.title.has_value() ? properties.title.value() : window_properties.title;
+	window_properties.mode  = properties.mode.has_value() ? properties.mode.value() : window_properties.mode;
+	window_properties.resizable =
+	    properties.resizable.has_value() ? properties.resizable.value() : window_properties.resizable;
+	window_properties.vsync = properties.vsync.has_value() ? properties.vsync.value() : window_properties.vsync;
+	window_properties.extent.width =
+	    properties.extent.width.has_value() ? properties.extent.width.value() : window_properties.extent.width;
+	window_properties.extent.height =
+	    properties.extent.height.has_value() ? properties.extent.height.value() : window_properties.extent.height;
 }
 
 std::string &Platform::get_last_error()
@@ -499,8 +510,7 @@ void Platform::input_event(const InputEvent &input_event)
 	{
 		const auto &key_event = static_cast<const KeyInputEvent &>(input_event);
 
-		if (key_event.get_code() == KeyCode::Back ||
-		    key_event.get_code() == KeyCode::Escape)
+		if (key_event.get_code() == KeyCode::Back || key_event.get_code() == KeyCode::Escape)
 		{
 			close();
 		}
@@ -509,7 +519,8 @@ void Platform::input_event(const InputEvent &input_event)
 
 void Platform::resize(uint32_t width, uint32_t height)
 {
-	auto extent = Window::Extent{std::max<uint32_t>(width, MIN_WINDOW_WIDTH), std::max<uint32_t>(height, MIN_WINDOW_HEIGHT)};
+	auto extent =
+	    Window::Extent{std::max<uint32_t>(width, MIN_WINDOW_WIDTH), std::max<uint32_t>(height, MIN_WINDOW_HEIGHT)};
 	if ((window) && (width > 0) && (height > 0))
 	{
 		auto actual_extent = window->resize(extent);

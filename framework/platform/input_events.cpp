@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2021, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -19,10 +19,8 @@
 
 namespace vkb
 {
-InputEvent::InputEvent(EventSource source) :
-    source{source}
-{
-}
+InputEvent::InputEvent(EventSource source) : source{source}
+{}
 
 EventSource InputEvent::get_source() const
 {
@@ -30,11 +28,8 @@ EventSource InputEvent::get_source() const
 }
 
 KeyInputEvent::KeyInputEvent(KeyCode code, KeyAction action) :
-    InputEvent{EventSource::Keyboard},
-    code{code},
-    action{action}
-{
-}
+    InputEvent{EventSource::Keyboard}, code{code}, action{action}
+{}
 
 KeyCode KeyInputEvent::get_code() const
 {
@@ -47,13 +42,8 @@ KeyAction KeyInputEvent::get_action() const
 }
 
 MouseButtonInputEvent::MouseButtonInputEvent(MouseButton button, MouseAction action, float pos_x, float pos_y) :
-    InputEvent{EventSource::Mouse},
-    button{button},
-    action{action},
-    pos_x{pos_x},
-    pos_y{pos_y}
-{
-}
+    InputEvent{EventSource::Mouse}, button{button}, action{action}, pos_x{pos_x}, pos_y{pos_y}
+{}
 
 MouseButton MouseButtonInputEvent::get_button() const
 {
@@ -75,15 +65,15 @@ float MouseButtonInputEvent::get_pos_y() const
 	return pos_y;
 }
 
-TouchInputEvent::TouchInputEvent(int32_t pointer_id, std::size_t touch_points, TouchAction action, float pos_x, float pos_y) :
+TouchInputEvent::TouchInputEvent(
+    int32_t pointer_id, std::size_t touch_points, TouchAction action, float pos_x, float pos_y) :
     InputEvent{EventSource::Touchscreen},
     action{action},
     pointer_id{pointer_id},
     touch_points{touch_points},
     pos_x{pos_x},
     pos_y{pos_y}
-{
-}
+{}
 
 TouchAction TouchInputEvent::get_action() const
 {
