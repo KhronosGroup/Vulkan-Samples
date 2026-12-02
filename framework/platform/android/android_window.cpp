@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -22,11 +22,8 @@
 namespace vkb
 {
 AndroidWindow::AndroidWindow(AndroidPlatform *platform, ANativeWindow *&window, const Window::Properties &properties) :
-    Window(properties),
-    handle{window},
-    platform{platform}
-{
-}
+    Window(properties), handle{window}, platform{platform}
+{}
 
 VkSurfaceKHR AndroidWindow::create_surface(vkb::core::InstanceC &instance)
 {
@@ -69,7 +66,8 @@ void AndroidWindow::close()
 
 float AndroidWindow::get_dpi_factor() const
 {
-	return AConfiguration_getDensity(platform->get_android_app()->config) / static_cast<float>(ACONFIGURATION_DENSITY_MEDIUM);
+	return AConfiguration_getDensity(platform->get_android_app()->config) /
+	       static_cast<float>(ACONFIGURATION_DENSITY_MEDIUM);
 }
 
 std::vector<const char *> AndroidWindow::get_required_surface_extensions() const
