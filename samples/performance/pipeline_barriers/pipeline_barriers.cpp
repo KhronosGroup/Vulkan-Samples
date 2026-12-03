@@ -35,7 +35,7 @@ PipelineBarriers::PipelineBarriers()
 {
 	auto &config = get_configuration();
 
-	config.insert<vkb::IntSetting>(0, reinterpret_cast<int &>(dependency_type), DependencyType::BOTTOM_TO_TOP);
+	config.insert<vkb::IntSetting>(0, reinterpret_cast<int &>(dependency_type), DependencyType::ALL_TO_ALL);
 	config.insert<vkb::IntSetting>(1, reinterpret_cast<int &>(dependency_type), DependencyType::FRAG_TO_VERT);
 	config.insert<vkb::IntSetting>(2, reinterpret_cast<int &>(dependency_type), DependencyType::FRAG_TO_FRAG);
 }
@@ -179,7 +179,7 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 	//
 	// The first set of barriers transitions images for the first render pass. Color images only need to be ready
 	// at COLOR_ATTACHMENT_OUTPUT time (while the depth image needs EARLY_FRAGMENT_TESTS | LATE_FRAGMENT_TESTS).
-	// More conservative barriers are shown, waiting for acquisition at either VERTEX_SHADER or even TOP_OF_PIPE.
+	// More conservative barriers are shown, waiting for acquisition at either VERTEX_SHADER or even ALL_COMMANDS.
 	//
 
 	auto &views = render_target.get_views();
@@ -194,10 +194,10 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 		switch (dependency_type)
 		{
-			case DependencyType::BOTTOM_TO_TOP:
-				memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
-				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
-				memory_barrier.dst_access_mask = 0;
+			case DependencyType::ALL_TO_ALL:
+				memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+				memory_barrier.dst_access_mask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
 				break;
 			case DependencyType::FRAG_TO_VERT:
 				memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
@@ -231,10 +231,10 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 		switch (dependency_type)
 		{
-			case DependencyType::BOTTOM_TO_TOP:
-				memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
-				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
-				memory_barrier.dst_access_mask = 0;
+			case DependencyType::ALL_TO_ALL:
+				memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+				memory_barrier.dst_access_mask = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 				break;
 			case DependencyType::FRAG_TO_VERT:
 				memory_barrier.dst_stage_mask = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT |
@@ -265,7 +265,7 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 	// to FRAGMENT_SHADER, as the images only need to be ready at fragment shading time for the second render pass.
 	//
 	// With an optimal set of barriers, tiled GPUs would be able to run vertex shading for the second render pass in parallel with
-	// fragment shading for the first render pass. Again, more conservative barriers are shown, waiting for VERTEX_SHADER or even TOP_OF_PIPE.
+	// fragment shading for the first render pass. Again, more conservative barriers are shown, waiting for VERTEX_SHADER or even ALL_COMMANDS.
 	// Those barriers will flush the GPU's pipeline, causing serialization between vertex and fragment work, potentially affecting performance.
 	//
 	for (size_t i = 1; i < render_target.get_views().size(); ++i)
@@ -303,11 +303,10 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 		switch (dependency_type)
 		{
-			case DependencyType::BOTTOM_TO_TOP:
-				barrier.src_stage_mask  = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
-				barrier.src_access_mask = 0;
-				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
-				barrier.dst_access_mask = 0;
+			case DependencyType::ALL_TO_ALL:
+				barrier.src_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+				barrier.dst_access_mask = VK_ACCESS_INPUT_ATTACHMENT_READ_BIT | load_access_mask;
 				break;
 			case DependencyType::FRAG_TO_VERT:
 				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT | load_stage_mask;
@@ -358,7 +357,7 @@ void PipelineBarriers::draw_gui()
 	get_gui().show_options_window(
 	    /* body = */ [this, portrait_mode]() {
 		    ImGui::Text("Pipeline barrier stages:");
-		    ImGui::RadioButton("Bottom to top", reinterpret_cast<int *>(&dependency_type), DependencyType::BOTTOM_TO_TOP);
+		    ImGui::RadioButton("All to all", reinterpret_cast<int *>(&dependency_type), DependencyType::ALL_TO_ALL);
 		    ImGui::SameLine();
 		    ImGui::RadioButton("Frag to vert", reinterpret_cast<int *>(&dependency_type), DependencyType::FRAG_TO_VERT);
 

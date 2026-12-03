@@ -42,7 +42,7 @@ class PipelineBarriers : public vkb::VulkanSampleC
   private:
 	enum DependencyType : int
 	{
-		BOTTOM_TO_TOP,
+		ALL_TO_ALL,
 		FRAG_TO_VERT,
 		FRAG_TO_FRAG
 	};
@@ -61,7 +61,7 @@ class PipelineBarriers : public vkb::VulkanSampleC
 
 	vkb::rendering::RenderPipelineC lighting_pipeline;
 
-	DependencyType dependency_type{DependencyType::BOTTOM_TO_TOP};
+	DependencyType dependency_type{DependencyType::ALL_TO_ALL};
 };
 
 std::unique_ptr<vkb::VulkanSampleC> create_pipeline_barriers();

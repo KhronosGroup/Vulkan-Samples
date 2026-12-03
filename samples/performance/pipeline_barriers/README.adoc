@@ -1,5 +1,5 @@
 ////
-- Copyright (c) 2019-2024, Arm Limited and Contributors
+- Copyright (c) 2019-2026, Arm Limited and Contributors
 -
 - SPDX-License-Identifier: Apache-2.0
 -
@@ -104,10 +104,12 @@ The sample sets up deferred rendering with two render passes and uses pipeline b
 Note that a deferred rendering implementation using subpasses might be more efficient overall;
 see xref:samples/performance/subpasses/README.adoc[the subpasses tutorial] for more detail.
 
-The base case is with the most conservative barrier (`BOTTOM_OF_PIPE_BIT` → `TOP_OF_PIPE_BIT`).
+The base case is with the most conservative barrier (`ALL_COMMANDS_BIT` → `ALL_COMMANDS_BIT`).
 As the graphs show, vertex and fragment work are serialized, as they never happen at the same time.
 
-image::./images/sample_bot_to_top.jpg[Sample - Bottom to Top]
+NOTE: `BOTTOM_OF_PIPE_BIT` → `TOP_OF_PIPE_BIT` is not a valid alternative, as it waits on no work and cannot make the G-buffer writes visible.
+
+image::./images/sample_bot_to_top.jpg[Sample - All to all]
 
 A second case is with a slightly more relaxed barrier (`COLOR_ATTACHMENT_OUTPUT_BIT` → `VERTEX_SHADER_BIT`).
 This is most commonly used by developers as a "default" barrier, to ensure that the image is available by vertex shading in the next render pass, in case it is needed.
