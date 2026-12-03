@@ -115,7 +115,7 @@ void MultiDrawIndirect::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
 
 	// Query whether the device supports buffer device addresses
 	m_supports_buffer_device =
-	    REQUEST_OPTIONAL_FEATURE(gpu, VkPhysicalDeviceVulkan12Features, bufferDeviceAddress);
+	    REQUEST_OPTIONAL_FEATURE(gpu, VkPhysicalDeviceBufferDeviceAddressFeatures, bufferDeviceAddress);
 
 	// This sample references 128 objects. We need to check whether this is supported by the device
 	VkPhysicalDeviceProperties physical_device_properties;
