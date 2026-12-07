@@ -1,5 +1,5 @@
 ////
-- Copyright (c) 2020-2023, Arm Limited and Contributors
+- Copyright (c) 2020-2026, Arm Limited and Contributors
 -
 - SPDX-License-Identifier: Apache-2.0
 -
@@ -28,6 +28,8 @@ endif::[]
 In the world of mobile GPUs, `mediump` has long been used as a critical optimization for performance and bandwidth.
 The desktop GPUs and APIs have not had much support for native 16-bit operations, but in recent architectures, this feature is becoming widespread, and FP16 in particular is becoming more common.
 In this sample, we demonstrate `VK_KHR_shader_float16_int8`, which adds standardized support for FP16 arithmetic (and INT8 arithmetic).
+
+The Slang shaders use packed 32-bit loads for the FP32 baseline's FP16 buffer data, and unpack the compact push constants in the FP16 variant using 32-bit operations. This avoids requiring optional 16-bit arithmetic features beyond those used by the sample; the GLSL shaders use native 16-bit storage for both.
 
 == Enable 16-bit floating-point arithmetic support
 
