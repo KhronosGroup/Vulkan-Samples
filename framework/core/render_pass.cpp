@@ -115,7 +115,7 @@ inline VkResult create_vk_renderpass(VkDevice device, VkRenderPassCreateInfo2KHR
 
 template <typename T>
 std::vector<T> get_attachment_descriptions(const std::vector<vkb::rendering::AttachmentC> &attachments,
-                                           const std::vector<LoadStoreInfo>               &load_store_infos)
+                                           const std::vector<vkb::common::LoadStoreInfoC> &load_store_infos)
 {
 	std::vector<T> attachment_descriptions;
 
@@ -127,7 +127,7 @@ std::vector<T> get_attachment_descriptions(const std::vector<vkb::rendering::Att
 		attachment.format        = attachments[i].format;
 		attachment.samples       = attachments[i].samples;
 		attachment.initialLayout = attachments[i].initial_layout;
-		attachment.finalLayout   = vkb::is_depth_format(attachment.format) ?
+		attachment.finalLayout   = vkb::common::is_depth_format(attachment.format) ?
 		                               VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL :
 		                               VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 
@@ -223,7 +223,7 @@ void set_attachment_layouts(std::vector<T_SubpassDescription>    &subpass_descri
 			attachment_descriptions[reference.attachment].finalLayout = reference.layout;
 
 			// Do not use depth attachment if used as input
-			if (vkb::is_depth_format(attachment_descriptions[reference.attachment].format))
+			if (vkb::common::is_depth_format(attachment_descriptions[reference.attachment].format))
 			{
 				subpass.pDepthStencilAttachment = nullptr;
 			}
@@ -271,7 +271,7 @@ bool is_depth_a_dependency(std::vector<T_SubpassDescription>    &subpass_descrip
 	return std::ranges::any_of(subpass_descriptions, [&attachment_descriptions](auto const &subpass) {
 		return std::ranges::any_of(std::span{subpass.pInputAttachments, subpass.inputAttachmentCount},
 		                           [&attachment_descriptions](auto const &reference) {
-			                           return vkb::is_depth_format(
+			                           return vkb::common::is_depth_format(
 			                               attachment_descriptions[reference.attachment].format);
 		                           });
 	});
@@ -341,7 +341,7 @@ template <typename T_SubpassDescription,
           typename T_SubpassDependency,
           typename T_RenderPassCreateInfo>
 void RenderPass::create_renderpass(const std::vector<vkb::rendering::AttachmentC> &attachments,
-                                   const std::vector<LoadStoreInfo>               &load_store_infos,
+                                   const std::vector<vkb::common::LoadStoreInfoC> &load_store_infos,
                                    const std::vector<SubpassInfo>                 &subpasses)
 {
 	if (attachments.size() != load_store_infos.size())
@@ -383,7 +383,7 @@ void RenderPass::create_renderpass(const std::vector<vkb::rendering::AttachmentC
 			                           VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL :
 			                           attachments[o_attachment].initial_layout;
 			auto &description    = attachment_descriptions[o_attachment];
-			if (!is_depth_format(description.format))
+			if (!vkb::common::is_depth_format(description.format))
 			{
 				color_attachments[i].push_back(
 				    get_attachment_reference<T_AttachmentReference>(o_attachment, initial_layout));
@@ -393,7 +393,7 @@ void RenderPass::create_renderpass(const std::vector<vkb::rendering::AttachmentC
 		// Fill input attachments references
 		for (auto i_attachment : subpass.input_attachments)
 		{
-			auto initial_layout = vkb::is_depth_format(attachments[i_attachment].format) ?
+			auto initial_layout = vkb::common::is_depth_format(attachments[i_attachment].format) ?
 			                          VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL :
 			                          VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
 			input_attachments[i].push_back(
@@ -413,7 +413,7 @@ void RenderPass::create_renderpass(const std::vector<vkb::rendering::AttachmentC
 		{
 			// Assumption: depth stencil attachment appears in the list before any depth stencil resolve attachment
 			auto it = find_if(attachments.begin(), attachments.end(), [](const vkb::rendering::AttachmentC attachment) {
-				return is_depth_format(attachment.format);
+				return vkb::common::is_depth_format(attachment.format);
 			});
 			if (it != attachments.end())
 			{
@@ -492,7 +492,7 @@ void RenderPass::create_renderpass(const std::vector<vkb::rendering::AttachmentC
 
 		for (uint32_t k = 0U; k < to_u32(attachment_descriptions.size()); ++k)
 		{
-			if (vkb::is_depth_format(attachments[k].format))
+			if (vkb::common::is_depth_format(attachments[k].format))
 			{
 				if (default_depth_stencil_attachment == VK_ATTACHMENT_UNUSED)
 				{
@@ -553,7 +553,7 @@ void RenderPass::create_renderpass(const std::vector<vkb::rendering::AttachmentC
 
 RenderPass::RenderPass(vkb::core::DeviceC                             &device,
                        const std::vector<vkb::rendering::AttachmentC> &attachments,
-                       const std::vector<LoadStoreInfo>               &load_store_infos,
+                       const std::vector<vkb::common::LoadStoreInfoC> &load_store_infos,
                        const std::vector<SubpassInfo>                 &subpasses) :
     VulkanResource{VK_NULL_HANDLE, &device},
     subpass_count{std::max<size_t>(1, subpasses.size())},        // At least 1 subpass
