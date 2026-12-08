@@ -127,14 +127,14 @@ class Subpass
 	std::unordered_map<std::string, vkb::core::ShaderResourceMode> const &get_resource_mode_map() const;
 	SampleCountflagBitsType                                               get_sample_count() const;
 	const vkb::core::ShaderSource                                        &get_vertex_shader() const;
-	void set_color_resolve_attachments(std::vector<uint32_t> const &color_resolve);
-	void set_debug_name(const std::string &name);
-	void set_disable_depth_stencil_attachment(bool disable_depth_stencil);
-	void set_depth_stencil_resolve_attachment(uint32_t depth_stencil_resolve);
-	void set_depth_stencil_resolve_mode(ResolveModeFlagBitsType mode);
-	void set_input_attachments(std::vector<uint32_t> const &input);
-	void set_output_attachments(std::vector<uint32_t> const &output);
-	void set_sample_count(SampleCountflagBitsType sample_count);
+	void                                                                  set_color_resolve_attachments(std::vector<uint32_t> const &color_resolve);
+	void                                                                  set_debug_name(const std::string &name);
+	void                                                                  set_disable_depth_stencil_attachment(bool disable_depth_stencil);
+	void                                                                  set_depth_stencil_resolve_attachment(uint32_t depth_stencil_resolve);
+	void                                                                  set_depth_stencil_resolve_mode(ResolveModeFlagBitsType mode);
+	void                                                                  set_input_attachments(std::vector<uint32_t> const &input);
+	void                                                                  set_output_attachments(std::vector<uint32_t> const &output);
+	void                                                                  set_sample_count(SampleCountflagBitsType sample_count);
 
 	/**
 	 * @brief Updates the render target attachments with the ones stored in this subpass

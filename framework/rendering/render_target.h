@@ -174,12 +174,12 @@ class RenderTarget
 	void init(std::vector<vkb::core::HPPImageView> &&image_views);
 
   private:
-	vkb::core::DeviceCpp const      *device;
-	vk::Extent2D                     extent;
-	std::vector<AttachmentCpp>       attachments;
-	std::vector<vkb::core::HPPImage> images;
-	std::vector<uint32_t>            input_attachments = {};        // By default there are no input attachments
-	std::vector<uint32_t> output_attachments = {0};                 // By default the output attachments is attachment 0
+	vkb::core::DeviceCpp const          *device;
+	vk::Extent2D                         extent;
+	std::vector<AttachmentCpp>           attachments;
+	std::vector<vkb::core::HPPImage>     images;
+	std::vector<uint32_t>                input_attachments  = {};         // By default there are no input attachments
+	std::vector<uint32_t>                output_attachments = {0};        // By default the output attachments is attachment 0
 	std::vector<vkb::core::HPPImageView> views;
 };
 

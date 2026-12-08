@@ -145,8 +145,8 @@ class GeometrySubpass : public vkb::rendering::Subpass<bindingType>
 	uint32_t get_thread_index() const;
 	void     set_rasterization_state(const vkb::rendering::RasterizationState<bindingType> &rasterization_state);
 	virtual PipelineLayoutType          &
-	    prepare_pipeline_layout(vkb::core::CommandBuffer<bindingType>                     &command_buffer,
-		                                 const std::vector<vkb::core::ShaderModule<bindingType> *> &shader_modules);
+        prepare_pipeline_layout(vkb::core::CommandBuffer<bindingType>                     &command_buffer,
+	                                     const std::vector<vkb::core::ShaderModule<bindingType> *> &shader_modules);
 	virtual void prepare_pipeline_state(vkb::core::CommandBuffer<bindingType> &command_buffer,
 	                                    FrontFaceType                          front_face,
 	                                    bool                                   double_sided_material);
@@ -169,8 +169,8 @@ class GeometrySubpass : public vkb::rendering::Subpass<bindingType>
 	    std::multimap<float, std::pair<vkb::scene_graph::NodeCpp *, vkb::scene_graph::components::HPPSubMesh *>>
 	        &transparent_nodes);
 	vkb::core::HPPPipelineLayout          &
-	    prepare_pipeline_layout_impl(vkb::core::CommandBufferCpp                     &command_buffer,
-		                                      const std::vector<vkb::core::ShaderModuleCpp *> &shader_modules);
+        prepare_pipeline_layout_impl(vkb::core::CommandBufferCpp                     &command_buffer,
+	                                          const std::vector<vkb::core::ShaderModuleCpp *> &shader_modules);
 	void         prepare_pipeline_state_impl(vkb::core::CommandBufferCpp &command_buffer,
 	                                         vk::FrontFace                front_face,
 	                                         bool                         double_sided_material);
@@ -554,8 +554,8 @@ inline void GeometrySubpass<bindingType>::draw_submesh_impl(vkb::core::CommandBu
 
 	auto &pipeline_layout = reinterpret_cast<vkb::core::HPPPipelineLayout &>(
 	    prepare_pipeline_layout(reinterpret_cast<vkb::core::CommandBuffer<bindingType> &>(command_buffer),
-		                        {reinterpret_cast<vkb::core::ShaderModule<bindingType> *>(&vert_shader_module),
-		                         reinterpret_cast<vkb::core::ShaderModule<bindingType> *>(&frag_shader_module)}));
+	                            {reinterpret_cast<vkb::core::ShaderModule<bindingType> *>(&vert_shader_module),
+	                             reinterpret_cast<vkb::core::ShaderModule<bindingType> *>(&frag_shader_module)}));
 
 	command_buffer.bind_pipeline_layout(pipeline_layout);
 
@@ -689,7 +689,7 @@ inline void GeometrySubpass<bindingType>::prepare_push_constants(vkb::core::Comm
 template <vkb::BindingType bindingType>
 inline void
     GeometrySubpass<bindingType>::prepare_push_constants_impl(vkb::core::CommandBufferCpp              &command_buffer,
-	                                                          vkb::scene_graph::components::HPPSubMesh &sub_mesh)
+                                                              vkb::scene_graph::components::HPPSubMesh &sub_mesh)
 {
 	auto pbr_material = reinterpret_cast<const sg::PBRMaterial *>(sub_mesh.get_material());
 

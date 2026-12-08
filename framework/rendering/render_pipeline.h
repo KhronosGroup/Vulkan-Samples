@@ -119,7 +119,7 @@ class RenderPipeline
 	std::vector<vkb::common::HPPLoadStoreInfo> load_store{
 	    {vk::AttachmentLoadOp::eClear, vk::AttachmentStoreOp::eStore},
 	    {vk::AttachmentLoadOp::eClear,
-		 vk::AttachmentStoreOp::eDontCare}};        // Defaults for swapchain and depth attachment
+	     vk::AttachmentStoreOp::eDontCare}};        // Defaults for swapchain and depth attachment
 	std::vector<std::unique_ptr<vkb::rendering::SubpassCpp>> subpasses;
 };
 

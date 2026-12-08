@@ -31,8 +31,8 @@ struct ColorBlendAttachmentState
 {
 	using BlendFactorType =
 	    typename std::conditional<bindingType == BindingType::Cpp, vk::BlendFactor, VkBlendFactor>::type;
-	using BlendOpType = typename std::conditional<bindingType == BindingType::Cpp, vk::BlendOp, VkBlendOp>::type;
-	using Bool32Type  = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using BlendOpType             = typename std::conditional<bindingType == BindingType::Cpp, vk::BlendOp, VkBlendOp>::type;
+	using Bool32Type              = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
 	using ColorComponentFlagsType = typename std::
 	    conditional<bindingType == BindingType::Cpp, vk::ColorComponentFlags, VkColorComponentFlags>::type;
 
@@ -288,7 +288,7 @@ inline bool operator!=(vkb::rendering::InputAssemblyState<bindingType> const &lh
 template <BindingType bindingType>
 struct MultisampleState
 {
-	using Bool32Type = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using Bool32Type              = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
 	using SampleCountFlagBitsType = typename std::
 	    conditional<bindingType == BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
 	using SampleMaskType =
@@ -555,17 +555,17 @@ class PipelineState
 	vkb::rendering::ViewportState const                   &get_viewport_state() const;
 	bool                                                   is_dirty() const;
 	void                                                   reset();
-	void set_color_blend_state(vkb::rendering::ColorBlendState<bindingType> const &color_blend_state);
-	void set_depth_stencil_state(vkb::rendering::DepthStencilState<bindingType> const &depth_stencil_state);
-	void set_input_assembly_state(vkb::rendering::InputAssemblyState<bindingType> const &input_assembly_state);
-	void set_multisample_state(vkb::rendering::MultisampleState<bindingType> const &multisample_state);
-	void set_pipeline_layout(PipelineLayoutType const &pipeline_layout);
-	void set_rasterization_state(vkb::rendering::RasterizationState<bindingType> const &rasterization_state);
-	void set_render_pass(RenderPassType const &render_pass);
-	void set_specialization_constant(uint32_t constant_id, const std::vector<uint8_t> &data);
-	void set_subpass_index(uint32_t subpass_index);
-	void set_vertex_input_state(vkb::rendering::VertexInputState<bindingType> const &vertex_input_state);
-	void set_viewport_state(vkb::rendering::ViewportState const &viewport_state);
+	void                                                   set_color_blend_state(vkb::rendering::ColorBlendState<bindingType> const &color_blend_state);
+	void                                                   set_depth_stencil_state(vkb::rendering::DepthStencilState<bindingType> const &depth_stencil_state);
+	void                                                   set_input_assembly_state(vkb::rendering::InputAssemblyState<bindingType> const &input_assembly_state);
+	void                                                   set_multisample_state(vkb::rendering::MultisampleState<bindingType> const &multisample_state);
+	void                                                   set_pipeline_layout(PipelineLayoutType const &pipeline_layout);
+	void                                                   set_rasterization_state(vkb::rendering::RasterizationState<bindingType> const &rasterization_state);
+	void                                                   set_render_pass(RenderPassType const &render_pass);
+	void                                                   set_specialization_constant(uint32_t constant_id, const std::vector<uint8_t> &data);
+	void                                                   set_subpass_index(uint32_t subpass_index);
+	void                                                   set_vertex_input_state(vkb::rendering::VertexInputState<bindingType> const &vertex_input_state);
+	void                                                   set_viewport_state(vkb::rendering::ViewportState const &viewport_state);
 
   private:
 	void set_color_blend_state_impl(vkb::rendering::ColorBlendStateCpp const &color_blend_state);

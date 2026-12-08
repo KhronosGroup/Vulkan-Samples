@@ -113,8 +113,8 @@ class RenderFrame
 	 */
 	vkb::core::CommandPool<bindingType> &
 	    get_command_pool(QueueType const            &queue,
-		                 vkb::CommandBufferResetMode reset_mode   = vkb::CommandBufferResetMode::ResetPool,
-		                 size_t                      thread_index = 0);
+	                     vkb::CommandBufferResetMode reset_mode   = vkb::CommandBufferResetMode::ResetPool,
+	                     size_t                      thread_index = 0);
 
 	vkb::core::Device<bindingType>                  &get_device();
 	FencePoolType                                   &get_fence_pool();
@@ -123,12 +123,12 @@ class RenderFrame
 	vkb::rendering::RenderTarget<bindingType> const &get_render_target() const;
 	SemaphorePoolType                               &get_semaphore_pool();
 	SemaphorePoolType const                         &get_semaphore_pool() const;
-	DescriptorSetType request_descriptor_set(DescriptorSetLayoutType const              &descriptor_set_layout,
-	                                         BindingMap<DescriptorBufferInfoType> const &buffer_infos,
-	                                         BindingMap<DescriptorImageInfoType> const  &image_infos,
-	                                         bool                                        update_after_bind,
-	                                         size_t                                      thread_index = 0);
-	void              reset();
+	DescriptorSetType                                request_descriptor_set(DescriptorSetLayoutType const              &descriptor_set_layout,
+	                                                                        BindingMap<DescriptorBufferInfoType> const &buffer_infos,
+	                                                                        BindingMap<DescriptorImageInfoType> const  &image_infos,
+	                                                                        bool                                        update_after_bind,
+	                                                                        size_t                                      thread_index = 0);
+	void                                             reset();
 
 	/**
 	 * @brief Sets a new buffer allocation strategy
@@ -154,7 +154,7 @@ class RenderFrame
 	void update_render_target(std::unique_ptr<vkb::rendering::RenderTarget<bindingType>> &&render_target);
 
   private:
-	vkb::BufferAllocationCpp allocate_buffer_impl(vk::BufferUsageFlags usage, vk::DeviceSize size, size_t thread_index);
+	vkb::BufferAllocationCpp   allocate_buffer_impl(vk::BufferUsageFlags usage, vk::DeviceSize size, size_t thread_index);
 	vkb::core::CommandPoolCpp &get_command_pool_impl(vkb::core::HPPQueue const  &queue,
 	                                                 vkb::CommandBufferResetMode reset_mode,
 	                                                 size_t                      thread_index);
@@ -188,8 +188,8 @@ class RenderFrame
 	vkb::HPPSemaphorePool                            semaphore_pool;
 	std::unique_ptr<vkb::rendering::RenderTargetCpp> swapchain_render_target;
 	size_t                                           thread_count;
-	BufferAllocationStrategy     buffer_allocation_strategy = BufferAllocationStrategy::MultipleAllocationsPerBuffer;
-	DescriptorManagementStrategy descriptor_management_strategy = DescriptorManagementStrategy::StoreInCache;
+	BufferAllocationStrategy                         buffer_allocation_strategy     = BufferAllocationStrategy::MultipleAllocationsPerBuffer;
+	DescriptorManagementStrategy                     descriptor_management_strategy = DescriptorManagementStrategy::StoreInCache;
 };
 
 using RenderFrameC   = RenderFrame<vkb::BindingType::C>;
@@ -198,7 +198,7 @@ using RenderFrameCpp = RenderFrame<vkb::BindingType::Cpp>;
 template <vkb::BindingType bindingType>
 inline RenderFrame<bindingType>::RenderFrame(vkb::core::Device<bindingType>                              &device_,
                                              std::unique_ptr<vkb::rendering::RenderTarget<bindingType>> &&render_target,
-                                             size_t thread_count) :
+                                             size_t                                                       thread_count) :
     device(reinterpret_cast<vkb::core::DeviceCpp &>(device_)),
     fence_pool{device},
     semaphore_pool{device},
@@ -212,7 +212,7 @@ inline RenderFrame<bindingType>::RenderFrame(vkb::core::Device<bindingType>     
 	static const std::unordered_map<vk::BufferUsageFlags, uint32_t> supported_usage_map = {
 	    {vk::BufferUsageFlagBits::eUniformBuffer, 1},
 	    {vk::BufferUsageFlagBits::eStorageBuffer,
-		 2},        // x2 the size of BUFFER_POOL_BLOCK_SIZE since SSBOs are normally much larger than other types of buffers
+	     2},        // x2 the size of BUFFER_POOL_BLOCK_SIZE since SSBOs are normally much larger than other types of buffers
 	    {vk::BufferUsageFlagBits::eVertexBuffer, 1},
 	    {vk::BufferUsageFlagBits::eIndexBuffer, 1}};
 
@@ -300,7 +300,7 @@ inline void RenderFrame<bindingType>::clear_descriptors()
 template <vkb::BindingType bindingType>
 inline std::vector<vkb::core::CommandPoolCpp> &
     RenderFrame<bindingType>::get_command_pools(const vkb::core::HPPQueue  &queue,
-	                                            vkb::CommandBufferResetMode reset_mode)
+                                                vkb::CommandBufferResetMode reset_mode)
 {
 	auto command_pool_it = command_pools.find(queue.get_family_index());
 
@@ -462,10 +462,10 @@ inline typename RenderFrame<bindingType>::SemaphorePoolType const &RenderFrame<b
 template <vkb::BindingType bindingType>
 inline typename RenderFrame<bindingType>::DescriptorSetType
     RenderFrame<bindingType>::request_descriptor_set(DescriptorSetLayoutType const              &descriptor_set_layout,
-	                                                 BindingMap<DescriptorBufferInfoType> const &buffer_infos,
-	                                                 BindingMap<DescriptorImageInfoType> const  &image_infos,
-	                                                 bool                                        update_after_bind,
-	                                                 size_t                                      thread_index)
+                                                     BindingMap<DescriptorBufferInfoType> const &buffer_infos,
+                                                     BindingMap<DescriptorImageInfoType> const  &image_infos,
+                                                     bool                                        update_after_bind,
+                                                     size_t                                      thread_index)
 {
 	assert(thread_index < thread_count && "Thread index is out of bounds");
 	assert(thread_index < descriptor_pools.size());
