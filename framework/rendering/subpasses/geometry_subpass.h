@@ -125,10 +125,10 @@ class GeometrySubpass : public vkb::rendering::Subpass<bindingType>
 	void set_thread_index(uint32_t index);
 
   protected:
-	void         draw_submesh(vkb::core::CommandBuffer<bindingType> &command_buffer,
-	                          SubMeshType                           &sub_mesh,
-	                          FrontFaceType front_face = DefaultFrontFaceTypeValue<FrontFaceType>::value);
-	virtual void draw_submesh_command(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh);
+	void                                                   draw_submesh(vkb::core::CommandBuffer<bindingType> &command_buffer,
+	                                                                    SubMeshType                           &sub_mesh,
+	                                                                    FrontFaceType                          front_face = DefaultFrontFaceTypeValue<FrontFaceType>::value);
+	virtual void                                           draw_submesh_command(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh);
 	vkb::sg::Camera const                                 &get_camera() const;
 	std::vector<MeshType *> const                         &get_meshes() const;
 	vkb::rendering::RasterizationState<bindingType> const &get_rasterization_state() const;
@@ -637,7 +637,7 @@ inline void GeometrySubpass<bindingType>::draw_submesh_impl(vkb::core::CommandBu
 template <vkb::BindingType bindingType>
 inline void GeometrySubpass<bindingType>::prepare_pipeline_state(vkb::core::CommandBuffer<bindingType> &command_buffer,
                                                                  FrontFaceType                          front_face,
-                                                                 bool double_sided_material)
+                                                                 bool                                   double_sided_material)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -654,7 +654,7 @@ inline void GeometrySubpass<bindingType>::prepare_pipeline_state(vkb::core::Comm
 template <vkb::BindingType bindingType>
 inline void GeometrySubpass<bindingType>::prepare_pipeline_state_impl(vkb::core::CommandBufferCpp &command_buffer,
                                                                       vk::FrontFace                front_face,
-                                                                      bool double_sided_material)
+                                                                      bool                         double_sided_material)
 {
 	vkb::rendering::RasterizationStateCpp rasterization_state = this->base_rasterization_state;
 	rasterization_state.front_face                            = front_face;
