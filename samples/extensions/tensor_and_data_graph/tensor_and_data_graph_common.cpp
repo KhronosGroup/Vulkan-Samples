@@ -179,10 +179,18 @@ VkResult vmaCreateDataGraphPipelineSession(VkDevice                             
 		bind_point_req_info.session                                                = *pDataGraphPipelineSession;
 		uint32_t requirement_count                                                 = 0;
 
+		// Call vkGetDataGraphPipelineSessionBindPointRequirementsARM with a null output array to query the bind point count.
+		// Call it again with the array to retrieve the requirements and count the entries written.
+		// If the array is too small, the second call returns VK_INCOMPLETE.
 		res = vkGetDataGraphPipelineSessionBindPointRequirementsARM(device, &bind_point_req_info, &requirement_count, nullptr);
 		if (res != VK_SUCCESS)
 		{
 			return res;
+		}
+
+		if (requirement_count == 0)
+		{
+			return VK_SUCCESS;
 		}
 
 		if (requirement_count > 1)
@@ -210,7 +218,7 @@ VkResult vmaCreateDataGraphPipelineSession(VkDevice                             
 		}
 
 		// 3. vkGetDataGraphPipelineSessionMemoryRequirements.
-		VkDataGraphPipelineSessionBindPointARM              memory_bind_point        = VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TRANSIENT_ARM;
+		VkDataGraphPipelineSessionBindPointARM              memory_bind_point        = bind_point_requirement.bindPoint;
 		VkMemoryRequirements2                               vkMemReq                 = {VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2};
 		VkDataGraphPipelineSessionMemoryRequirementsInfoARM memory_requirements_info = {VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM};
 		memory_requirements_info.session                                             = *pDataGraphPipelineSession;
