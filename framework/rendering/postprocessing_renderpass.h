@@ -186,7 +186,8 @@ class PostProcessingSubpass : public vkb::rendering::SubpassC
 	 * @brief A functor used to draw the primitives for a post-processing step.
 	 * @see default_draw_func()
 	 */
-	using DrawFunc = std::function<void(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &render_target)>;
+	using DrawFunc =
+	    std::function<void(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &render_target)>;
 
 	/**
 	 * @brief Sets the function used to draw this postprocessing step.
@@ -197,7 +198,8 @@ class PostProcessingSubpass : public vkb::rendering::SubpassC
 	/**
 	 * @brief The default function used to draw a step; it draws 1 instance with 3 vertices.
 	 */
-	static void default_draw_func(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &render_target);
+	static void default_draw_func(vkb::core::CommandBufferC     &command_buffer,
+	                              vkb::rendering::RenderTargetC &render_target);
 
   private:
 	PostProcessingRenderPass *parent;
@@ -224,7 +226,8 @@ class PostProcessingRenderPass : public PostProcessingPass<PostProcessingRenderP
   public:
 	friend class PostProcessingSubpass;
 
-	PostProcessingRenderPass(PostProcessingPipeline *parent, std::unique_ptr<core::Sampler> &&default_sampler = nullptr);
+	PostProcessingRenderPass(PostProcessingPipeline          *parent,
+	                         std::unique_ptr<core::Sampler> &&default_sampler = nullptr);
 
 	PostProcessingRenderPass(const PostProcessingRenderPass &to_copy)            = delete;
 	PostProcessingRenderPass &operator=(const PostProcessingRenderPass &to_copy) = delete;
@@ -251,9 +254,10 @@ class PostProcessingRenderPass : public PostProcessingPass<PostProcessingRenderP
 	template <typename... ConstructorArgs>
 	PostProcessingSubpass &add_subpass(ConstructorArgs &&...args)
 	{
-		vkb::core::ShaderSource vs_copy         = get_triangle_vs();
-		auto                    new_subpass     = std::make_unique<PostProcessingSubpass>(this, get_render_context(), std::move(vs_copy), std::forward<ConstructorArgs>(args)...);
-		auto                   &new_subpass_ref = *new_subpass;
+		vkb::core::ShaderSource vs_copy     = get_triangle_vs();
+		auto                    new_subpass = std::make_unique<PostProcessingSubpass>(
+            this, get_render_context(), std::move(vs_copy), std::forward<ConstructorArgs>(args)...);
+		auto &new_subpass_ref = *new_subpass;
 
 		pipeline.add_subpass(std::move(new_subpass));
 

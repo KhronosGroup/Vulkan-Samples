@@ -21,12 +21,13 @@
 
 namespace vkb
 {
-PostProcessingPipeline::PostProcessingPipeline(vkb::rendering::RenderContextC &render_context, vkb::core::ShaderSource triangle_vs) :
-    render_context{&render_context},
-    triangle_vs{std::move(triangle_vs)}
+PostProcessingPipeline::PostProcessingPipeline(vkb::rendering::RenderContextC &render_context,
+                                               vkb::core::ShaderSource         triangle_vs) :
+    render_context{&render_context}, triangle_vs{std::move(triangle_vs)}
 {}
 
-void PostProcessingPipeline::draw(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &default_render_target)
+void PostProcessingPipeline::draw(vkb::core::CommandBufferC     &command_buffer,
+                                  vkb::rendering::RenderTargetC &default_render_target)
 {
 	for (current_pass_index = 0; current_pass_index < passes.size(); current_pass_index++)
 	{

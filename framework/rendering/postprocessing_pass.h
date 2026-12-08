@@ -50,7 +50,8 @@ class PostProcessingPassBase
 	 * @remarks Passes that that do not explicitly have a RenderTarget set will render
 	 *          to default_render_target.
 	 */
-	virtual void prepare(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &default_render_target)
+	virtual void prepare(vkb::core::CommandBufferC     &command_buffer,
+	                     vkb::rendering::RenderTargetC &default_render_target)
 	{
 		prepared = true;
 	}

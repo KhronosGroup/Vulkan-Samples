@@ -40,7 +40,8 @@ struct alignas(16) Light
 	glm::vec4 position;         // position.w represents type of light
 	glm::vec4 color;            // color.w represents light intensity
 	glm::vec4 direction;        // direction.w represents range
-	glm::vec2 info;             // (only used for spot lights) info.x represents light inner cone angle, info.y represents light outer cone angle
+	glm::vec2
+	    info;        // (only used for spot lights) info.x represents light inner cone angle, info.y represents light outer cone angle
 };
 
 template <vkb::BindingType bindingType>
@@ -75,11 +76,15 @@ inline const std::vector<std::string> light_type_definitions = {
 template <vkb::BindingType bindingType>
 class Subpass
 {
-	using ResolveModeFlagBitsType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::ResolveModeFlagBits, VkResolveModeFlagBits>::type;
-	using SampleCountflagBitsType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
+	using ResolveModeFlagBitsType = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vk::ResolveModeFlagBits, VkResolveModeFlagBits>::type;
+	using SampleCountflagBitsType = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
 
   public:
-	Subpass(vkb::rendering::RenderContext<bindingType> &render_context, vkb::core::ShaderSource &&vertex_shader, vkb::core::ShaderSource &&fragment_shader);
+	Subpass(vkb::rendering::RenderContext<bindingType> &render_context,
+	        vkb::core::ShaderSource                   &&vertex_shader,
+	        vkb::core::ShaderSource                   &&fragment_shader);
 
 	Subpass(const Subpass &)            = delete;
 	Subpass(Subpass &&)                 = default;
@@ -106,8 +111,7 @@ class Subpass
 	 * @param max_lights_per_type The maximum amount of lights allowed for any given type of light.
 	 */
 	template <typename T>
-	void allocate_lights(const std::vector<sg::Light *> &scene_lights,
-	                     size_t                          max_lights_per_type);
+	void allocate_lights(const std::vector<sg::Light *> &scene_lights, size_t max_lights_per_type);
 
 	const std::vector<uint32_t>                                          &get_color_resolve_attachments() const;
 	const std::string                                                    &get_debug_name() const;
@@ -205,7 +209,9 @@ template <vkb::BindingType bindingType>
 inline Subpass<bindingType>::Subpass(vkb::rendering::RenderContext<bindingType> &render_context,
                                      vkb::core::ShaderSource                   &&vertex_source,
                                      vkb::core::ShaderSource                   &&fragment_source) :
-    render_context{reinterpret_cast<vkb::rendering::RenderContextCpp &>(render_context)}, vertex_shader{std::move(vertex_source)}, fragment_shader{std::move(fragment_source)}
+    render_context{reinterpret_cast<vkb::rendering::RenderContextCpp &>(render_context)},
+    vertex_shader{std::move(vertex_source)},
+    fragment_shader{std::move(fragment_source)}
 {}
 
 template <vkb::BindingType bindingType>
@@ -247,7 +253,8 @@ inline typename vkb::rendering::RenderContext<bindingType> &Subpass<bindingType>
 }
 
 template <vkb::BindingType bindingType>
-std::unordered_map<std::string, vkb::core::ShaderResourceMode> const &Subpass<bindingType>::get_resource_mode_map() const
+std::unordered_map<std::string, vkb::core::ShaderResourceMode> const &
+    Subpass<bindingType>::get_resource_mode_map() const
 {
 	return resource_mode_map;
 }
@@ -273,8 +280,7 @@ inline const typename vkb::core::ShaderSource &Subpass<bindingType>::get_vertex_
 
 template <vkb::BindingType bindingType>
 template <typename T>
-void Subpass<bindingType>::allocate_lights(const std::vector<sg::Light *> &scene_lights,
-                                           size_t                          max_lights_per_type)
+void Subpass<bindingType>::allocate_lights(const std::vector<sg::Light *> &scene_lights, size_t max_lights_per_type)
 {
 	lighting_state.directional_lights.clear();
 	lighting_state.point_lights.clear();
@@ -300,7 +306,8 @@ void Subpass<bindingType>::allocate_lights(const std::vector<sg::Light *> &scene
 				}
 				else
 				{
-					LOGE("Subpass::allocate_lights: exceeding max_lights_per_type of {} for directional lights", max_lights_per_type);
+					LOGE("Subpass::allocate_lights: exceeding max_lights_per_type of {} for directional lights",
+					     max_lights_per_type);
 				}
 				break;
 			}
@@ -312,7 +319,8 @@ void Subpass<bindingType>::allocate_lights(const std::vector<sg::Light *> &scene
 				}
 				else
 				{
-					LOGE("Subpass::allocate_lights: exceeding max_lights_per_type of {} for point lights", max_lights_per_type);
+					LOGE("Subpass::allocate_lights: exceeding max_lights_per_type of {} for point lights",
+					     max_lights_per_type);
 				}
 				break;
 			}
@@ -324,19 +332,23 @@ void Subpass<bindingType>::allocate_lights(const std::vector<sg::Light *> &scene
 				}
 				else
 				{
-					LOGE("Subpass::allocate_lights: exceeding max_lights_per_type of {} for spot lights", max_lights_per_type);
+					LOGE("Subpass::allocate_lights: exceeding max_lights_per_type of {} for spot lights",
+					     max_lights_per_type);
 				}
 				break;
 			}
 			default:
-				LOGE("Subpass::allocate_lights: encountered unknown light type {}", to_string(scene_light->get_light_type()));
+				LOGE("Subpass::allocate_lights: encountered unknown light type {}",
+				     to_string(scene_light->get_light_type()));
 				break;
 		}
 	}
 
 	T light_info;
 
-	std::copy(lighting_state.directional_lights.begin(), lighting_state.directional_lights.end(), light_info.directional_lights);
+	std::copy(lighting_state.directional_lights.begin(),
+	          lighting_state.directional_lights.end(),
+	          light_info.directional_lights);
 	std::copy(lighting_state.point_lights.begin(), lighting_state.point_lights.end(), light_info.point_lights);
 	std::copy(lighting_state.spot_lights.begin(), lighting_state.spot_lights.end(), light_info.spot_lights);
 
@@ -364,7 +376,8 @@ inline const uint32_t &Subpass<bindingType>::get_depth_stencil_resolve_attachmen
 }
 
 template <vkb::BindingType bindingType>
-inline typename Subpass<bindingType>::ResolveModeFlagBitsType Subpass<bindingType>::get_depth_stencil_resolve_mode() const
+inline typename Subpass<bindingType>::ResolveModeFlagBitsType
+    Subpass<bindingType>::get_depth_stencil_resolve_mode() const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -464,7 +477,8 @@ inline void Subpass<bindingType>::set_sample_count(SampleCountflagBitsType sampl
 }
 
 template <vkb::BindingType bindingType>
-inline void Subpass<bindingType>::update_render_target_attachments(vkb::rendering::RenderTarget<bindingType> &render_target)
+inline void
+    Subpass<bindingType>::update_render_target_attachments(vkb::rendering::RenderTarget<bindingType> &render_target)
 {
 	render_target.set_input_attachments(input_attachments);
 	render_target.set_output_attachments(output_attachments);
