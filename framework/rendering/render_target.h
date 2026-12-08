@@ -36,10 +36,13 @@ namespace rendering
 template <vkb::BindingType bindingType>
 struct Attachment
 {
-	using FormatType              = typename std::conditional<bindingType == BindingType::Cpp, vk::Format, VkFormat>::type;
-	using ImageLayoutType         = typename std::conditional<bindingType == BindingType::Cpp, vk::ImageLayout, VkImageLayout>::type;
-	using ImageUsageFlagsType     = typename std::conditional<bindingType == BindingType::Cpp, vk::ImageUsageFlags, VkImageUsageFlags>::type;
-	using SampleCountFlagBitsType = typename std::conditional<bindingType == BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
+	using FormatType = typename std::conditional<bindingType == BindingType::Cpp, vk::Format, VkFormat>::type;
+	using ImageLayoutType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::ImageLayout, VkImageLayout>::type;
+	using ImageUsageFlagsType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::ImageUsageFlags, VkImageUsageFlags>::type;
+	using SampleCountFlagBitsType = typename std::
+	    conditional<bindingType == BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
 
   private:
 	constexpr FormatType default_format() const
@@ -98,11 +101,8 @@ struct Attachment
 
 	Attachment() = default;
 	Attachment(FormatType format, SampleCountFlagBitsType samples, ImageUsageFlagsType usage) :
-	    format{format},
-	    samples{samples},
-	    usage{usage}
-	{
-	}
+	    format{format}, samples{samples}, usage{usage}
+	{}
 };
 
 using AttachmentC   = Attachment<vkb::BindingType::C>;
@@ -121,11 +121,14 @@ template <vkb::BindingType bindingType>
 class RenderTarget
 {
   public:
-	using Extent2DType    = typename std::conditional<bindingType == BindingType::Cpp, vk::Extent2D, VkExtent2D>::type;
-	using ImageLayoutType = typename std::conditional<bindingType == BindingType::Cpp, vk::ImageLayout, VkImageLayout>::type;
+	using Extent2DType = typename std::conditional<bindingType == BindingType::Cpp, vk::Extent2D, VkExtent2D>::type;
+	using ImageLayoutType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::ImageLayout, VkImageLayout>::type;
 
-	using ImageType     = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPImage, vkb::core::Image>::type;
-	using ImageViewType = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPImageView, vkb::core::ImageView>::type;
+	using ImageType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPImage, vkb::core::Image>::type;
+	using ImageViewType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPImageView, vkb::core::ImageView>::type;
 
   public:
 	using CreateFunc = std::function<std::unique_ptr<RenderTarget<bindingType>>(ImageType &&)>;
@@ -164,18 +167,19 @@ class RenderTarget
 	void set_output_attachments(std::vector<uint32_t> const &output);
 
   private:
-	static std::unique_ptr<RenderTarget<BindingType::Cpp>> default_create_func_impl(vkb::core::HPPImage &&swapchain_image);
+	static std::unique_ptr<RenderTarget<BindingType::Cpp>>
+	    default_create_func_impl(vkb::core::HPPImage &&swapchain_image);
 
 	void init(std::vector<vkb::core::HPPImage> &&images);
 	void init(std::vector<vkb::core::HPPImageView> &&image_views);
 
   private:
-	vkb::core::DeviceCpp const          *device;
-	vk::Extent2D                         extent;
-	std::vector<AttachmentCpp>           attachments;
-	std::vector<vkb::core::HPPImage>     images;
-	std::vector<uint32_t>                input_attachments  = {};         // By default there are no input attachments
-	std::vector<uint32_t>                output_attachments = {0};        // By default the output attachments is attachment 0
+	vkb::core::DeviceCpp const      *device;
+	vk::Extent2D                     extent;
+	std::vector<AttachmentCpp>       attachments;
+	std::vector<vkb::core::HPPImage> images;
+	std::vector<uint32_t>            input_attachments = {};        // By default there are no input attachments
+	std::vector<uint32_t> output_attachments = {0};                 // By default the output attachments is attachment 0
 	std::vector<vkb::core::HPPImageView> views;
 };
 
@@ -185,25 +189,31 @@ using RenderTargetCpp = RenderTarget<vkb::BindingType::Cpp>;
 // Member function definitions
 
 template <vkb::BindingType bindingType>
-inline typename RenderTarget<bindingType>::CreateFunc const RenderTarget<bindingType>::DEFAULT_CREATE_FUNC = [](ImageType &&swapchain_image) -> std::unique_ptr<RenderTarget<bindingType>> {
+inline typename RenderTarget<bindingType>::CreateFunc const RenderTarget<bindingType>::DEFAULT_CREATE_FUNC =
+    [](ImageType &&swapchain_image) -> std::unique_ptr<RenderTarget<bindingType>> {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
 		return default_create_func_impl(std::move(swapchain_image));
 	}
 	else
 	{
-		return std::unique_ptr<RenderTargetC>(reinterpret_cast<RenderTargetC *>(default_create_func_impl(std::move(reinterpret_cast<vkb::core::HPPImage &&>(swapchain_image))).release()));
+		return std::unique_ptr<RenderTargetC>(reinterpret_cast<RenderTargetC *>(
+		    default_create_func_impl(std::move(reinterpret_cast<vkb::core::HPPImage &&>(swapchain_image))).release()));
 	}
 };
 
 template <vkb::BindingType bindingType>
-inline std::unique_ptr<RenderTargetCpp> RenderTarget<bindingType>::default_create_func_impl(vkb::core::HPPImage &&swapchain_image)
+inline std::unique_ptr<RenderTargetCpp>
+    RenderTarget<bindingType>::default_create_func_impl(vkb::core::HPPImage &&swapchain_image)
 {
-	vk::Format depth_format = vkb::common::get_suitable_depth_format(swapchain_image.get_device().get_gpu().get_handle());
+	vk::Format depth_format =
+	    vkb::common::get_suitable_depth_format(swapchain_image.get_device().get_gpu().get_handle());
 
-	vkb::core::HPPImage depth_image{swapchain_image.get_device(), swapchain_image.get_extent(),
+	vkb::core::HPPImage depth_image{swapchain_image.get_device(),
+	                                swapchain_image.get_extent(),
 	                                depth_format,
-	                                vk::ImageUsageFlagBits::eDepthStencilAttachment | vk::ImageUsageFlagBits::eTransientAttachment,
+	                                vk::ImageUsageFlagBits::eDepthStencilAttachment |
+	                                    vk::ImageUsageFlagBits::eTransientAttachment,
 	                                VMA_MEMORY_USAGE_GPU_ONLY};
 
 	std::vector<vkb::core::HPPImage> images;
@@ -237,11 +247,14 @@ inline void RenderTarget<bindingType>::init(std::vector<vkb::core::HPPImage> &&i
 	images = std::move(images_);
 
 	// Returns the image extent as a vk::Extent2D structure from a vk::Extent3D
-	auto get_image_extent = [](const vkb::core::HPPImage &image) { return vk::Extent2D{image.get_extent().width, image.get_extent().height}; };
+	auto get_image_extent = [](const vkb::core::HPPImage &image) {
+		return vk::Extent2D{image.get_extent().width, image.get_extent().height};
+	};
 
 	extent = get_image_extent(images.front());
-	if (std::ranges::find_if(images,
-	                         [extent = this->extent, &get_image_extent](const vkb::core::HPPImage &image) { return get_image_extent(image) != extent; }) != images.end())
+	if (std::ranges::find_if(images, [extent = this->extent, &get_image_extent](const vkb::core::HPPImage &image) {
+		    return get_image_extent(image) != extent;
+	    }) != images.end())
 	{
 		throw vkb::common::VulkanExceptionCpp{vk::Result::eErrorInitializationFailed, "Extent size is not unique"};
 	}
@@ -291,8 +304,9 @@ inline void RenderTarget<bindingType>::init(std::vector<vkb::core::HPPImageView>
 
 	// allow only one extent size for a render target
 	extent = get_view_extent(views.front());
-	if (std::ranges::find_if(views,
-	                         [extent = this->extent, &get_view_extent](const vkb::core::HPPImageView &view) { return get_view_extent(view) != extent; }) != views.end())
+	if (std::ranges::find_if(views, [extent = this->extent, &get_view_extent](const vkb::core::HPPImageView &view) {
+		    return get_view_extent(view) != extent;
+	    }) != views.end())
 	{
 		throw vkb::common::VulkanExceptionCpp{vk::Result::eErrorInitializationFailed, "Extent size is not unique"};
 	}
@@ -337,7 +351,8 @@ inline std::vector<uint32_t> const &RenderTarget<bindingType>::get_input_attachm
 }
 
 template <vkb::BindingType bindingType>
-inline typename RenderTarget<bindingType>::ImageLayoutType RenderTarget<bindingType>::get_layout(uint32_t attachment) const
+inline typename RenderTarget<bindingType>::ImageLayoutType
+    RenderTarget<bindingType>::get_layout(uint32_t attachment) const
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -356,7 +371,8 @@ inline std::vector<uint32_t> const &RenderTarget<bindingType>::get_output_attach
 }
 
 template <vkb::BindingType bindingType>
-inline std::vector<typename RenderTarget<bindingType>::ImageViewType> const &RenderTarget<bindingType>::get_views() const
+inline std::vector<typename RenderTarget<bindingType>::ImageViewType> const &
+    RenderTarget<bindingType>::get_views() const
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{

@@ -66,20 +66,30 @@ class RenderContext
 	static inline vk::Format DEFAULT_VK_FORMAT = vk::Format::eR8G8B8A8Srgb;
 
   public:
-	using QueueType     = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPQueue, vkb::Queue>::type;
-	using SwapchainType = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPSwapchain, vkb::Swapchain>::type;
+	using QueueType = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPQueue, vkb::Queue>::type;
+	using SwapchainType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPSwapchain, vkb::Swapchain>::type;
 
-	using Extent2DType                       = typename std::conditional<bindingType == BindingType::Cpp, vk::Extent2D, VkExtent2D>::type;
-	using FormatType                         = typename std::conditional<bindingType == BindingType::Cpp, vk::Format, VkFormat>::type;
-	using ImageCompressionFixedRateFlagsType = typename std::conditional<bindingType == BindingType::Cpp, vk::ImageCompressionFixedRateFlagsEXT, VkImageCompressionFixedRateFlagsEXT>::type;
-	using ImageCompressionFlagsType          = typename std::conditional<bindingType == BindingType::Cpp, vk::ImageCompressionFlagsEXT, VkImageCompressionFlagsEXT>::type;
-	using ImageUsageFlagBitsType             = typename std::conditional<bindingType == BindingType::Cpp, vk::ImageUsageFlagBits, VkImageUsageFlagBits>::type;
-	using PipelineStageFlagsType             = typename std::conditional<bindingType == BindingType::Cpp, vk::PipelineStageFlags, VkPipelineStageFlags>::type;
-	using PresentModeType                    = typename std::conditional<bindingType == BindingType::Cpp, vk::PresentModeKHR, VkPresentModeKHR>::type;
-	using SemaphoreType                      = typename std::conditional<bindingType == BindingType::Cpp, vk::Semaphore, VkSemaphore>::type;
-	using SurfaceFormatType                  = typename std::conditional<bindingType == BindingType::Cpp, vk::SurfaceFormatKHR, VkSurfaceFormatKHR>::type;
-	using SurfaceTransformFlagBitsType       = typename std::conditional<bindingType == BindingType::Cpp, vk::SurfaceTransformFlagBitsKHR, VkSurfaceTransformFlagBitsKHR>::type;
-	using SurfaceType                        = typename std::conditional<bindingType == BindingType::Cpp, vk::SurfaceKHR, VkSurfaceKHR>::type;
+	using Extent2DType = typename std::conditional<bindingType == BindingType::Cpp, vk::Extent2D, VkExtent2D>::type;
+	using FormatType   = typename std::conditional<bindingType == BindingType::Cpp, vk::Format, VkFormat>::type;
+	using ImageCompressionFixedRateFlagsType = typename std::conditional<bindingType == BindingType::Cpp,
+	                                                                     vk::ImageCompressionFixedRateFlagsEXT,
+	                                                                     VkImageCompressionFixedRateFlagsEXT>::type;
+	using ImageCompressionFlagsType          = typename std::
+	    conditional<bindingType == BindingType::Cpp, vk::ImageCompressionFlagsEXT, VkImageCompressionFlagsEXT>::type;
+	using ImageUsageFlagBitsType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::ImageUsageFlagBits, VkImageUsageFlagBits>::type;
+	using PipelineStageFlagsType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::PipelineStageFlags, VkPipelineStageFlags>::type;
+	using PresentModeType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::PresentModeKHR, VkPresentModeKHR>::type;
+	using SemaphoreType = typename std::conditional<bindingType == BindingType::Cpp, vk::Semaphore, VkSemaphore>::type;
+	using SurfaceFormatType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::SurfaceFormatKHR, VkSurfaceFormatKHR>::type;
+	using SurfaceTransformFlagBitsType = typename std::conditional<bindingType == BindingType::Cpp,
+	                                                               vk::SurfaceTransformFlagBitsKHR,
+	                                                               VkSurfaceTransformFlagBitsKHR>::type;
+	using SurfaceType = typename std::conditional<bindingType == BindingType::Cpp, vk::SurfaceKHR, VkSurfaceKHR>::type;
 
 	/**
 	 * @brief Constructor
@@ -93,17 +103,21 @@ class RenderContext
 	RenderContext(vkb::core::DeviceCpp                    &device,
 	              vk::SurfaceKHR                           surface,
 	              const vkb::Window                       &window,
-	              vk::PresentModeKHR                       present_mode                 = vk::PresentModeKHR::eFifo,
-	              const std::vector<vk::PresentModeKHR>   &present_mode_priority_list   = {vk::PresentModeKHR::eFifo, vk::PresentModeKHR::eMailbox},
-	              const std::vector<vk::SurfaceFormatKHR> &surface_format_priority_list = {{vk::Format::eR8G8B8A8Srgb, vk::ColorSpaceKHR::eSrgbNonlinear},
-	                                                                                       {vk::Format::eB8G8R8A8Srgb, vk::ColorSpaceKHR::eSrgbNonlinear}});
+	              vk::PresentModeKHR                       present_mode               = vk::PresentModeKHR::eFifo,
+	              const std::vector<vk::PresentModeKHR>   &present_mode_priority_list = {vk::PresentModeKHR::eFifo,
+	                                                                                     vk::PresentModeKHR::eMailbox},
+	              const std::vector<vk::SurfaceFormatKHR> &surface_format_priority_list = {
+	                  {vk::Format::eR8G8B8A8Srgb, vk::ColorSpaceKHR::eSrgbNonlinear},
+	                  {vk::Format::eB8G8R8A8Srgb, vk::ColorSpaceKHR::eSrgbNonlinear}});
 	RenderContext(vkb::core::DeviceC                    &device,
 	              VkSurfaceKHR                           surface,
 	              const vkb::Window                     &window,
 	              VkPresentModeKHR                       present_mode                 = VK_PRESENT_MODE_FIFO_KHR,
-	              const std::vector<VkPresentModeKHR>   &present_mode_priority_list   = {VK_PRESENT_MODE_FIFO_KHR, VK_PRESENT_MODE_MAILBOX_KHR},
-	              const std::vector<VkSurfaceFormatKHR> &surface_format_priority_list = {{VK_FORMAT_R8G8B8A8_SRGB, VK_COLORSPACE_SRGB_NONLINEAR_KHR},
-	                                                                                     {VK_FORMAT_B8G8R8A8_SRGB, VK_COLORSPACE_SRGB_NONLINEAR_KHR}});
+	              const std::vector<VkPresentModeKHR>   &present_mode_priority_list   = {VK_PRESENT_MODE_FIFO_KHR,
+	                                                                                     VK_PRESENT_MODE_MAILBOX_KHR},
+	              const std::vector<VkSurfaceFormatKHR> &surface_format_priority_list = {
+	                  {VK_FORMAT_R8G8B8A8_SRGB, VK_COLORSPACE_SRGB_NONLINEAR_KHR},
+	                  {VK_FORMAT_B8G8R8A8_SRGB, VK_COLORSPACE_SRGB_NONLINEAR_KHR}});
 
 	RenderContext(const RenderContext &) = delete;
 	RenderContext(RenderContext &&)      = delete;
@@ -120,7 +134,8 @@ class RenderContext
 	 * @returns A valid command buffer to record commands to be submitted
 	 * Also ensures that there is an active frame if there is no existing active frame already
 	 */
-	std::shared_ptr<vkb::core::CommandBuffer<bindingType>> begin(vkb::CommandBufferResetMode reset_mode = vkb::CommandBufferResetMode::ResetPool);
+	std::shared_ptr<vkb::core::CommandBuffer<bindingType>>
+	    begin(vkb::CommandBufferResetMode reset_mode = vkb::CommandBufferResetMode::ResetPool);
 
 	/**
 	 * @brief begin_frame
@@ -184,7 +199,9 @@ class RenderContext
 	 * @param thread_count The number of threads in the application, necessary to allocate this many resource pools for each RenderFrame
 	 * @param create_render_target_func A function delegate, used to create a RenderTarget
 	 */
-	void prepare(size_t thread_count = 1, typename vkb::rendering::RenderTarget<bindingType>::CreateFunc create_render_target_func = vkb::rendering::RenderTarget<bindingType>::DEFAULT_CREATE_FUNC);
+	void prepare(size_t                                                         thread_count = 1,
+	             typename vkb::rendering::RenderTarget<bindingType>::CreateFunc create_render_target_func =
+	                 vkb::rendering::RenderTarget<bindingType>::DEFAULT_CREATE_FUNC);
 
 	/**
 	 * @brief Recreates the RenderFrames, called after every update
@@ -215,12 +232,13 @@ class RenderContext
 	SemaphoreType submit(const QueueType                                                           &queue,
 	                     const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers,
 	                     SemaphoreType                                                              wait_semaphore,
-	                     PipelineStageFlagsType                                                     wait_pipeline_stage);
+	                     PipelineStageFlagsType wait_pipeline_stage);
 
 	/**
 	 * @brief Submits a command buffer related to a frame to a queue
 	 */
-	void submit(const QueueType &queue, const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers);
+	void submit(const QueueType                                                           &queue,
+	            const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers);
 
 	/**
 	 * @brief Updates the swapchains extent, if a swapchain exists
@@ -252,7 +270,8 @@ class RenderContext
 	 * @param compression The compression to use for swapchain images (default, fixed-rate, none)
 	 * @param compression_fixed_rate The rate to use, if compression is fixed-rate
 	 */
-	void update_swapchain(const ImageCompressionFlagsType compression, const ImageCompressionFixedRateFlagsType compression_fixed_rate);
+	void update_swapchain(const ImageCompressionFlagsType          compression,
+	                      const ImageCompressionFixedRateFlagsType compression_fixed_rate);
 
 	/**
 	 * @brief Waits a frame to finish its rendering
@@ -260,30 +279,35 @@ class RenderContext
 	virtual void wait_frame();
 
   private:
-	void          initialize_swapchain(vk::SurfaceKHR surface, vk::PresentModeKHR present_movde, std::vector<vk::PresentModeKHR> const &present_mode_priority_list, std::vector<vk::SurfaceFormatKHR> const &surface_format_priority_list);
+	void          initialize_swapchain(vk::SurfaceKHR                           surface,
+	                                   vk::PresentModeKHR                       present_movde,
+	                                   std::vector<vk::PresentModeKHR> const   &present_mode_priority_list,
+	                                   std::vector<vk::SurfaceFormatKHR> const &surface_format_priority_list);
 	void          submit_impl(const std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> &command_buffers);
 	vk::Semaphore submit_impl(vkb::core::HPPQueue const                                       &queue,
 	                          std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &command_buffers,
 	                          vk::Semaphore                                                    wait_semaphore,
 	                          vk::PipelineStageFlags                                           wait_pipeline_stage);
-	void          submit_impl(vkb::core::HPPQueue const &queue, std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &command_buffers);
+	void          submit_impl(vkb::core::HPPQueue const                                       &queue,
+	                          std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &command_buffers);
 	void          update_swapchain_impl(vk::Extent2D const &extent, vk::SurfaceTransformFlagBitsKHR transform);
 
   private:
-	vk::Semaphore                                                acquired_semaphore;
-	uint32_t                                                     active_frame_index        = 0;        // Current active frame index
-	RenderTargetCpp::CreateFunc                                  create_render_target_func = RenderTargetCpp::DEFAULT_CREATE_FUNC;
-	vkb::core::DeviceCpp                                        &device;
-	bool                                                         frame_active = false;        // Whether a frame is active or not
+	vk::Semaphore               acquired_semaphore;
+	uint32_t                    active_frame_index        = 0;        // Current active frame index
+	RenderTargetCpp::CreateFunc create_render_target_func = RenderTargetCpp::DEFAULT_CREATE_FUNC;
+	vkb::core::DeviceCpp       &device;
+	bool                        frame_active = false;        // Whether a frame is active or not
 	std::vector<std::unique_ptr<vkb::rendering::RenderFrameCpp>> frames;
-	vk::SurfaceTransformFlagBitsKHR                              pre_transform = vk::SurfaceTransformFlagBitsKHR::eIdentity;
-	bool                                                         prepared      = false;
-	const vkb::core::HPPQueue                                   &queue;        // If swapchain exists, then this will be a present supported queue, else a graphics queue
-	vk::Extent2D                                                 surface_extent;
-	std::unique_ptr<vkb::core::HPPSwapchain>                     swapchain;
-	vkb::core::HPPSwapchainProperties                            swapchain_properties;
-	size_t                                                       thread_count = 1;
-	const vkb::Window                                           &window;
+	vk::SurfaceTransformFlagBitsKHR pre_transform = vk::SurfaceTransformFlagBitsKHR::eIdentity;
+	bool                            prepared      = false;
+	const vkb::core::HPPQueue
+	    &queue;        // If swapchain exists, then this will be a present supported queue, else a graphics queue
+	vk::Extent2D                             surface_extent;
+	std::unique_ptr<vkb::core::HPPSwapchain> swapchain;
+	vkb::core::HPPSwapchainProperties        swapchain_properties;
+	size_t                                   thread_count = 1;
+	const vkb::Window                       &window;
 };
 
 using RenderContextC   = RenderContext<vkb::BindingType::C>;
@@ -325,29 +349,37 @@ inline RenderContextC::RenderContext(vkb::core::DeviceC                    &devi
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::initialize_swapchain(vk::SurfaceKHR                           surface,
-                                                             vk::PresentModeKHR                       present_mode,
-                                                             std::vector<vk::PresentModeKHR> const   &present_mode_priority_list,
-                                                             std::vector<vk::SurfaceFormatKHR> const &surface_format_priority_list)
+inline void RenderContext<bindingType>::initialize_swapchain(
+    vk::SurfaceKHR                           surface,
+    vk::PresentModeKHR                       present_mode,
+    std::vector<vk::PresentModeKHR> const   &present_mode_priority_list,
+    std::vector<vk::SurfaceFormatKHR> const &surface_format_priority_list)
 {
 	if (surface)
 	{
-		vk::SurfaceCapabilitiesKHR surface_properties = device.get_gpu().get_handle().getSurfaceCapabilitiesKHR(surface);
+		vk::SurfaceCapabilitiesKHR surface_properties =
+		    device.get_gpu().get_handle().getSurfaceCapabilitiesKHR(surface);
 
 		if (surface_properties.currentExtent.width == 0xFFFFFFFF)
 		{
-			swapchain =
-			    std::make_unique<vkb::core::HPPSwapchain>(device, surface, present_mode, present_mode_priority_list, surface_format_priority_list, surface_extent);
+			swapchain = std::make_unique<vkb::core::HPPSwapchain>(device,
+			                                                      surface,
+			                                                      present_mode,
+			                                                      present_mode_priority_list,
+			                                                      surface_format_priority_list,
+			                                                      surface_extent);
 		}
 		else
 		{
-			swapchain = std::make_unique<vkb::core::HPPSwapchain>(device, surface, present_mode, present_mode_priority_list, surface_format_priority_list);
+			swapchain = std::make_unique<vkb::core::HPPSwapchain>(
+			    device, surface, present_mode, present_mode_priority_list, surface_format_priority_list);
 		}
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline std::shared_ptr<vkb::core::CommandBuffer<bindingType>> RenderContext<bindingType>::begin(vkb::CommandBufferResetMode reset_mode)
+inline std::shared_ptr<vkb::core::CommandBuffer<bindingType>>
+    RenderContext<bindingType>::begin(vkb::CommandBufferResetMode reset_mode)
 {
 	assert(prepared && "HPPRenderContext not prepared for rendering, call prepare()");
 
@@ -368,7 +400,9 @@ inline std::shared_ptr<vkb::core::CommandBuffer<bindingType>> RenderContext<bind
 	}
 	else
 	{
-		return get_active_frame().get_command_pool(reinterpret_cast<vkb::Queue const &>(queue), reset_mode).request_command_buffer();
+		return get_active_frame()
+		    .get_command_pool(reinterpret_cast<vkb::Queue const &>(queue), reset_mode)
+		    .request_command_buffer();
 	}
 }
 
@@ -415,7 +449,7 @@ inline void RenderContext<bindingType>::begin_frame()
 			{
 				// Need to destroy and reallocate acquired_semaphore since it may have already been signaled
 				device.get_handle().destroySemaphore(acquired_semaphore);
-				acquired_semaphore                   = prev_frame.get_semaphore_pool().request_semaphore_with_ownership();
+				acquired_semaphore = prev_frame.get_semaphore_pool().request_semaphore_with_ownership();
 				std::tie(result, active_frame_index) = swapchain->acquire_next_image(acquired_semaphore);
 			}
 		}
@@ -449,7 +483,10 @@ inline void RenderContext<bindingType>::end_frame(SemaphoreType semaphore)
 	if (swapchain)
 	{
 		vk::SwapchainKHR   vk_swapchain = swapchain->get_handle();
-		vk::PresentInfoKHR present_info{.waitSemaphoreCount = 1, .swapchainCount = 1, .pSwapchains = &vk_swapchain, .pImageIndices = &active_frame_index};
+		vk::PresentInfoKHR present_info{.waitSemaphoreCount = 1,
+		                                .swapchainCount     = 1,
+		                                .pSwapchains        = &vk_swapchain,
+		                                .pImageIndices      = &active_frame_index};
 		if constexpr (bindingType == BindingType::Cpp)
 		{
 			present_info.pWaitSemaphores = &semaphore;
@@ -461,7 +498,9 @@ inline void RenderContext<bindingType>::end_frame(SemaphoreType semaphore)
 
 		vk::DisplayPresentInfoKHR disp_present_info;
 		if (device.get_gpu().is_extension_supported(VK_KHR_DISPLAY_SWAPCHAIN_EXTENSION_NAME) &&
-		    window.get_display_present_info(reinterpret_cast<VkDisplayPresentInfoKHR *>(&disp_present_info), surface_extent.width, surface_extent.height))
+		    window.get_display_present_info(reinterpret_cast<VkDisplayPresentInfoKHR *>(&disp_present_info),
+		                                    surface_extent.width,
+		                                    surface_extent.height))
 		{
 			// Add display present info if supported and wanted
 			present_info.pNext = &disp_present_info;
@@ -555,7 +594,8 @@ inline vkb::rendering::RenderFrame<bindingType> &RenderContext<bindingType>::get
 }
 
 template <vkb::BindingType bindingType>
-inline std::vector<std::unique_ptr<vkb::rendering::RenderFrame<bindingType>>> &RenderContext<bindingType>::get_render_frames()
+inline std::vector<std::unique_ptr<vkb::rendering::RenderFrame<bindingType>>> &
+    RenderContext<bindingType>::get_render_frames()
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -603,8 +643,9 @@ inline bool RenderContext<bindingType>::handle_surface_changes(bool force_update
 		return false;
 	}
 
-	vk::SurfaceCapabilitiesKHR surface_properties = device.get_gpu().get_handle().getSurfaceCapabilitiesKHR(swapchain->get_surface());
-	vk::Extent2D               cur_extent;
+	vk::SurfaceCapabilitiesKHR surface_properties =
+	    device.get_gpu().get_handle().getSurfaceCapabilitiesKHR(swapchain->get_surface());
+	vk::Extent2D cur_extent;
 
 #if defined(VK_USE_PLATFORM_WAYLAND_KHR)
 	// On Wayland, currentExtent is typically {0xFFFFFFFF, 0xFFFFFFFF}, meaning
@@ -645,7 +686,8 @@ inline bool RenderContext<bindingType>::has_swapchain()
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::prepare(size_t thread_count, typename vkb::rendering::RenderTarget<bindingType>::CreateFunc create_render_target_func_)
+inline void RenderContext<bindingType>::prepare(
+    size_t thread_count, typename vkb::rendering::RenderTarget<bindingType>::CreateFunc create_render_target_func_)
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -666,9 +708,11 @@ inline void RenderContext<bindingType>::prepare(size_t thread_count, typename vk
 
 		for (auto &image_handle : swapchain->get_images())
 		{
-			vkb::core::HPPImage swapchain_image{device, image_handle, extent, swapchain->get_format(), swapchain->get_usage()};
-			auto                render_target = create_render_target_func(std::move(swapchain_image));
-			frames.emplace_back(std::make_unique<vkb::rendering::RenderFrameCpp>(device, std::move(render_target), thread_count));
+			vkb::core::HPPImage swapchain_image{
+			    device, image_handle, extent, swapchain->get_format(), swapchain->get_usage()};
+			auto render_target = create_render_target_func(std::move(swapchain_image));
+			frames.emplace_back(
+			    std::make_unique<vkb::rendering::RenderFrameCpp>(device, std::move(render_target), thread_count));
 		}
 	}
 	else
@@ -676,14 +720,16 @@ inline void RenderContext<bindingType>::prepare(size_t thread_count, typename vk
 		// Otherwise, create a single RenderFrame
 		swapchain = nullptr;
 
-		auto color_image = vkb::core::HPPImage{device,
-		                                       vk::Extent3D{surface_extent.width, surface_extent.height, 1},
-		                                       DEFAULT_VK_FORMAT,        // We can use any format here that we like
-		                                       vk::ImageUsageFlagBits::eColorAttachment | vk::ImageUsageFlagBits::eTransferSrc,
-		                                       VMA_MEMORY_USAGE_GPU_ONLY};
+		auto color_image =
+		    vkb::core::HPPImage{device,
+			                    vk::Extent3D{surface_extent.width, surface_extent.height, 1},
+			                    DEFAULT_VK_FORMAT,        // We can use any format here that we like
+			                    vk::ImageUsageFlagBits::eColorAttachment | vk::ImageUsageFlagBits::eTransferSrc,
+			                    VMA_MEMORY_USAGE_GPU_ONLY};
 
 		std::unique_ptr<RenderTargetCpp> render_target = create_render_target_func(std::move(color_image));
-		frames.emplace_back(std::make_unique<vkb::rendering::RenderFrameCpp>(device, std::move(render_target), thread_count));
+		frames.emplace_back(
+		    std::make_unique<vkb::rendering::RenderFrameCpp>(device, std::move(render_target), thread_count));
 	}
 
 	this->thread_count = thread_count;
@@ -702,7 +748,8 @@ inline void RenderContext<bindingType>::recreate()
 
 	for (auto &image_handle : swapchain->get_images())
 	{
-		vkb::core::HPPImage swapchain_image{device, image_handle, extent, swapchain->get_format(), swapchain->get_usage()};
+		vkb::core::HPPImage swapchain_image{
+		    device, image_handle, extent, swapchain->get_format(), swapchain->get_usage()};
 
 		auto render_target = create_render_target_func(std::move(swapchain_image));
 
@@ -713,7 +760,8 @@ inline void RenderContext<bindingType>::recreate()
 		else
 		{
 			// Create a new frame if the new swapchain has more images than current frames
-			frames.emplace_back(std::make_unique<vkb::rendering::RenderFrameCpp>(device, std::move(render_target), thread_count));
+			frames.emplace_back(
+			    std::make_unique<vkb::rendering::RenderFrameCpp>(device, std::move(render_target), thread_count));
 		}
 
 		++frame_it;
@@ -735,8 +783,9 @@ inline void RenderContext<bindingType>::recreate_swapchain()
 
 	for (auto &image_handle : swapchain->get_images())
 	{
-		vkb::core::HPPImage swapchain_image{device, image_handle, extent, swapchain->get_format(), swapchain->get_usage()};
-		auto                render_target = create_render_target_func(std::move(swapchain_image));
+		vkb::core::HPPImage swapchain_image{
+		    device, image_handle, extent, swapchain->get_format(), swapchain->get_usage()};
+		auto render_target = create_render_target_func(std::move(swapchain_image));
 		(*frame_it)->update_render_target(std::move(render_target));
 
 		++frame_it;
@@ -769,7 +818,8 @@ inline void RenderContext<bindingType>::submit(std::shared_ptr<vkb::core::Comman
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::submit(const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers)
+inline void RenderContext<bindingType>::submit(
+    const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers)
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -777,12 +827,14 @@ inline void RenderContext<bindingType>::submit(const std::vector<std::shared_ptr
 	}
 	else
 	{
-		submit_impl(reinterpret_cast<std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &>(command_buffers));
+		submit_impl(
+		    reinterpret_cast<std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &>(command_buffers));
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::submit_impl(std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &command_buffers)
+inline void RenderContext<bindingType>::submit_impl(
+    std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &command_buffers)
 {
 	assert(frame_active && "RenderContext is inactive, cannot submit command buffer. Please call begin()");
 
@@ -791,7 +843,8 @@ inline void RenderContext<bindingType>::submit_impl(std::vector<std::shared_ptr<
 	if (swapchain)
 	{
 		assert(acquired_semaphore && "We do not have acquired_semaphore, it was probably consumed?\n");
-		render_semaphore = submit_impl(queue, command_buffers, acquired_semaphore, vk::PipelineStageFlagBits::eColorAttachmentOutput);
+		render_semaphore =
+		    submit_impl(queue, command_buffers, acquired_semaphore, vk::PipelineStageFlagBits::eColorAttachmentOutput);
 	}
 	else
 	{
@@ -802,11 +855,11 @@ inline void RenderContext<bindingType>::submit_impl(std::vector<std::shared_ptr<
 }
 
 template <vkb::BindingType bindingType>
-inline typename RenderContext<bindingType>::SemaphoreType
-    RenderContext<bindingType>::submit(const QueueType                                                           &queue,
-                                       const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers,
-                                       SemaphoreType                                                              wait_semaphore,
-                                       PipelineStageFlagsType                                                     wait_pipeline_stage)
+inline typename RenderContext<bindingType>::SemaphoreType RenderContext<bindingType>::submit(
+    const QueueType                                                           &queue,
+    const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers,
+    SemaphoreType                                                              wait_semaphore,
+    PipelineStageFlagsType                                                     wait_pipeline_stage)
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -814,21 +867,24 @@ inline typename RenderContext<bindingType>::SemaphoreType
 	}
 	else
 	{
-		return static_cast<VkSemaphore>(submit_impl(reinterpret_cast<vkb::core::HPPQueue const &>(queue),
-		                                            reinterpret_cast<std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &>(command_buffers),
-		                                            static_cast<vk::Semaphore>(wait_semaphore),
-		                                            static_cast<vk::PipelineStageFlags>(wait_pipeline_stage)));
+		return static_cast<VkSemaphore>(submit_impl(
+		    reinterpret_cast<vkb::core::HPPQueue const &>(queue),
+		    reinterpret_cast<std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &>(command_buffers),
+		    static_cast<vk::Semaphore>(wait_semaphore),
+		    static_cast<vk::PipelineStageFlags>(wait_pipeline_stage)));
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline vk::Semaphore RenderContext<bindingType>::submit_impl(const vkb::core::HPPQueue                                       &queue,
-                                                             const std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> &command_buffers,
-                                                             vk::Semaphore                                                    wait_semaphore,
-                                                             vk::PipelineStageFlags                                           wait_pipeline_stage)
+inline vk::Semaphore RenderContext<bindingType>::submit_impl(
+    const vkb::core::HPPQueue                                       &queue,
+    const std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> &command_buffers,
+    vk::Semaphore                                                    wait_semaphore,
+    vk::PipelineStageFlags                                           wait_pipeline_stage)
 {
 	std::vector<vk::CommandBuffer> cmd_buf_handles(command_buffers.size(), nullptr);
-	std::ranges::transform(command_buffers, cmd_buf_handles.begin(), [](auto const &cmd_buf) { return cmd_buf->get_handle(); });
+	std::ranges::transform(
+	    command_buffers, cmd_buf_handles.begin(), [](auto const &cmd_buf) { return cmd_buf->get_handle(); });
 
 	vkb::rendering::RenderFrameCpp &frame = *frames[active_frame_index];
 
@@ -854,8 +910,8 @@ inline vk::Semaphore RenderContext<bindingType>::submit_impl(const vkb::core::HP
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::submit(const QueueType                                                           &queue,
-                                               const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers)
+inline void RenderContext<bindingType>::submit(
+    const QueueType &queue, const std::vector<std::shared_ptr<vkb::core::CommandBuffer<bindingType>>> &command_buffers)
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -863,19 +919,22 @@ inline void RenderContext<bindingType>::submit(const QueueType                  
 	}
 	else
 	{
-		submit_impl(reinterpret_cast<vkb::core::HPPQueue const &>(queue),
-		            reinterpret_cast<std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &>(command_buffers));
+		submit_impl(
+		    reinterpret_cast<vkb::core::HPPQueue const &>(queue),
+		    reinterpret_cast<std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> const &>(command_buffers));
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::submit_impl(vkb::core::HPPQueue const                                       &queue,
-                                                    const std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> &command_buffers)
+inline void RenderContext<bindingType>::submit_impl(
+    vkb::core::HPPQueue const &queue, const std::vector<std::shared_ptr<vkb::core::CommandBufferCpp>> &command_buffers)
 {
 	std::vector<vk::CommandBuffer> cmd_buf_handles(command_buffers.size(), nullptr);
-	std::ranges::transform(command_buffers, cmd_buf_handles.begin(), [](auto const &cmd_buf) { return cmd_buf->get_handle(); });
+	std::ranges::transform(
+	    command_buffers, cmd_buf_handles.begin(), [](auto const &cmd_buf) { return cmd_buf->get_handle(); });
 
-	vk::SubmitInfo submit_info{.commandBufferCount = to_u32(cmd_buf_handles.size()), .pCommandBuffers = cmd_buf_handles.data()};
+	vk::SubmitInfo submit_info{.commandBufferCount = to_u32(cmd_buf_handles.size()),
+	                           .pCommandBuffers    = cmd_buf_handles.data()};
 
 	vk::Fence fence = frames[active_frame_index]->get_fence_pool().request_fence();
 
@@ -933,15 +992,17 @@ inline void RenderContext<bindingType>::update_swapchain(const std::set<ImageUsa
 	}
 	else
 	{
-		swapchain = std::make_unique<vkb::core::HPPSwapchain>(reinterpret_cast<vkb::core::HPPSwapchain &>(*swapchain),
-		                                                      reinterpret_cast<std::set<vk::ImageUsageFlagBits> const &>(image_usage_flags));
+		swapchain = std::make_unique<vkb::core::HPPSwapchain>(
+		    reinterpret_cast<vkb::core::HPPSwapchain &>(*swapchain),
+		    reinterpret_cast<std::set<vk::ImageUsageFlagBits> const &>(image_usage_flags));
 	}
 
 	recreate();
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::update_swapchain(const Extent2DType &extent, const SurfaceTransformFlagBitsType transform)
+inline void RenderContext<bindingType>::update_swapchain(const Extent2DType                &extent,
+                                                         const SurfaceTransformFlagBitsType transform)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -949,16 +1010,19 @@ inline void RenderContext<bindingType>::update_swapchain(const Extent2DType &ext
 	}
 	else
 	{
-		update_swapchain_impl(reinterpret_cast<vk::Extent2D const &>(extent), static_cast<vk::SurfaceTransformFlagBitsKHR>(transform));
+		update_swapchain_impl(reinterpret_cast<vk::Extent2D const &>(extent),
+		                      static_cast<vk::SurfaceTransformFlagBitsKHR>(transform));
 	}
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::update_swapchain_impl(vk::Extent2D const &extent, vk::SurfaceTransformFlagBitsKHR transform)
+inline void RenderContext<bindingType>::update_swapchain_impl(vk::Extent2D const             &extent,
+                                                              vk::SurfaceTransformFlagBitsKHR transform)
 {
 	if (!swapchain)
 	{
-		LOGW("Can't update the swapchains extent and surface transform. No swapchain, offscreen rendering detected, skipping.");
+		LOGW("Can't update the swapchains extent and surface transform. No swapchain, offscreen rendering detected, "
+		     "skipping.");
 		return;
 	}
 
@@ -966,7 +1030,8 @@ inline void RenderContext<bindingType>::update_swapchain_impl(vk::Extent2D const
 
 	auto width  = extent.width;
 	auto height = extent.height;
-	if (transform == vk::SurfaceTransformFlagBitsKHR::eRotate90 || transform == vk::SurfaceTransformFlagBitsKHR::eRotate270)
+	if (transform == vk::SurfaceTransformFlagBitsKHR::eRotate90 ||
+	    transform == vk::SurfaceTransformFlagBitsKHR::eRotate270)
 	{
 		// Pre-rotation: always use native orientation i.e. if rotated, use width and height of identity transform
 		std::swap(width, height);
@@ -981,8 +1046,9 @@ inline void RenderContext<bindingType>::update_swapchain_impl(vk::Extent2D const
 }
 
 template <vkb::BindingType bindingType>
-inline void RenderContext<bindingType>::update_swapchain(const ImageCompressionFlagsType          compression,
-                                                         const ImageCompressionFixedRateFlagsType compression_fixed_rate)
+inline void
+    RenderContext<bindingType>::update_swapchain(const ImageCompressionFlagsType          compression,
+	                                             const ImageCompressionFixedRateFlagsType compression_fixed_rate)
 {
 	if (!swapchain)
 	{
@@ -998,9 +1064,10 @@ inline void RenderContext<bindingType>::update_swapchain(const ImageCompressionF
 	}
 	else
 	{
-		swapchain = std::make_unique<vkb::core::HPPSwapchain>(reinterpret_cast<vkb::core::HPPSwapchain &>(*swapchain),
-		                                                      static_cast<vk::ImageCompressionFlagsEXT>(compression),
-		                                                      static_cast<vk::ImageCompressionFixedRateFlagsEXT>(compression_fixed_rate));
+		swapchain = std::make_unique<vkb::core::HPPSwapchain>(
+		    reinterpret_cast<vkb::core::HPPSwapchain &>(*swapchain),
+		    static_cast<vk::ImageCompressionFlagsEXT>(compression),
+		    static_cast<vk::ImageCompressionFixedRateFlagsEXT>(compression_fixed_rate));
 	}
 
 	recreate();

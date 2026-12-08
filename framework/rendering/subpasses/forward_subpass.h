@@ -92,7 +92,8 @@ inline ForwardSubpass<bindingType>::ForwardSubpass(vkb::rendering::RenderContext
 template <vkb::BindingType bindingType>
 inline void ForwardSubpass<bindingType>::draw(vkb::core::CommandBuffer<bindingType> &command_buffer)
 {
-	this->template allocate_lights<ForwardLights>(this->get_scene().template get_components<sg::Light>(), MAX_FORWARD_LIGHT_COUNT);
+	this->template allocate_lights<ForwardLights>(this->get_scene().template get_components<sg::Light>(),
+	                                              MAX_FORWARD_LIGHT_COUNT);
 	command_buffer.bind_lighting(this->get_lighting_state(), 0, 4);
 
 	GeometrySubpass<bindingType>::draw(command_buffer);
@@ -107,8 +108,10 @@ inline void ForwardSubpass<bindingType>::prepare()
 		for (auto &sub_mesh : mesh->get_submeshes())
 		{
 			auto &variant     = sub_mesh->get_mut_shader_variant();
-			auto &vert_module = device.get_resource_cache().request_shader_module(vk::ShaderStageFlagBits::eVertex, this->get_vertex_shader(), variant);
-			auto &frag_module = device.get_resource_cache().request_shader_module(vk::ShaderStageFlagBits::eFragment, this->get_fragment_shader(), variant);
+			auto &vert_module = device.get_resource_cache().request_shader_module(
+			    vk::ShaderStageFlagBits::eVertex, this->get_vertex_shader(), variant);
+			auto &frag_module = device.get_resource_cache().request_shader_module(
+			    vk::ShaderStageFlagBits::eFragment, this->get_fragment_shader(), variant);
 		}
 	}
 }

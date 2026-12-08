@@ -29,10 +29,12 @@ namespace rendering
 template <BindingType bindingType>
 struct ColorBlendAttachmentState
 {
-	using BlendFactorType         = typename std::conditional<bindingType == BindingType::Cpp, vk::BlendFactor, VkBlendFactor>::type;
-	using BlendOpType             = typename std::conditional<bindingType == BindingType::Cpp, vk::BlendOp, VkBlendOp>::type;
-	using Bool32Type              = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
-	using ColorComponentFlagsType = typename std::conditional<bindingType == BindingType::Cpp, vk::ColorComponentFlags, VkColorComponentFlags>::type;
+	using BlendFactorType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::BlendFactor, VkBlendFactor>::type;
+	using BlendOpType = typename std::conditional<bindingType == BindingType::Cpp, vk::BlendOp, VkBlendOp>::type;
+	using Bool32Type  = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using ColorComponentFlagsType = typename std::
+	    conditional<bindingType == BindingType::Cpp, vk::ColorComponentFlags, VkColorComponentFlags>::type;
 
   private:
 	constexpr BlendOpType default_blend_op() const
@@ -75,11 +77,13 @@ struct ColorBlendAttachmentState
 	{
 		if constexpr (bindingType == BindingType::Cpp)
 		{
-			return vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG | vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
+			return vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG | vk::ColorComponentFlagBits::eB |
+			       vk::ColorComponentFlagBits::eA;
 		}
 		else
 		{
-			return VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+			return VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT |
+			       VK_COLOR_COMPONENT_A_BIT;
 		}
 	}
 
@@ -98,11 +102,14 @@ using ColorBlendAttachmentStateC   = ColorBlendAttachmentState<vkb::BindingType:
 using ColorBlendAttachmentStateCpp = ColorBlendAttachmentState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator==(vkb::rendering::ColorBlendAttachmentState<bindingType> const &lhs, vkb::rendering::ColorBlendAttachmentState<bindingType> const &rhs)
+inline bool operator==(vkb::rendering::ColorBlendAttachmentState<bindingType> const &lhs,
+                       vkb::rendering::ColorBlendAttachmentState<bindingType> const &rhs)
 {
-	return lhs.blend_enable == rhs.blend_enable && lhs.src_color_blend_factor == rhs.src_color_blend_factor && lhs.dst_color_blend_factor == rhs.dst_color_blend_factor &&
-	       lhs.color_blend_op == rhs.color_blend_op && lhs.src_alpha_blend_factor == rhs.src_alpha_blend_factor && lhs.dst_alpha_blend_factor == rhs.dst_alpha_blend_factor &&
-	       lhs.alpha_blend_op == rhs.alpha_blend_op && lhs.color_write_mask == rhs.color_write_mask;
+	return lhs.blend_enable == rhs.blend_enable && lhs.src_color_blend_factor == rhs.src_color_blend_factor &&
+	       lhs.dst_color_blend_factor == rhs.dst_color_blend_factor && lhs.color_blend_op == rhs.color_blend_op &&
+	       lhs.src_alpha_blend_factor == rhs.src_alpha_blend_factor &&
+	       lhs.dst_alpha_blend_factor == rhs.dst_alpha_blend_factor && lhs.alpha_blend_op == rhs.alpha_blend_op &&
+	       lhs.color_write_mask == rhs.color_write_mask;
 }
 
 //==============================================================================
@@ -136,9 +143,11 @@ using ColorBlendStateC   = ColorBlendState<vkb::BindingType::C>;
 using ColorBlendStateCpp = ColorBlendState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator!=(vkb::rendering::ColorBlendState<bindingType> const &lhs, vkb::rendering::ColorBlendState<bindingType> const &rhs)
+inline bool operator!=(vkb::rendering::ColorBlendState<bindingType> const &lhs,
+                       vkb::rendering::ColorBlendState<bindingType> const &rhs)
 {
-	return lhs.logic_op_enable != rhs.logic_op_enable || lhs.logic_op != rhs.logic_op || lhs.attachments != rhs.attachments;
+	return lhs.logic_op_enable != rhs.logic_op_enable || lhs.logic_op != rhs.logic_op ||
+	       lhs.attachments != rhs.attachments;
 }
 
 //==============================================================================
@@ -185,9 +194,11 @@ using StencilOpStateC   = StencilOpState<vkb::BindingType::C>;
 using StencilOpStateCpp = StencilOpState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator!=(vkb::rendering::StencilOpState<bindingType> const &lhs, vkb::rendering::StencilOpState<bindingType> const &rhs)
+inline bool operator!=(vkb::rendering::StencilOpState<bindingType> const &lhs,
+                       vkb::rendering::StencilOpState<bindingType> const &rhs)
 {
-	return lhs.fail_op != rhs.fail_op || lhs.pass_op != rhs.pass_op || lhs.depth_fail_op != rhs.depth_fail_op || lhs.compare_op != rhs.compare_op;
+	return lhs.fail_op != rhs.fail_op || lhs.pass_op != rhs.pass_op || lhs.depth_fail_op != rhs.depth_fail_op ||
+	       lhs.compare_op != rhs.compare_op;
 }
 
 //==============================================================================
@@ -212,9 +223,10 @@ struct DepthStencilState
 	}
 
   public:
-	Bool32Type                                  depth_test_enable        = true;
-	Bool32Type                                  depth_write_enable       = true;
-	CompareOpType                               depth_compare_op         = default_depth_compare_op();        // Note: Using reversed depth-buffer for increased precision, so Greater depth values are kept
+	Bool32Type    depth_test_enable  = true;
+	Bool32Type    depth_write_enable = true;
+	CompareOpType depth_compare_op =
+	    default_depth_compare_op();        // Note: Using reversed depth-buffer for increased precision, so Greater depth values are kept
 	Bool32Type                                  depth_bounds_test_enable = false;
 	Bool32Type                                  stencil_test_enable      = false;
 	vkb::rendering::StencilOpState<bindingType> front{};
@@ -225,10 +237,13 @@ using DepthStencilStateC   = DepthStencilState<vkb::BindingType::C>;
 using DepthStencilStateCpp = DepthStencilState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-bool operator!=(vkb::rendering::DepthStencilState<bindingType> const &lhs, vkb::rendering::DepthStencilState<bindingType> const &rhs)
+bool operator!=(vkb::rendering::DepthStencilState<bindingType> const &lhs,
+                vkb::rendering::DepthStencilState<bindingType> const &rhs)
 {
-	return lhs.depth_test_enable != rhs.depth_test_enable || lhs.depth_write_enable != rhs.depth_write_enable || lhs.depth_compare_op != rhs.depth_compare_op ||
-	       lhs.depth_bounds_test_enable != rhs.depth_bounds_test_enable || lhs.stencil_test_enable != rhs.stencil_test_enable || lhs.front != rhs.front || lhs.back != rhs.back;
+	return lhs.depth_test_enable != rhs.depth_test_enable || lhs.depth_write_enable != rhs.depth_write_enable ||
+	       lhs.depth_compare_op != rhs.depth_compare_op ||
+	       lhs.depth_bounds_test_enable != rhs.depth_bounds_test_enable ||
+	       lhs.stencil_test_enable != rhs.stencil_test_enable || lhs.front != rhs.front || lhs.back != rhs.back;
 }
 
 //==============================================================================
@@ -236,8 +251,9 @@ bool operator!=(vkb::rendering::DepthStencilState<bindingType> const &lhs, vkb::
 template <BindingType bindingType>
 struct InputAssemblyState
 {
-	using Bool32Type            = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
-	using PrimitiveTopologyType = typename std::conditional<bindingType == BindingType::Cpp, vk::PrimitiveTopology, VkPrimitiveTopology>::type;
+	using Bool32Type = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using PrimitiveTopologyType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::PrimitiveTopology, VkPrimitiveTopology>::type;
 
   private:
 	constexpr PrimitiveTopologyType default_topology() const
@@ -261,7 +277,8 @@ using InputAssemblyStateC   = InputAssemblyState<vkb::BindingType::C>;
 using InputAssemblyStateCpp = InputAssemblyState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator!=(vkb::rendering::InputAssemblyState<bindingType> const &lhs, vkb::rendering::InputAssemblyState<bindingType> const &rhs)
+inline bool operator!=(vkb::rendering::InputAssemblyState<bindingType> const &lhs,
+                       vkb::rendering::InputAssemblyState<bindingType> const &rhs)
 {
 	return lhs.topology != rhs.topology || lhs.primitive_restart_enable != rhs.primitive_restart_enable;
 }
@@ -271,9 +288,11 @@ inline bool operator!=(vkb::rendering::InputAssemblyState<bindingType> const &lh
 template <BindingType bindingType>
 struct MultisampleState
 {
-	using Bool32Type              = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
-	using SampleCountFlagBitsType = typename std::conditional<bindingType == BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
-	using SampleMaskType          = typename std::conditional<bindingType == BindingType::Cpp, vk::SampleMask, VkSampleMask>::type;
+	using Bool32Type = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using SampleCountFlagBitsType = typename std::
+	    conditional<bindingType == BindingType::Cpp, vk::SampleCountFlagBits, VkSampleCountFlagBits>::type;
+	using SampleMaskType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::SampleMask, VkSampleMask>::type;
 
   private:
 	constexpr SampleCountFlagBitsType default_rasterization_samples() const
@@ -313,10 +332,13 @@ using MultisampleStateC   = MultisampleState<vkb::BindingType::C>;
 using MultisampleStateCpp = MultisampleState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator!=(vkb::rendering::MultisampleState<bindingType> const &lhs, vkb::rendering::MultisampleState<bindingType> const &rhs)
+inline bool operator!=(vkb::rendering::MultisampleState<bindingType> const &lhs,
+                       vkb::rendering::MultisampleState<bindingType> const &rhs)
 {
-	return lhs.rasterization_samples != rhs.rasterization_samples || lhs.sample_shading_enable != rhs.sample_shading_enable || lhs.min_sample_shading != rhs.min_sample_shading ||
-	       lhs.sample_mask != rhs.sample_mask || lhs.alpha_to_coverage_enable != rhs.alpha_to_coverage_enable || lhs.alpha_to_one_enable != rhs.alpha_to_one_enable;
+	return lhs.rasterization_samples != rhs.rasterization_samples ||
+	       lhs.sample_shading_enable != rhs.sample_shading_enable || lhs.min_sample_shading != rhs.min_sample_shading ||
+	       lhs.sample_mask != rhs.sample_mask || lhs.alpha_to_coverage_enable != rhs.alpha_to_coverage_enable ||
+	       lhs.alpha_to_one_enable != rhs.alpha_to_one_enable;
 }
 
 //==============================================================================
@@ -324,10 +346,12 @@ inline bool operator!=(vkb::rendering::MultisampleState<bindingType> const &lhs,
 template <BindingType bindingType>
 struct RasterizationState
 {
-	using Bool32Type        = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
-	using CullModeFlagsType = typename std::conditional<bindingType == BindingType::Cpp, vk::CullModeFlags, VkCullModeFlags>::type;
-	using FrontFaceType     = typename std::conditional<bindingType == BindingType::Cpp, vk::FrontFace, VkFrontFace>::type;
-	using PolygonModeType   = typename std::conditional<bindingType == BindingType::Cpp, vk::PolygonMode, VkPolygonMode>::type;
+	using Bool32Type = typename std::conditional<bindingType == BindingType::Cpp, vk::Bool32, VkBool32>::type;
+	using CullModeFlagsType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::CullModeFlags, VkCullModeFlags>::type;
+	using FrontFaceType = typename std::conditional<bindingType == BindingType::Cpp, vk::FrontFace, VkFrontFace>::type;
+	using PolygonModeType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vk::PolygonMode, VkPolygonMode>::type;
 
   private:
 	constexpr CullModeFlagsType default_cull_mode() const
@@ -379,10 +403,13 @@ using RasterizationStateC   = RasterizationState<vkb::BindingType::C>;
 using RasterizationStateCpp = RasterizationState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator!=(vkb::rendering::RasterizationState<bindingType> const &lhs, vkb::rendering::RasterizationState<bindingType> const &rhs)
+inline bool operator!=(vkb::rendering::RasterizationState<bindingType> const &lhs,
+                       vkb::rendering::RasterizationState<bindingType> const &rhs)
 {
-	return lhs.depth_clamp_enable != rhs.depth_clamp_enable || lhs.rasterizer_discard_enable != rhs.rasterizer_discard_enable || lhs.polygon_mode != rhs.polygon_mode ||
-	       lhs.cull_mode != rhs.cull_mode || lhs.front_face != rhs.front_face || lhs.depth_bias_enable != rhs.depth_bias_enable;
+	return lhs.depth_clamp_enable != rhs.depth_clamp_enable ||
+	       lhs.rasterizer_discard_enable != rhs.rasterizer_discard_enable || lhs.polygon_mode != rhs.polygon_mode ||
+	       lhs.cull_mode != rhs.cull_mode || lhs.front_face != rhs.front_face ||
+	       lhs.depth_bias_enable != rhs.depth_bias_enable;
 }
 
 //==============================================================================
@@ -390,8 +417,12 @@ inline bool operator!=(vkb::rendering::RasterizationState<bindingType> const &lh
 template <BindingType bindingType>
 struct VertexInputState
 {
-	using VertexInputAttributeDescriptionType = typename std::conditional<bindingType == BindingType::Cpp, vk::VertexInputAttributeDescription, VkVertexInputAttributeDescription>::type;
-	using VertexInputBindingDescriptionType   = typename std::conditional<bindingType == BindingType::Cpp, vk::VertexInputBindingDescription, VkVertexInputBindingDescription>::type;
+	using VertexInputAttributeDescriptionType = typename std::conditional<bindingType == BindingType::Cpp,
+	                                                                      vk::VertexInputAttributeDescription,
+	                                                                      VkVertexInputAttributeDescription>::type;
+	using VertexInputBindingDescriptionType   = typename std::conditional<bindingType == BindingType::Cpp,
+	                                                                      vk::VertexInputBindingDescription,
+	                                                                      VkVertexInputBindingDescription>::type;
 
 	std::vector<VertexInputBindingDescriptionType>   bindings;
 	std::vector<VertexInputAttributeDescriptionType> attributes;
@@ -401,7 +432,8 @@ using VertexInputStateC   = VertexInputState<vkb::BindingType::C>;
 using VertexInputStateCpp = VertexInputState<vkb::BindingType::Cpp>;
 
 template <BindingType bindingType>
-inline bool operator!=(vkb::rendering::VertexInputState<bindingType> const &lhs, vkb::rendering::VertexInputState<bindingType> const &rhs)
+inline bool operator!=(vkb::rendering::VertexInputState<bindingType> const &lhs,
+                       vkb::rendering::VertexInputState<bindingType> const &rhs)
 {
 	return lhs.bindings != rhs.bindings || lhs.attributes != rhs.attributes;
 }
@@ -435,8 +467,9 @@ class SpecializationConstantState
 	void set_specialization_constant_state(const std::map<uint32_t, std::vector<uint8_t>> &state);
 
   private:
-	bool                                     dirty = false;
-	std::map<uint32_t, std::vector<uint8_t>> specialization_constant_state;        // Map tracking state of the Specialization Constants
+	bool dirty = false;
+	std::map<uint32_t, std::vector<uint8_t>>
+	    specialization_constant_state;        // Map tracking state of the Specialization Constants
 };
 
 inline void SpecializationConstantState::clear_dirty()
@@ -444,7 +477,8 @@ inline void SpecializationConstantState::clear_dirty()
 	dirty = false;
 }
 
-inline std::map<uint32_t, std::vector<uint8_t>> const &SpecializationConstantState::get_specialization_constant_state() const
+inline std::map<uint32_t, std::vector<uint8_t>> const &
+    SpecializationConstantState::get_specialization_constant_state() const
 {
 	return specialization_constant_state;
 }
@@ -490,7 +524,8 @@ inline void SpecializationConstantState::set_constant(uint32_t constant_id, cons
 	specialization_constant_state[constant_id] = value;
 }
 
-inline void SpecializationConstantState::set_specialization_constant_state(const std::map<uint32_t, std::vector<uint8_t>> &state)
+inline void SpecializationConstantState::set_specialization_constant_state(
+    const std::map<uint32_t, std::vector<uint8_t>> &state)
 {
 	specialization_constant_state = state;
 }
@@ -500,8 +535,10 @@ inline void SpecializationConstantState::set_specialization_constant_state(const
 template <BindingType bindingType>
 class PipelineState
 {
-	using PipelineLayoutType = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPPipelineLayout, vkb::PipelineLayout>::type;
-	using RenderPassType     = typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPRenderPass, vkb::RenderPass>::type;
+	using PipelineLayoutType = typename std::
+	    conditional<bindingType == BindingType::Cpp, vkb::core::HPPPipelineLayout, vkb::PipelineLayout>::type;
+	using RenderPassType =
+	    typename std::conditional<bindingType == BindingType::Cpp, vkb::core::HPPRenderPass, vkb::RenderPass>::type;
 
   public:
 	void                                                   clear_dirty();
@@ -518,17 +555,17 @@ class PipelineState
 	vkb::rendering::ViewportState const                   &get_viewport_state() const;
 	bool                                                   is_dirty() const;
 	void                                                   reset();
-	void                                                   set_color_blend_state(vkb::rendering::ColorBlendState<bindingType> const &color_blend_state);
-	void                                                   set_depth_stencil_state(vkb::rendering::DepthStencilState<bindingType> const &depth_stencil_state);
-	void                                                   set_input_assembly_state(vkb::rendering::InputAssemblyState<bindingType> const &input_assembly_state);
-	void                                                   set_multisample_state(vkb::rendering::MultisampleState<bindingType> const &multisample_state);
-	void                                                   set_pipeline_layout(PipelineLayoutType const &pipeline_layout);
-	void                                                   set_rasterization_state(vkb::rendering::RasterizationState<bindingType> const &rasterization_state);
-	void                                                   set_render_pass(RenderPassType const &render_pass);
-	void                                                   set_specialization_constant(uint32_t constant_id, const std::vector<uint8_t> &data);
-	void                                                   set_subpass_index(uint32_t subpass_index);
-	void                                                   set_vertex_input_state(vkb::rendering::VertexInputState<bindingType> const &vertex_input_state);
-	void                                                   set_viewport_state(vkb::rendering::ViewportState const &viewport_state);
+	void set_color_blend_state(vkb::rendering::ColorBlendState<bindingType> const &color_blend_state);
+	void set_depth_stencil_state(vkb::rendering::DepthStencilState<bindingType> const &depth_stencil_state);
+	void set_input_assembly_state(vkb::rendering::InputAssemblyState<bindingType> const &input_assembly_state);
+	void set_multisample_state(vkb::rendering::MultisampleState<bindingType> const &multisample_state);
+	void set_pipeline_layout(PipelineLayoutType const &pipeline_layout);
+	void set_rasterization_state(vkb::rendering::RasterizationState<bindingType> const &rasterization_state);
+	void set_render_pass(RenderPassType const &render_pass);
+	void set_specialization_constant(uint32_t constant_id, const std::vector<uint8_t> &data);
+	void set_subpass_index(uint32_t subpass_index);
+	void set_vertex_input_state(vkb::rendering::VertexInputState<bindingType> const &vertex_input_state);
+	void set_viewport_state(vkb::rendering::ViewportState const &viewport_state);
 
   private:
 	void set_color_blend_state_impl(vkb::rendering::ColorBlendStateCpp const &color_blend_state);
@@ -592,7 +629,8 @@ inline vkb::rendering::DepthStencilState<bindingType> const &PipelineState<bindi
 }
 
 template <BindingType bindingType>
-inline vkb::rendering::InputAssemblyState<bindingType> const &PipelineState<bindingType>::get_input_assembly_state() const
+inline vkb::rendering::InputAssemblyState<bindingType> const &
+    PipelineState<bindingType>::get_input_assembly_state() const
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -618,7 +656,8 @@ inline vkb::rendering::MultisampleState<bindingType> const &PipelineState<bindin
 }
 
 template <BindingType bindingType>
-inline typename PipelineState<bindingType>::PipelineLayoutType const &PipelineState<bindingType>::get_pipeline_layout() const
+inline typename PipelineState<bindingType>::PipelineLayoutType const &
+    PipelineState<bindingType>::get_pipeline_layout() const
 {
 	assert(pipeline_layout && "Graphics state Pipeline layout is not set");
 	if constexpr (bindingType == BindingType::Cpp)
@@ -632,7 +671,8 @@ inline typename PipelineState<bindingType>::PipelineLayoutType const &PipelineSt
 }
 
 template <BindingType bindingType>
-inline vkb::rendering::RasterizationState<bindingType> const &PipelineState<bindingType>::get_rasterization_state() const
+inline vkb::rendering::RasterizationState<bindingType> const &
+    PipelineState<bindingType>::get_rasterization_state() const
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -711,7 +751,8 @@ inline void PipelineState<bindingType>::reset()
 }
 
 template <BindingType bindingType>
-void PipelineState<bindingType>::set_color_blend_state(vkb::rendering::ColorBlendState<bindingType> const &new_color_blend_state)
+void PipelineState<bindingType>::set_color_blend_state(
+    vkb::rendering::ColorBlendState<bindingType> const &new_color_blend_state)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -724,7 +765,8 @@ void PipelineState<bindingType>::set_color_blend_state(vkb::rendering::ColorBlen
 }
 
 template <BindingType bindingType>
-void PipelineState<bindingType>::set_color_blend_state_impl(vkb::rendering::ColorBlendStateCpp const &new_color_blend_state)
+void PipelineState<bindingType>::set_color_blend_state_impl(
+    vkb::rendering::ColorBlendStateCpp const &new_color_blend_state)
 {
 	if (color_blend_state != new_color_blend_state)
 	{
@@ -734,7 +776,8 @@ void PipelineState<bindingType>::set_color_blend_state_impl(vkb::rendering::Colo
 }
 
 template <BindingType bindingType>
-void PipelineState<bindingType>::set_depth_stencil_state(vkb::rendering::DepthStencilState<bindingType> const &new_depth_stencil_state)
+void PipelineState<bindingType>::set_depth_stencil_state(
+    vkb::rendering::DepthStencilState<bindingType> const &new_depth_stencil_state)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -742,12 +785,14 @@ void PipelineState<bindingType>::set_depth_stencil_state(vkb::rendering::DepthSt
 	}
 	else
 	{
-		set_depth_stencil_state_impl(reinterpret_cast<vkb::rendering::DepthStencilStateCpp const &>(new_depth_stencil_state));
+		set_depth_stencil_state_impl(
+		    reinterpret_cast<vkb::rendering::DepthStencilStateCpp const &>(new_depth_stencil_state));
 	}
 }
 
 template <BindingType bindingType>
-void PipelineState<bindingType>::set_depth_stencil_state_impl(vkb::rendering::DepthStencilStateCpp const &new_depth_stencil_state)
+void PipelineState<bindingType>::set_depth_stencil_state_impl(
+    vkb::rendering::DepthStencilStateCpp const &new_depth_stencil_state)
 {
 	if (depth_stencil_state != new_depth_stencil_state)
 	{
@@ -757,7 +802,8 @@ void PipelineState<bindingType>::set_depth_stencil_state_impl(vkb::rendering::De
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_input_assembly_state(vkb::rendering::InputAssemblyState<bindingType> const &new_input_assembly_state)
+inline void PipelineState<bindingType>::set_input_assembly_state(
+    vkb::rendering::InputAssemblyState<bindingType> const &new_input_assembly_state)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -765,12 +811,14 @@ inline void PipelineState<bindingType>::set_input_assembly_state(vkb::rendering:
 	}
 	else
 	{
-		set_input_assembly_state_impl(reinterpret_cast<vkb::rendering::InputAssemblyStateCpp const &>(new_input_assembly_state));
+		set_input_assembly_state_impl(
+		    reinterpret_cast<vkb::rendering::InputAssemblyStateCpp const &>(new_input_assembly_state));
 	}
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_input_assembly_state_impl(vkb::rendering::InputAssemblyStateCpp const &new_input_assembly_state)
+inline void PipelineState<bindingType>::set_input_assembly_state_impl(
+    vkb::rendering::InputAssemblyStateCpp const &new_input_assembly_state)
 {
 	if (input_assembly_state != new_input_assembly_state)
 	{
@@ -780,7 +828,8 @@ inline void PipelineState<bindingType>::set_input_assembly_state_impl(vkb::rende
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_multisample_state(vkb::rendering::MultisampleState<bindingType> const &new_multisample_state)
+inline void PipelineState<bindingType>::set_multisample_state(
+    vkb::rendering::MultisampleState<bindingType> const &new_multisample_state)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -788,12 +837,14 @@ inline void PipelineState<bindingType>::set_multisample_state(vkb::rendering::Mu
 	}
 	else
 	{
-		set_multisample_state_impl(reinterpret_cast<vkb::rendering::MultisampleStateCpp const &>(new_multisample_state));
+		set_multisample_state_impl(
+		    reinterpret_cast<vkb::rendering::MultisampleStateCpp const &>(new_multisample_state));
 	}
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_multisample_state_impl(vkb::rendering::MultisampleStateCpp const &new_multisample_state)
+inline void PipelineState<bindingType>::set_multisample_state_impl(
+    vkb::rendering::MultisampleStateCpp const &new_multisample_state)
 {
 	if (multisample_state != new_multisample_state)
 	{
@@ -816,7 +867,8 @@ inline void PipelineState<bindingType>::set_pipeline_layout(PipelineLayoutType c
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_pipeline_layout_impl(vkb::core::HPPPipelineLayout const &new_pipeline_layout)
+inline void
+    PipelineState<bindingType>::set_pipeline_layout_impl(vkb::core::HPPPipelineLayout const &new_pipeline_layout)
 {
 	if (!pipeline_layout || pipeline_layout->get_handle() != new_pipeline_layout.get_handle())
 	{
@@ -826,7 +878,8 @@ inline void PipelineState<bindingType>::set_pipeline_layout_impl(vkb::core::HPPP
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_rasterization_state(vkb::rendering::RasterizationState<bindingType> const &new_rasterization_state)
+inline void PipelineState<bindingType>::set_rasterization_state(
+    vkb::rendering::RasterizationState<bindingType> const &new_rasterization_state)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -834,12 +887,14 @@ inline void PipelineState<bindingType>::set_rasterization_state(vkb::rendering::
 	}
 	else
 	{
-		set_rasterization_state_impl(reinterpret_cast<vkb::rendering::RasterizationStateCpp const &>(new_rasterization_state));
+		set_rasterization_state_impl(
+		    reinterpret_cast<vkb::rendering::RasterizationStateCpp const &>(new_rasterization_state));
 	}
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_rasterization_state_impl(vkb::rendering::RasterizationStateCpp const &new_rasterization_state)
+inline void PipelineState<bindingType>::set_rasterization_state_impl(
+    vkb::rendering::RasterizationStateCpp const &new_rasterization_state)
 {
 	if (rasterization_state != new_rasterization_state)
 	{
@@ -872,7 +927,8 @@ inline void PipelineState<bindingType>::set_render_pass_impl(vkb::core::HPPRende
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_specialization_constant(uint32_t constant_id, std::vector<uint8_t> const &data)
+inline void PipelineState<bindingType>::set_specialization_constant(uint32_t                    constant_id,
+                                                                    std::vector<uint8_t> const &data)
 {
 	specialization_constant_state.set_constant(constant_id, data);
 
@@ -893,7 +949,8 @@ inline void PipelineState<bindingType>::set_subpass_index(uint32_t new_subpass_i
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_vertex_input_state(vkb::rendering::VertexInputState<bindingType> const &new_vertex_input_state)
+inline void PipelineState<bindingType>::set_vertex_input_state(
+    vkb::rendering::VertexInputState<bindingType> const &new_vertex_input_state)
 {
 	if constexpr (bindingType == BindingType::Cpp)
 	{
@@ -901,12 +958,14 @@ inline void PipelineState<bindingType>::set_vertex_input_state(vkb::rendering::V
 	}
 	else
 	{
-		set_vertex_input_state_impl(reinterpret_cast<vkb::rendering::VertexInputStateCpp const &>(new_vertex_input_state));
+		set_vertex_input_state_impl(
+		    reinterpret_cast<vkb::rendering::VertexInputStateCpp const &>(new_vertex_input_state));
 	}
 }
 
 template <BindingType bindingType>
-inline void PipelineState<bindingType>::set_vertex_input_state_impl(vkb::rendering::VertexInputStateCpp const &new_vertex_input_state)
+inline void PipelineState<bindingType>::set_vertex_input_state_impl(
+    vkb::rendering::VertexInputStateCpp const &new_vertex_input_state)
 {
 	if (vertex_input_state != new_vertex_input_state)
 	{
