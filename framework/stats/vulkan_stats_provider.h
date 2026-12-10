@@ -1,4 +1,4 @@
-/* Copyright (c) 2020-2025, Broadcom Inc. and Contributors
+/* Copyright (c) 2020-2026, Broadcom Inc. and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -160,8 +160,8 @@ class VulkanStatsProvider : public StatsProvider
 	// An ordered list of the Vulkan counter ids
 	std::vector<uint32_t> counter_indices;
 
-	// How many queries have been ended?
-	uint32_t queries_ready = 0;
+	// Per frame slot: query ended and not yet read back
+	std::vector<bool> query_ready;
 };
 
 }        // namespace vkb
