@@ -258,6 +258,20 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 	command_buffer.end_render_pass();
 
+	{
+		// The G-buffer pass does not use the swapchain, but its render pass still transitions it to
+		// its final layout. Order that transition before the lighting pass's loadOp DONT_CARE.
+		vkb::ImageMemoryBarrier memory_barrier{};
+		memory_barrier.old_layout      = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		memory_barrier.new_layout      = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		memory_barrier.src_access_mask = VK_ACCESS_MEMORY_WRITE_BIT;
+		memory_barrier.dst_access_mask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+		memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+		memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+
+		command_buffer.image_memory_barrier(views[0], memory_barrier);
+	}
+
 	// POI
 	//
 	// The second set of barriers transitions the G-buffer images to SHADER_READ_ONLY_OPTIMAL for the second render pass.
