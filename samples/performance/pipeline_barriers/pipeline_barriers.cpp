@@ -201,8 +201,8 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 				break;
 			case DependencyType::FRAG_TO_VERT:
 				memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
-				memory_barrier.dst_access_mask = VK_ACCESS_SHADER_READ_BIT;
+				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+				memory_barrier.dst_access_mask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
 				break;
 			case DependencyType::FRAG_TO_FRAG:
 			default:
@@ -237,8 +237,10 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 				memory_barrier.dst_access_mask = 0;
 				break;
 			case DependencyType::FRAG_TO_VERT:
-				memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
-				memory_barrier.dst_access_mask = VK_ACCESS_SHADER_READ_BIT;
+				memory_barrier.dst_stage_mask = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT |
+				                                VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+				memory_barrier.dst_access_mask = VK_ACCESS_SHADER_READ_BIT |
+				                                 VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 				break;
 			case DependencyType::FRAG_TO_FRAG:
 			default:
@@ -256,6 +258,20 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 	command_buffer.end_render_pass();
 
+	{
+		// The G-buffer pass does not use the swapchain, but its render pass still transitions it to
+		// its final layout. Order that transition before the lighting pass's loadOp DONT_CARE.
+		vkb::ImageMemoryBarrier memory_barrier{};
+		memory_barrier.old_layout      = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		memory_barrier.new_layout      = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		memory_barrier.src_access_mask = VK_ACCESS_MEMORY_WRITE_BIT;
+		memory_barrier.dst_access_mask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+		memory_barrier.src_stage_mask  = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+		memory_barrier.dst_stage_mask  = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+
+		command_buffer.image_memory_barrier(views[0], memory_barrier);
+	}
+
 	// POI
 	//
 	// The second set of barriers transitions the G-buffer images to SHADER_READ_ONLY_OPTIMAL for the second render pass.
@@ -272,6 +288,10 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 		vkb::ImageMemoryBarrier barrier;
 
+		// Also cover the lighting pass's loadOp LOAD
+		VkPipelineStageFlags load_stage_mask;
+		VkAccessFlags        load_access_mask;
+
 		if (i == 1)
 		{
 			barrier.old_layout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
@@ -279,6 +299,9 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 			barrier.src_stage_mask  = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 			barrier.src_access_mask = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+
+			load_stage_mask  = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT;
+			load_access_mask = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT;
 		}
 		else
 		{
@@ -287,6 +310,9 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 
 			barrier.src_stage_mask  = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
 			barrier.src_access_mask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+
+			load_stage_mask  = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+			load_access_mask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
 		}
 
 		switch (dependency_type)
@@ -298,13 +324,13 @@ void PipelineBarriers::draw(vkb::core::CommandBufferC &command_buffer, vkb::rend
 				barrier.dst_access_mask = 0;
 				break;
 			case DependencyType::FRAG_TO_VERT:
-				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
-				barrier.dst_access_mask = VK_ACCESS_SHADER_READ_BIT;
+				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT | load_stage_mask;
+				barrier.dst_access_mask = VK_ACCESS_SHADER_READ_BIT | load_access_mask;
 				break;
 			case DependencyType::FRAG_TO_FRAG:
 			default:
-				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
-				barrier.dst_access_mask = VK_ACCESS_INPUT_ATTACHMENT_READ_BIT;
+				barrier.dst_stage_mask  = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | load_stage_mask;
+				barrier.dst_access_mask = VK_ACCESS_INPUT_ATTACHMENT_READ_BIT | load_access_mask;
 				break;
 		}
 
