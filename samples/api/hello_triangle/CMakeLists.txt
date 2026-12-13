@@ -32,8 +32,6 @@ add_sample(
     SHADER_FILES_HLSL
         "hello_triangle/hlsl/triangle.vert.hlsl"
         "hello_triangle/hlsl/triangle.frag.hlsl"
-        "uioverlay/hlsl/uioverlay.vert.hlsl"
-        "uioverlay/hlsl/uioverlay.frag.hlsl"
     SHADER_FILES_SLANG
         "hello_triangle/slang/triangle.vert.slang"
         "hello_triangle/slang/triangle.frag.slang")
