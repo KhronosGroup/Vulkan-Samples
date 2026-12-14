@@ -1,4 +1,4 @@
-# Copyright (c) 2019-2025, Arm Limited and Contributors
+# Copyright (c) 2019-2026, Arm Limited and Contributors
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -29,5 +29,8 @@ add_sample(
     # used by this sample need to be put here
     # The framework also supports HLSL (SHADER_FILES_HLSL) and Slang (SHADER_FILES_SLANG)
     SHADER_FILES_GLSL
-        "triangle.vert"
-        "triangle.frag")    
+        "base/glsl/base.vert"
+        "base/glsl/base.frag"
+    SHADER_FILES_SLANG
+        "base/slang/base.vert.slang"
+        "base/slang/base.frag.slang")
