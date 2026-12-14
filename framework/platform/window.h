@@ -18,7 +18,6 @@
 #pragma once
 
 #include "common/optional.h"
-#include "common/vk_common.h"
 #include "core/instance.h"
 
 namespace vkb

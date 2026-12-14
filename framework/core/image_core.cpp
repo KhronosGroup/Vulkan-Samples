@@ -210,7 +210,8 @@ VkDeviceSize Image::get_image_required_size() const
 
 VkImageCompressionPropertiesEXT Image::get_applied_compression() const
 {
-	return query_applied_compression(get_device().get_handle(), get_handle());
+	return vkb::common::query_image_subresource_layout_extension<VkImageCompressionPropertiesEXT>(
+	    get_device().get_handle(), get_handle());
 }
 }        // namespace core
 }        // namespace vkb

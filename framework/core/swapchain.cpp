@@ -521,7 +521,9 @@ Swapchain::Swapchain(Swapchain                                &old_swapchain,
 	{
 		// Check if fixed-rate compression was applied
 		const auto applied_compression_fixed_rate =
-		    vkb::query_applied_compression(device.get_handle(), images[0]).imageCompressionFixedRateFlags;
+		    vkb::common::query_image_subresource_layout_extension<VkImageCompressionPropertiesEXT>(device.get_handle(),
+		                                                                                           images[0])
+		        .imageCompressionFixedRateFlags;
 
 		if (applied_compression_fixed_rate != requested_compression_fixed_rate)
 		{
@@ -630,7 +632,9 @@ VkPresentModeKHR Swapchain::get_present_mode() const
 
 VkImageCompressionFlagsEXT Swapchain::get_applied_compression() const
 {
-	return vkb::query_applied_compression(device.get_handle(), get_images()[0]).imageCompressionFlags;
+	return vkb::common::query_image_subresource_layout_extension<VkImageCompressionPropertiesEXT>(device.get_handle(),
+	                                                                                              get_images()[0])
+	    .imageCompressionFlags;
 }
 
 std::vector<Swapchain::SurfaceFormatCompression>
