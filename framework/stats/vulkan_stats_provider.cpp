@@ -1,4 +1,4 @@
-/* Copyright (c) 2020-2025, Broadcom Inc. and Contributors
+/* Copyright (c) 2020-2026, Broadcom Inc. and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -248,6 +248,7 @@ bool VulkanStatsProvider::create_query_pools(uint32_t queue_family_index)
 	// as that is invalid usage for performance queries due to the potential for multiple
 	// passes being required.
 	query_pool->host_reset(0, num_framebuffers);
+	query_ready.assign(num_framebuffers, false);
 
 	if (has_timestamps)
 	{
@@ -353,7 +354,7 @@ void VulkanStatsProvider::end_sampling(vkb::core::CommandBufferC &cb)
 		                     0, 0, nullptr, 0, nullptr, 0, nullptr);
 		cb.end_query(*query_pool, active_frame_idx);
 
-		++queries_ready;
+		query_ready[active_frame_idx] = true;
 	}
 
 	if (timestamp_pool)
@@ -417,12 +418,18 @@ float VulkanStatsProvider::get_best_delta_time(float sw_delta_time) const
 StatsProvider::Counters VulkanStatsProvider::sample(float delta_time)
 {
 	Counters out;
-	if (!query_pool || queries_ready == 0)
+	if (!query_pool)
 	{
 		return out;
 	}
 
 	uint32_t active_frame_idx = render_context.get_active_frame_index();
+
+	// Skip slots without an ended query
+	if (!query_ready[active_frame_idx])
+	{
+		return out;
+	}
 
 	VkDeviceSize stride = sizeof(VkPerformanceCounterResultKHR) * counter_indices.size();
 
@@ -480,7 +487,7 @@ StatsProvider::Counters VulkanStatsProvider::sample(float delta_time)
 	// Now reset the query we just fetched the results from
 	query_pool->host_reset(active_frame_idx, 1);
 
-	--queries_ready;
+	query_ready[active_frame_idx] = false;
 
 	return out;
 }
