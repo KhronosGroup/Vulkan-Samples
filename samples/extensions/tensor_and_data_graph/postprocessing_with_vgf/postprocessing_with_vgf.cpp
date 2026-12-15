@@ -153,7 +153,8 @@ bool PostprocessingWithVgf::prepare(const vkb::ApplicationOptions &options)
 
 VgfData PostprocessingWithVgf::load_vgf(const std::string &vgf_file_path)
 {
-	std::vector<uint8_t> vgf_buffer = vkb::filesystem::get()->read_file_binary(vgf_file_path);
+	auto fs         = vkb::filesystem::get();
+	auto vgf_buffer = fs->read_file_binary(fs->external_storage_directory() / vgf_file_path);
 
 	if (vgf_buffer.size() == 0)
 	{
