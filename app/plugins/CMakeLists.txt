@@ -103,6 +103,9 @@ target_link_libraries(plugins PRIVATE apps framework)
 set_target_properties(plugins PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
 if(VKB_USE_PCH)
     target_precompile_headers(plugins REUSE_FROM framework)
+    if (MSVC)
+        target_compile_options(plugins PRIVATE /W${VKB_WARNING_LEVEL_MSVC})
+    endif()
 endif()
 
 set_target_properties(plugins PROPERTIES FOLDER "components")
