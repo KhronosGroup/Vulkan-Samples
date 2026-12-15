@@ -579,7 +579,8 @@ inline void VulkanSample<bindingType>::draw_impl(vkb::core::CommandBufferCpp    
 		memory_barrier.old_layout      = vk::ImageLayout::eUndefined;
 		memory_barrier.new_layout      = vk::ImageLayout::eColorAttachmentOptimal;
 		memory_barrier.src_access_mask = {};
-		memory_barrier.dst_access_mask = vk::AccessFlagBits::eColorAttachmentWrite;
+		// Read for loadOp LOAD and blending
+		memory_barrier.dst_access_mask = vk::AccessFlagBits::eColorAttachmentRead | vk::AccessFlagBits::eColorAttachmentWrite;
 		memory_barrier.src_stage_mask  = vk::PipelineStageFlagBits::eColorAttachmentOutput;
 		memory_barrier.dst_stage_mask  = vk::PipelineStageFlagBits::eColorAttachmentOutput;
 
