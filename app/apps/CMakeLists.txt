@@ -65,6 +65,9 @@ target_link_libraries(${PROJECT_NAME} PUBLIC framework)
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
 if(VKB_USE_PCH)
     target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
+    if (MSVC)
+        target_compile_options(${PROJECT_NAME} PRIVATE /W${VKB_WARNING_LEVEL_MSVC})
+    endif()
 endif()
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # apps.cpp includes "<category>/<sample>/<sample>.h"
