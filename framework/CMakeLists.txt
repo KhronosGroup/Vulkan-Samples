@@ -499,14 +499,56 @@ endif()
 # Translation units that define a header-only library's *_IMPLEMENTATION macro before including it cannot use a PCH that
 # already includes that header, so they opt out.
 if(VKB_USE_PCH)
-    target_precompile_headers(${PROJECT_NAME} PRIVATE
-        "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
     set_source_files_properties(
         api_vulkan_sample.cpp                    # VMA_IMPLEMENTATION
         gltf_loader.cpp                          # TINYGLTF_IMPLEMENTATION
         scene_graph/components/image/stb.cpp     # STB_IMAGE_IMPLEMENTATION
         scene_graph/components/image.cpp         # STB_IMAGE_RESIZE_IMPLEMENTATION
         PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+
+    if(CMAKE_GENERATOR STREQUAL "Xcode")
+        # Xcode generator does not support target_precompile_headers( REUSE_FROM ) so generate precompiled headers manually
+        set(FRAMEWORK_PCH_CACHE "${CMAKE_CURRENT_BINARY_DIR}/pch_cache")
+        set(FRAMEWORK_PCH_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/framework_pch_$<CONFIG>.gch" CACHE INTERNAL "")
+
+        # Create a dummy static library so Xcode natively compiles pch.h only once
+        file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp" "// empty file for dummy framework_pch lib\n")
+        add_library(framework_pch STATIC "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp")
+
+        # Isolate framework_pch's native .gch into its own dedicated cache directory
+        set_target_properties(framework_pch PROPERTIES
+            XCODE_ATTRIBUTE_SHARED_PRECOMPS_DIR "${FRAMEWORK_PCH_CACHE}"
+        )
+
+        # Mirror framework's exact include paths, definitions, and compiler options
+        target_include_directories(framework_pch PRIVATE $<TARGET_PROPERTY:framework,INCLUDE_DIRECTORIES>)
+        target_compile_definitions(framework_pch PRIVATE $<TARGET_PROPERTY:framework,COMPILE_DEFINITIONS>)
+        target_compile_options(framework_pch PRIVATE $<TARGET_PROPERTY:framework,COMPILE_OPTIONS>)
+        target_precompile_headers(framework_pch PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
+
+        # Link Xcode's generated .gch (hashed path) to a deterministic path as soon as framework_pch build finishes
+        add_custom_command(
+            TARGET framework_pch POST_BUILD
+            COMMAND /bin/sh -c "PCH_FILE=$(find \"$1\" -name cmake_pch.hxx.gch | head -n 1); test -n \"$PCH_FILE\" && ln -f \"$PCH_FILE\" \"$2\""
+                    -- "${FRAMEWORK_PCH_CACHE}" "${FRAMEWORK_PCH_OUTPUT}"
+            VERBATIM
+        )
+
+        # Have framework use the cached framework_pch_<CONFIG>.gch file (and make sure we exclude the *_IMPLEMENTATION files above)
+        add_dependencies(framework framework_pch)
+        get_target_property(FW_SOURCES framework SOURCES)
+        foreach(src IN LISTS FW_SOURCES)
+            get_source_file_property(skip_pch "${src}" SKIP_PRECOMPILE_HEADERS)
+            if(NOT skip_pch AND src MATCHES "\\.cpp$")
+                set_source_files_properties("${src}" PROPERTIES
+                    COMPILE_FLAGS "-Xclang -include-pch -Xclang \"${CMAKE_CURRENT_BINARY_DIR}/framework_pch_\$(CONFIGURATION).gch\""
+                )
+            endif()
+        endforeach()
+    else()
+        target_precompile_headers(${PROJECT_NAME} PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
+    endif()
 endif()
 
 if(VKB_DO_CLANG_TIDY)
