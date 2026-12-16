@@ -850,13 +850,13 @@ inline void Device<bindingType>::init(
 		enabled_extensions_cstr.push_back(extension.c_str());
 	}
 
-	// Latest requested feature will have the pNext's all set up for device creation.
 	vk::DeviceCreateInfo create_info{.queueCreateInfoCount    = static_cast<uint32_t>(queue_create_infos.size()),
 	                                 .pQueueCreateInfos       = queue_create_infos.data(),
 	                                 .enabledExtensionCount   = static_cast<uint32_t>(enabled_extensions_cstr.size()),
 	                                 .ppEnabledExtensionNames = enabled_extensions_cstr.data(),
 	                                 .pEnabledFeatures        = &gpu.get_requested_features()};
 
+	// Extend the pNext chain of the device create info with any additional structures requested by the user.
 	vkb::StructureChainBuilderCpp<vk::DeviceCreateInfo> scb(create_info);
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{

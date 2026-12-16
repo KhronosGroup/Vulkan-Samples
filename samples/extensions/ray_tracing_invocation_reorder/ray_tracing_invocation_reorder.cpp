@@ -102,7 +102,6 @@ void RaytracingInvocationReorder::extend_device_create_info(vkb::StructureChainB
 {
 	ApiVulkanSample::extend_device_create_info(scb);
 	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
 
 	auto const &gpu = get_physical_device();
 
@@ -110,19 +109,19 @@ void RaytracingInvocationReorder::extend_device_create_info(vkb::StructureChainB
 	// These are passed to device creation via a pNext structure chain
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceBufferDeviceAddressFeatures, bufferDeviceAddress);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingPipelineFeaturesKHR, rayTracingPipeline);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceAccelerationStructureFeaturesKHR, accelerationStructure);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDescriptorIndexingFeaturesEXT, shaderSampledImageArrayNonUniformIndexing);
 
 	// Enable Shader Execution Reordering feature - try EXT first, fallback to NV
 	// Check which extension is available
 #ifdef VK_EXT_ray_tracing_invocation_reorder
-	if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME))
+	if (vkb::enables_extension(create_info, VK_EXT_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME))
 	{
 		ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingInvocationReorderFeaturesEXT, rayTracingInvocationReorder);
 		using_nv_extension = false;
@@ -130,7 +129,7 @@ void RaytracingInvocationReorder::extend_device_create_info(vkb::StructureChainB
 	}
 	else
 #endif
-	    if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_NV_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME))
+	    if (vkb::enables_extension(create_info, VK_NV_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME))
 	{
 		ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV, rayTracingInvocationReorder);
 		using_nv_extension = true;

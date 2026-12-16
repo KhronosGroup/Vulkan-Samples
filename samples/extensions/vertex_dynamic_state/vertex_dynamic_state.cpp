@@ -445,17 +445,11 @@ void VertexDynamicState::create_descriptor_sets()
 void VertexDynamicState::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
-
-	auto const &gpu = get_physical_device();
 
 	/* Enable extension features required by this sample
 	   These are passed to device creation via a pNext structure chain */
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME));
-	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT, vertexInputDynamicState);
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT, vertexInputDynamicState);
 }
 
 void VertexDynamicState::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const

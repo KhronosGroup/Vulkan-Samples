@@ -42,24 +42,20 @@ RayTracingPositionFetch::~RayTracingPositionFetch()
 void RayTracingPositionFetch::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
 	// Features required for ray tracing
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceBufferDeviceAddressFeatures, bufferDeviceAddress);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingPipelineFeaturesKHR, rayTracingPipeline);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceAccelerationStructureFeaturesKHR, accelerationStructure);
 
 	// Sample sepcific feature
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_RAY_TRACING_POSITION_FETCH_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_RAY_TRACING_POSITION_FETCH_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingPositionFetchFeaturesKHR, rayTracingPositionFetch);
 }
 

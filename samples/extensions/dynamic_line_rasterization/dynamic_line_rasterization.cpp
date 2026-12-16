@@ -423,14 +423,10 @@ void DynamicLineRasterization::build_command_buffers()
 void DynamicLineRasterization::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_LINE_RASTERIZATION_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_LINE_RASTERIZATION_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceLineRasterizationFeaturesEXT, smoothLines);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceLineRasterizationFeaturesEXT, stippledSmoothLines);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceLineRasterizationFeaturesEXT, bresenhamLines);
@@ -438,10 +434,10 @@ void DynamicLineRasterization::extend_device_create_info(vkb::StructureChainBuil
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceLineRasterizationFeaturesEXT, rectangularLines);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceLineRasterizationFeaturesEXT, stippledRectangularLines);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceExtendedDynamicStateFeaturesEXT, extendedDynamicState);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceExtendedDynamicState3FeaturesEXT, extendedDynamicState3PolygonMode);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceExtendedDynamicState3FeaturesEXT, extendedDynamicState3LineRasterizationMode);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceExtendedDynamicState3FeaturesEXT, extendedDynamicState3LineStippleEnable);

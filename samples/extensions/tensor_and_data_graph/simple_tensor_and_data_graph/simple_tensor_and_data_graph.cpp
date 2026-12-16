@@ -38,14 +38,13 @@ void SimpleTensorAndDataGraph::extend_device_create_info(vkb::StructureChainBuil
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
 	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
 
 	auto const &gpu = get_physical_device();
-	if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_IMAGE_COMPRESSION_CONTROL_EXTENSION_NAME))
+	if (vkb::enables_extension(create_info, VK_EXT_IMAGE_COMPRESSION_CONTROL_EXTENSION_NAME))
 	{
 		ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceImageCompressionControlFeaturesEXT, imageCompressionControl);
 	}
-	if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_EXTENSION_NAME))
+	if (vkb::enables_extension(create_info, VK_EXT_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_EXTENSION_NAME))
 	{
 		ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT, imageCompressionControlSwapchain);
 	}
@@ -54,11 +53,11 @@ void SimpleTensorAndDataGraph::extend_device_create_info(vkb::StructureChainBuil
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceVulkan13Features, synchronization2);
 
 	// Enable the features for tensors and data graphs which we intend to use.
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_ARM_TENSORS_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_ARM_TENSORS_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceTensorFeaturesARM, tensors);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceTensorFeaturesARM, shaderTensorAccess);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_ARM_DATA_GRAPH_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_ARM_DATA_GRAPH_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDataGraphFeaturesARM, dataGraph);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDataGraphFeaturesARM, dataGraphShaderModule);
 

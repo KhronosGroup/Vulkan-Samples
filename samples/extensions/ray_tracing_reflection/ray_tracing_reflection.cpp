@@ -135,20 +135,16 @@ void RaytracingReflection::request_device_extensions(std::unordered_map<std::str
 void RaytracingReflection::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceVulkan12Features, bufferDeviceAddress);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceVulkan12Features, scalarBlockLayout);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceAccelerationStructureFeaturesKHR, accelerationStructure);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingPipelineFeaturesKHR, rayTracingPipeline);
 }
 

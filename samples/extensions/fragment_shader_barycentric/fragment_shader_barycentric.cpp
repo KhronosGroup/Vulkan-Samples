@@ -383,15 +383,9 @@ void FragmentShaderBarycentric::on_update_ui_overlay(vkb::Drawer &drawer)
 void FragmentShaderBarycentric::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
-	auto const &gpu = get_physical_device();
-
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME));
-	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR, fragmentShaderBarycentric);
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR, fragmentShaderBarycentric);
 }
 
 void FragmentShaderBarycentric::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const

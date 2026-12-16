@@ -54,10 +54,6 @@ DescriptorBufferBasic::~DescriptorBufferBasic()
 void DescriptorBufferBasic::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
@@ -67,7 +63,7 @@ void DescriptorBufferBasic::extend_device_create_info(vkb::StructureChainBuilder
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceBufferDeviceAddressFeatures, bufferDeviceAddress);
 
 	// We need to enable the descriptor buffer feature of the VK_EXT_descriptor_buffer extension
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_DESCRIPTOR_BUFFER_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_DESCRIPTOR_BUFFER_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDescriptorBufferFeaturesEXT, descriptorBuffer);
 }
 

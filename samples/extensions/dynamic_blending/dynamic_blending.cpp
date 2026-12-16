@@ -146,15 +146,11 @@ void DynamicBlending::prepare_scene()
 void DynamicBlending::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
 	// We must have this or the sample isn't useful
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceExtendedDynamicState3FeaturesEXT, extendedDynamicState3ColorBlendEnable);
 
 	// Only request the features that we support, and record which ones are available
@@ -167,7 +163,7 @@ void DynamicBlending::extend_device_create_info(vkb::StructureChainBuilderC<VkDe
 	eds_feature_support.extendedDynamicState3ColorBlendEquation =
 	    ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDeviceExtendedDynamicState3FeaturesEXT, extendedDynamicState3ColorBlendEquation);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT, advancedBlendCoherentOperations);
 }
 

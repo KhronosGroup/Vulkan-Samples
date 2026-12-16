@@ -90,17 +90,11 @@ bool DynamicRendering::prepare(const vkb::ApplicationOptions &options)
 void DynamicRendering::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
-
-	auto const &gpu = get_physical_device();
 
 	if (enable_dynamic)
 	{
-		assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME));
-		ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDynamicRenderingFeaturesKHR, dynamicRendering);
+		assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME));
+		ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceDynamicRenderingFeaturesKHR, dynamicRendering);
 	}
 }
 

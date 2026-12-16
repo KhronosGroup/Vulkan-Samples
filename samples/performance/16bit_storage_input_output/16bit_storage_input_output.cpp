@@ -160,10 +160,6 @@ void KHR16BitStorageInputOutputSample::update_pipeline()
 void KHR16BitStorageInputOutputSample::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 

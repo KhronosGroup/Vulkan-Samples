@@ -54,14 +54,13 @@ void ImageCompressionControlSample::extend_device_create_info(vkb::StructureChai
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
 	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
 
 	auto const &gpu = get_physical_device();
-	if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_IMAGE_COMPRESSION_CONTROL_EXTENSION_NAME))
+	if (vkb::enables_extension(create_info, VK_EXT_IMAGE_COMPRESSION_CONTROL_EXTENSION_NAME))
 	{
 		ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceImageCompressionControlFeaturesEXT, imageCompressionControl);
 	}
-	if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_EXTENSION_NAME))
+	if (vkb::enables_extension(create_info, VK_EXT_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_EXTENSION_NAME))
 	{
 		ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT, imageCompressionControlSwapchain);
 	}

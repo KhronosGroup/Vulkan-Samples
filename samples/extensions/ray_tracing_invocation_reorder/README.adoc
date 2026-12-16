@@ -239,12 +239,19 @@ To use SER in your application:
 
 [source,cpp]
 ----
-// Enable the extension
-add_device_extension(VK_EXT_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME);
+void RaytracingInvocationReorder::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const
+{
+  ...
+	requested_extensions[VK_EXT_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME] = vkb::RequestMode::Optional;
+  ...
+}
 
-// Request the feature
-REQUEST_REQUIRED_FEATURE(gpu, VkPhysicalDeviceRayTracingInvocationReorderFeaturesEXT, 
-                         rayTracingInvocationReorder);
+void RaytracingInvocationReorder::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
+{
+  ...
+	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceRayTracingInvocationReorderFeaturesEXT, rayTracingInvocationReorder);
+  ...
+}
 ----
 
 In Slang shaders:

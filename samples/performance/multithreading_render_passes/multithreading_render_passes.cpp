@@ -43,16 +43,10 @@ MultithreadingRenderPasses::MultithreadingRenderPasses()
 void MultithreadingRenderPasses::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#	if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#	endif
-
-	auto const &gpu = get_physical_device();
 
 	// Since shadowmap_sampler_create_info.compareEnable = VK_TRUE, must enable the mutableComparisonSamplers feature of VK_KHR_portability_subset
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_PORTABILITY_SUBSET_SPEC_VERSION));
-	ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDevicePortabilitySubsetFeaturesKHR, mutableComparisonSamplers);
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_PORTABILITY_SUBSET_SPEC_VERSION));
+	ENABLE_OPTIONAL_FEATURE(get_physical_device(), scb, VkPhysicalDevicePortabilitySubsetFeaturesKHR, mutableComparisonSamplers);
 }
 #endif
 

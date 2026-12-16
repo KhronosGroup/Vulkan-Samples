@@ -53,16 +53,10 @@ PipelineBinary::~PipelineBinary()
 void PipelineBinary::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
-
-	auto const &gpu = get_physical_device();
 
 	// Enable the pipeline binary feature using the framework's feature chaining
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_PIPELINE_BINARY_EXTENSION_NAME));
-	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDevicePipelineBinaryFeaturesKHR, pipelineBinaries);
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_PIPELINE_BINARY_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDevicePipelineBinaryFeaturesKHR, pipelineBinaries);
 }
 
 void PipelineBinary::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const

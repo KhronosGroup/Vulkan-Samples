@@ -48,10 +48,6 @@ TensorImageAliasing::~TensorImageAliasing()
 void TensorImageAliasing::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
@@ -59,7 +55,7 @@ void TensorImageAliasing::extend_device_create_info(vkb::StructureChainBuilderC<
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceVulkan13Features, synchronization2);
 
 	// Enable the features for tensors and data graphs which we intend to use.
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_ARM_TENSORS_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_ARM_TENSORS_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceTensorFeaturesARM, tensors);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceTensorFeaturesARM, shaderTensorAccess);
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDataGraphFeaturesARM, dataGraph);

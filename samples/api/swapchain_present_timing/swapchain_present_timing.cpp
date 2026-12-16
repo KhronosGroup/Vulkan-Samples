@@ -870,20 +870,16 @@ SwapchainPresentTiming::~SwapchainPresentTiming()
 void SwapchainPresentTiming::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
 	auto const &gpu = get_physical_device();
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_PRESENT_TIMING_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_PRESENT_TIMING_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDevicePresentTimingFeaturesEXT, presentTiming);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_PRESENT_ID_2_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_PRESENT_ID_2_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDevicePresentId2FeaturesKHR, presentId2);
 
-	// Not technically required but makes the reduces the amount of boilerplate
+	// Not technically required but reduces the amount of boilerplate
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDynamicRenderingFeatures, dynamicRendering);
 
 	bool presentAtAbsoluteTime = ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDevicePresentTimingFeaturesEXT, presentAtAbsoluteTime);

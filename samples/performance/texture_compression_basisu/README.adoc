@@ -92,7 +92,7 @@ void TextureCompressionBasisu::get_available_target_formats()
 {
 	available_target_formats.clear();
 
-	VkPhysicalDeviceFeatures device_features = get_device().get_gpu().get_features();
+	VkPhysicalDeviceFeatures device_features = get_device().get_gpu().get_supported_features();
 
 	// Block compression
 	if (device_features.textureCompressionBC)

@@ -100,16 +100,10 @@ void ShaderRelaxedExtendedInstruction::build_command_buffers()
 void ShaderRelaxedExtendedInstruction::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	ApiVulkanSample::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
-
-	auto const &gpu = get_physical_device();
 
 	// Require the feature for this sample
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_EXTENSION_NAME));
-	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR, shaderRelaxedExtendedInstruction);
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR, shaderRelaxedExtendedInstruction);
 }
 
 void ShaderRelaxedExtendedInstruction::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const

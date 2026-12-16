@@ -615,16 +615,10 @@ void TimelineSemaphore::build_graphics_command_buffer()
 void TimelineSemaphore::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
-
-	auto const &gpu = get_physical_device();
 
 	// Need to enable the timelineSemaphore feature.
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME));
-	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceTimelineSemaphoreFeaturesKHR, timelineSemaphore);
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceTimelineSemaphoreFeaturesKHR, timelineSemaphore);
 }
 
 void TimelineSemaphore::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const

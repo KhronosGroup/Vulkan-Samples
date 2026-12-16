@@ -78,16 +78,9 @@ bool HPPOITLinkedLists::resize(const uint32_t width, const uint32_t height)
 void HPPOITLinkedLists::extend_device_create_info(vkb::StructureChainBuilderCpp<vk::DeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleCpp::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	vk::DeviceCreateInfo const *create_info = scb.get_struct<vk::DeviceCreateInfo>();
-	assert(create_info);
-#endif
 
-	// Request both derivative group modes as OPTIONAL, prefer Quads if available at runtime.
-	// Some implementations only support computeDerivativeGroupLinear.
-	auto const &gpu = get_physical_device();
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME));
-	ENABLE_REQUIRED_FEATURE(gpu, scb, vk::PhysicalDeviceSynchronization2FeaturesKHR, synchronization2);
+	assert(vkb::common::enables_extension(scb.get_struct<vk::DeviceCreateInfo>(), VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, vk::PhysicalDeviceSynchronization2FeaturesKHR, synchronization2);
 }
 
 void HPPOITLinkedLists::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const

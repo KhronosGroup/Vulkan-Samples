@@ -782,21 +782,20 @@ template <vkb::BindingType bindingType>
 inline void VulkanSample<bindingType>::extend_device_create_info_impl(vkb::StructureChainBuilderCpp<vk::DeviceCreateInfo> &scb) const
 {
 	vk::DeviceCreateInfo const *create_info = scb.get_struct<vk::DeviceCreateInfo>();
-	assert(create_info);
 
 	// For performance queries, we also use host query reset since queryPool resets cannot live in the same command buffer as beginQuery
 	// Note: it is assumed, that the extensions and features have been tested before adding the extension names to the list of enabled extension names
-	if (contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_PERFORMANCE_QUERY_EXTENSION_NAME))
+	if (vkb::common::enables_extension(create_info, VK_KHR_PERFORMANCE_QUERY_EXTENSION_NAME))
 	{
 		assert(physical_device->is_extension_supported(VK_KHR_PERFORMANCE_QUERY_EXTENSION_NAME) &&
 		       physical_device->get_extension_features<vk::PhysicalDevicePerformanceQueryFeaturesKHR>().performanceCounterQueryPools);
-		scb.add_struct<vk::PhysicalDevicePerformanceQueryFeaturesKHR>({.performanceCounterQueryPools = vk::True});
+		ENABLE_REQUIRED_FEATURE((*physical_device), scb, vk::PhysicalDevicePerformanceQueryFeaturesKHR, performanceCounterQueryPools);
 	}
-	if (contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_HOST_QUERY_RESET_EXTENSION_NAME))
+	if (vkb::common::enables_extension(create_info, VK_EXT_HOST_QUERY_RESET_EXTENSION_NAME))
 	{
 		assert(physical_device->is_extension_supported(VK_EXT_HOST_QUERY_RESET_EXTENSION_NAME) &&
 		       physical_device->get_extension_features<vk::PhysicalDeviceHostQueryResetFeatures>().hostQueryReset);
-		scb.add_struct<vk::PhysicalDeviceHostQueryResetFeatures>({.hostQueryReset = vk::True});
+		ENABLE_REQUIRED_FEATURE((*physical_device), scb, vk::PhysicalDeviceHostQueryResetFeatures, hostQueryReset);
 	}
 }
 
@@ -804,20 +803,19 @@ template <vkb::BindingType bindingType>
 inline void VulkanSample<bindingType>::extend_instance_create_info_impl(vkb::StructureChainBuilderCpp<vk::InstanceCreateInfo> &scb) const
 {
 	vk::InstanceCreateInfo const *create_info = scb.get_struct<vk::InstanceCreateInfo>();
-	assert(create_info);
 
 #if defined(VKB_DEBUG) || defined(VKB_VALIDATION_LAYERS)
-	if (contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_DEBUG_UTILS_EXTENSION_NAME))
+	if (vkb::common::enables_extension(create_info, VK_EXT_DEBUG_UTILS_EXTENSION_NAME))
 	{
 		scb.add_struct(get_debug_utils_messenger_create_info());
 	}
-	else if (contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_DEBUG_REPORT_EXTENSION_NAME))
+	else if (vkb::common::enables_extension(create_info, VK_EXT_DEBUG_REPORT_EXTENSION_NAME))
 	{
 		scb.add_struct(get_debug_report_callback_create_info());
 	}
 #endif
 
-	if (contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_LAYER_SETTINGS_EXTENSION_NAME))
+	if (vkb::common::enables_extension(create_info, VK_EXT_LAYER_SETTINGS_EXTENSION_NAME))
 	{
 		std::vector<vk::LayerSettingEXT> requested_layer_settings;
 		if constexpr (bindingType == vkb::BindingType::Cpp)
@@ -844,7 +842,7 @@ inline void VulkanSample<bindingType>::extend_instance_create_info_impl(vkb::Str
 			scb.add_struct(layer_settings_create_info_ext);
 		}
 	}
-	else if (contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_VALIDATION_FEATURES_EXTENSION_NAME))
+	else if (vkb::common::enables_extension(create_info, VK_EXT_VALIDATION_FEATURES_EXTENSION_NAME))
 	{
 		std::vector<ValidationFeatureEnableType> requested_validation_feature_enables;
 		request_validation_feature_enables(requested_validation_feature_enables);

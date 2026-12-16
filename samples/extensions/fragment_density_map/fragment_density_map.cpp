@@ -984,12 +984,8 @@ void FragmentDensityMap::update_uniform_buffer(float delta_time)
 void FragmentDensityMap::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
-#if !defined(NDEBUG)
-	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
-#endif
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_FRAGMENT_DENSITY_MAP_EXTENSION_NAME));
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_EXT_FRAGMENT_DENSITY_MAP_EXTENSION_NAME));
 	assert(!scb.get_struct<VkPhysicalDeviceFragmentDensityMapFeaturesEXT>());
 	VkPhysicalDeviceFragmentDensityMapFeaturesEXT fragmentDensityMapFeatures{
 	    .sType                     = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT,

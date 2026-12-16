@@ -33,21 +33,21 @@ RasterizationOrderAttachmentAccess::RasterizationOrderAttachmentAccess()
 void RasterizationOrderAttachmentAccess::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
 {
 	vkb::VulkanSampleC::extend_device_create_info(scb);
+
 	VkDeviceCreateInfo const *create_info = scb.get_struct<VkDeviceCreateInfo>();
-	assert(create_info);
 
 	auto const &gpu = get_physical_device();
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDynamicRenderingFeaturesKHR, dynamicRendering);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR, dynamicRenderingLocalRead);
 
-	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME));
+	assert(vkb::enables_extension(create_info, VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME));
 	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceSynchronization2FeaturesKHR, synchronization2);
 
 	// ROAA is optional. Only the barrier fallback path runs on devices that don't support it
-	if (vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME))
+	if (vkb::enables_extension(create_info, VK_EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME))
 	{
 		roaa_supported = ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT, rasterizationOrderColorAttachmentAccess);
 		roaa_enabled   = roaa_supported;
