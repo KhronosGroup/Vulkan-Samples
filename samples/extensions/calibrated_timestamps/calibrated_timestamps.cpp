@@ -81,6 +81,14 @@ CalibratedTimestamps::~CalibratedTimestamps()
 	}
 }
 
+void CalibratedTimestamps::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
+{
+	ApiVulkanSample::extend_device_create_info(scb);
+
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceSynchronization2FeaturesKHR, synchronization2);
+}
+
 void CalibratedTimestamps::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const
 {
 	vkb::VulkanSampleC::request_device_extensions(requested_extensions);
@@ -93,12 +101,10 @@ void CalibratedTimestamps::request_device_extensions(std::unordered_map<std::str
 
 void CalibratedTimestamps::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
 {
-	if (gpu.get_features().samplerAnisotropy)
+	if (gpu.get_supported_features().samplerAnisotropy)
 	{
 		gpu.get_mutable_requested_features().samplerAnisotropy = VK_TRUE;
 	}
-
-	REQUEST_REQUIRED_FEATURE(gpu, VkPhysicalDeviceSynchronization2FeaturesKHR, synchronization2);
 }
 
 void CalibratedTimestamps::build_command_buffers()

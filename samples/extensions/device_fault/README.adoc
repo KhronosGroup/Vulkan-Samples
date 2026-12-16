@@ -34,9 +34,7 @@ allocated and bound/unbound addresses in Vulkan application.
 
 [,cpp]
 ----
-REQUEST_OPTIONAL_FEATURE(gpu,
-                         VkPhysicalDeviceFaultFeaturesEXT,
-                         deviceFault);
+ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceFaultFeaturesEXT, deviceFault);
 ----
 
 This code enables the device fault feature, which allows us to query detailed information about device lost errors.
@@ -46,9 +44,7 @@ The feature must be enabled before creating the logical device.
 
 [,cpp]
 ----
-REQUEST_OPTIONAL_FEATURE(gpu,
-                         VkPhysicalDeviceAddressBindingReportFeaturesEXT,
-                         reportAddressBinding);
+ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDeviceAddressBindingReportFeaturesEXT, reportAddressBinding);
 ----
 
 This feature enables monitoring of GPU memory address bindings, providing insights into memory allocation.

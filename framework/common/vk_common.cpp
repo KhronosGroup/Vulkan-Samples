@@ -748,4 +748,16 @@ uint32_t get_queue_family_index(std::vector<VkQueueFamilyProperties> const &queu
 	throw std::runtime_error("Could not find a matching queue family index");
 }
 
+bool enables_extension(VkDeviceCreateInfo const *create_info, char const *extension_name)
+{
+	assert(create_info);
+	return vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, extension_name);
+}
+
+bool enables_extension(VkInstanceCreateInfo const *create_info, char const *extension_name)
+{
+	assert(create_info);
+	return vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, extension_name);
+}
+
 }        // namespace vkb

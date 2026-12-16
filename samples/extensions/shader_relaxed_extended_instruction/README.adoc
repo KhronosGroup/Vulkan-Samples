@@ -65,17 +65,34 @@ Code excerpt:
 ShaderRelaxedExtendedInstruction::ShaderRelaxedExtendedInstruction()
 {
     title = "Shader relaxed extended instruction (VK_KHR_shader_relaxed_extended_instruction)";
-    add_instance_extension(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME);
-    add_device_extension(VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_EXTENSION_NAME);
-    add_device_extension(VK_KHR_SHADER_NON_SEMANTIC_INFO_EXTENSION_NAME);
 }
 
-void ShaderRelaxedExtendedInstruction::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
+std::unique_ptr<vkb::core::InstanceC> ShaderRelaxedExtendedInstruction::create_instance()
 {
-    REQUEST_REQUIRED_FEATURE(gpu,
-        VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR,
-        shaderRelaxedExtendedInstruction);
+  ...
+	enabled_extensions.push_back(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME);
+  ...
 }
+
+void ShaderRelaxedExtendedInstruction::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const
+{
+	vkb::VulkanSampleC::request_device_extensions(requested_extensions);
+
+	// Device extensions used by this demo
+	requested_extensions[VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_EXTENSION_NAME] = vkb::RequestMode::Required;
+
+	// Non-semantic info is the SPIR-V mechanism for non-semantic extended instruction sets
+	requested_extensions[VK_KHR_SHADER_NON_SEMANTIC_INFO_EXTENSION_NAME] = vkb::RequestMode::Required;
+}
+
+void ShaderRelaxedExtendedInstruction::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
+{
+  ...
+	// Require the feature for this sample
+	assert(vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(gpu, scb, VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR, shaderRelaxedExtendedInstruction);
+}
+
 ----
 
 Shader (HLSL, compiled with DXC) used by this sample:

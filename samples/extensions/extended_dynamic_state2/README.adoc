@@ -111,7 +111,7 @@ graphics_create.pTessellationState  = &tessellation_state;
 input_assembly_state.topology = VK_PRIMITIVE_TOPOLOGY_PATCH_LIST;
 input_assembly_state.primitiveRestartEnable = VK_FALSE;
 rasterization_state.depthBiasEnable = VK_TRUE;
-if (get_device().get_gpu().get_features().fillModeNonSolid)
+if (get_device().get_gpu().get_supported_features().fillModeNonSolid)
 {
 	rasterization_state.polygonMode = VK_POLYGON_MODE_LINE; /* Wireframe mode */
 }

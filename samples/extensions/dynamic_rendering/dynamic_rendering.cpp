@@ -87,6 +87,17 @@ bool DynamicRendering::prepare(const vkb::ApplicationOptions &options)
 	return true;
 }
 
+void DynamicRendering::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
+{
+	ApiVulkanSample::extend_device_create_info(scb);
+
+	if (enable_dynamic)
+	{
+		assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME));
+		ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceDynamicRenderingFeaturesKHR, dynamicRendering);
+	}
+}
+
 void DynamicRendering::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const
 {
 	vkb::VulkanSampleC::request_device_extensions(requested_extensions);
@@ -96,12 +107,7 @@ void DynamicRendering::request_device_extensions(std::unordered_map<std::string,
 
 void DynamicRendering::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
 {
-	if (enable_dynamic)
-	{
-		REQUEST_REQUIRED_FEATURE(gpu, VkPhysicalDeviceDynamicRenderingFeaturesKHR, dynamicRendering);
-	}
-
-	if (gpu.get_features().samplerAnisotropy)
+	if (gpu.get_supported_features().samplerAnisotropy)
 	{
 		gpu.get_mutable_requested_features().samplerAnisotropy = true;
 	}
