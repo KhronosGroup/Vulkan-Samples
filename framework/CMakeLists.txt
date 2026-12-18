@@ -511,38 +511,35 @@ if(VKB_USE_PCH)
         set(FRAMEWORK_PCH_CACHE "${CMAKE_CURRENT_BINARY_DIR}/pch_cache")
         set(FRAMEWORK_PCH_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/framework_pch_$<CONFIG>.gch" CACHE INTERNAL "")
 
-        # Create a dummy static library so Xcode natively compiles pch.h only once
+        # Create a dummy static library so Xcode natively compiles pch.h only once, and also enforces build dependencies
         file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp" "// empty file for dummy framework_pch lib\n")
         add_library(framework_pch STATIC "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp")
 
-        # Isolate framework_pch's native .gch into its own dedicated cache directory
+        # Isolate framework_pch's native .gch into its own dedicated cache directory, separated by build configuration
         set_target_properties(framework_pch PROPERTIES
-            XCODE_ATTRIBUTE_SHARED_PRECOMPS_DIR "${FRAMEWORK_PCH_CACHE}/$<CONFIG>"
-        )
+            XCODE_ATTRIBUTE_SHARED_PRECOMPS_DIR "${FRAMEWORK_PCH_CACHE}/$<CONFIG>")
 
-        # Mirror framework's exact include paths, definitions, and compiler options
+        # Precompile the common pch.h file, mirroring framework's exact include paths, definitions, and compile options
         target_include_directories(framework_pch PRIVATE $<TARGET_PROPERTY:framework,INCLUDE_DIRECTORIES>)
         target_compile_definitions(framework_pch PRIVATE $<TARGET_PROPERTY:framework,COMPILE_DEFINITIONS>)
         target_compile_options(framework_pch PRIVATE $<TARGET_PROPERTY:framework,COMPILE_OPTIONS>)
         target_precompile_headers(framework_pch PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
 
-        # Link Xcode's generated .gch (hashed path) to a deterministic path as soon as framework_pch build finishes
+        # Link Xcode's generated .gch file (hashed path) to a deterministic path as soon as framework_pch build finishes
         add_custom_command(
             TARGET framework_pch POST_BUILD
             COMMAND /bin/sh -c "PCH_FILE=$(find \"$1/$3\" -name cmake_pch.hxx.gch | head -n 1); test -n \"$PCH_FILE\" && ln -f \"$PCH_FILE\" \"$2\""
                     -- "${FRAMEWORK_PCH_CACHE}" "${FRAMEWORK_PCH_OUTPUT}" "$<CONFIG>"
-            VERBATIM
-        )
+            VERBATIM)
 
-        # Have framework use the cached framework_pch_<CONFIG>.gch file (and make sure we exclude the *_IMPLEMENTATION files above)
+        # Have framework use the cached framework_pch_$<CONFIG>.gch file (making sure we exclude the *_IMPLEMENTATION files above)
         add_dependencies(framework framework_pch)
         get_target_property(FW_SOURCES framework SOURCES)
         foreach(src IN LISTS FW_SOURCES)
             get_source_file_property(skip_pch "${src}" SKIP_PRECOMPILE_HEADERS)
             if(NOT skip_pch AND src MATCHES "\\.cpp$")
                 set_source_files_properties("${src}" PROPERTIES
-                    COMPILE_OPTIONS "-Xclang;-include-pch;-Xclang;${CMAKE_CURRENT_BINARY_DIR}/framework_pch_\$(CONFIGURATION).gch"
-                )
+                    COMPILE_OPTIONS "-Xclang;-include-pch;-Xclang;${CMAKE_CURRENT_BINARY_DIR}/framework_pch_\$(CONFIGURATION).gch")
             endif()
         endforeach()
     else()

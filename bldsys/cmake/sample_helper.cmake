@@ -165,11 +165,10 @@ endif()
     # (a PCH can only be reused when the language flags match, e.g. samples that set CMAKE_CXX_EXTENSIONS OFF cannot)
     if(VKB_USE_PCH AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
         if(CMAKE_GENERATOR STREQUAL "Xcode")
-            # Configure the sample target to use the cached framework_pch_<CONFIG>.gch precompiled header file
+            # Configure the sample target to include the cached framework_pch_$<CONFIG>.gch pch file
             add_dependencies(${PROJECT_NAME} framework_pch)
             target_compile_options(${PROJECT_NAME} PRIVATE
-                "SHELL:$<$<COMPILE_LANGUAGE:CXX>:-Xclang -include-pch -Xclang ${FRAMEWORK_PCH_OUTPUT}>"
-            )
+                "SHELL:$<$<COMPILE_LANGUAGE:CXX>:-Xclang -include-pch -Xclang ${FRAMEWORK_PCH_OUTPUT}>")
         else()
             target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
         endif()
