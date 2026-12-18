@@ -65,7 +65,7 @@ target_link_libraries(${PROJECT_NAME} PUBLIC framework)
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
 if(VKB_USE_PCH)
     if(CMAKE_GENERATOR STREQUAL "Xcode")
-        # Configure the apps target to include the cached framework_pch_$<CONFIG>.gch pch file
+        # Configure the apps target to include the cached framework_pch.gch precompiled header file
         add_dependencies(${PROJECT_NAME} framework_pch)
         target_compile_options(${PROJECT_NAME} PRIVATE
             "SHELL:$<$<COMPILE_LANGUAGE:CXX>:-Xclang -include-pch -Xclang ${FRAMEWORK_PCH_OUTPUT}>")

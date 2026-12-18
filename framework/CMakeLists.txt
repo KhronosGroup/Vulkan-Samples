@@ -509,7 +509,7 @@ if(VKB_USE_PCH)
     if(CMAKE_GENERATOR STREQUAL "Xcode")
         # Xcode generator does not support target_precompile_headers( REUSE_FROM ) so generate precompiled headers manually
         set(FRAMEWORK_PCH_CACHE "${CMAKE_CURRENT_BINARY_DIR}/pch_cache")
-        set(FRAMEWORK_PCH_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/framework_pch_$<CONFIG>.gch" CACHE INTERNAL "")
+        set(FRAMEWORK_PCH_OUTPUT "${FRAMEWORK_PCH_CACHE}/$<CONFIG>/framework_pch.gch" CACHE INTERNAL "")
 
         # Create a dummy static library so Xcode natively compiles pch.h only once, and also enforces build dependencies
         file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp" "// empty file for dummy framework_pch lib\n")
@@ -532,14 +532,16 @@ if(VKB_USE_PCH)
                     -- "${FRAMEWORK_PCH_CACHE}" "${FRAMEWORK_PCH_OUTPUT}" "$<CONFIG>"
             VERBATIM)
 
-        # Have framework use the cached framework_pch_$<CONFIG>.gch file (making sure we exclude the *_IMPLEMENTATION files above)
+        # Ensure framework files use the cached framework_pch.gch file (making sure we exclude the *_IMPLEMENTATION files above)
+        # We can't directly use FRAMEWORK_PCH_OUTPUT here since it contains $<CONFIG> which Xcode does not support at a file level
+        # Build the framework_pch path using Xcode's $(CONFIGURATION) variable instead which resolves dynamically at compile time
         add_dependencies(framework framework_pch)
         get_target_property(FW_SOURCES framework SOURCES)
         foreach(src IN LISTS FW_SOURCES)
             get_source_file_property(skip_pch "${src}" SKIP_PRECOMPILE_HEADERS)
             if(NOT skip_pch AND src MATCHES "\\.cpp$")
                 set_source_files_properties("${src}" PROPERTIES
-                    COMPILE_OPTIONS "-Xclang;-include-pch;-Xclang;${CMAKE_CURRENT_BINARY_DIR}/framework_pch_\$(CONFIGURATION).gch")
+                    COMPILE_OPTIONS "-Xclang;-include-pch;-Xclang;${FRAMEWORK_PCH_CACHE}/\$(CONFIGURATION)/framework_pch.gch")
             endif()
         endforeach()
     else()

@@ -103,7 +103,7 @@ target_link_libraries(plugins PRIVATE apps framework)
 set_target_properties(plugins PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
 if(VKB_USE_PCH)
     if(CMAKE_GENERATOR STREQUAL "Xcode")
-        # Configure the plugins target to include the cached framework_pch_$<CONFIG>.gch pch file
+        # Configure the plugins target to include the cached framework_pch.gch precompiled header file
         add_dependencies(plugins framework_pch)
         target_compile_options(plugins PRIVATE
             "SHELL:$<$<COMPILE_LANGUAGE:CXX>:-Xclang -include-pch -Xclang ${FRAMEWORK_PCH_OUTPUT}>")
