@@ -517,7 +517,7 @@ if(VKB_USE_PCH)
 
         # Isolate framework_pch's native .gch into its own dedicated cache directory
         set_target_properties(framework_pch PROPERTIES
-            XCODE_ATTRIBUTE_SHARED_PRECOMPS_DIR "${FRAMEWORK_PCH_CACHE}"
+            XCODE_ATTRIBUTE_SHARED_PRECOMPS_DIR "${FRAMEWORK_PCH_CACHE}/$<CONFIG>"
         )
 
         # Mirror framework's exact include paths, definitions, and compiler options
@@ -529,8 +529,8 @@ if(VKB_USE_PCH)
         # Link Xcode's generated .gch (hashed path) to a deterministic path as soon as framework_pch build finishes
         add_custom_command(
             TARGET framework_pch POST_BUILD
-            COMMAND /bin/sh -c "PCH_FILE=$(find \"$1\" -name cmake_pch.hxx.gch | head -n 1); test -n \"$PCH_FILE\" && ln -f \"$PCH_FILE\" \"$2\""
-                    -- "${FRAMEWORK_PCH_CACHE}" "${FRAMEWORK_PCH_OUTPUT}"
+            COMMAND /bin/sh -c "PCH_FILE=$(find \"$1/$3\" -name cmake_pch.hxx.gch | head -n 1); test -n \"$PCH_FILE\" && ln -f \"$PCH_FILE\" \"$2\""
+                    -- "${FRAMEWORK_PCH_CACHE}" "${FRAMEWORK_PCH_OUTPUT}" "$<CONFIG>"
             VERBATIM
         )
 
@@ -541,7 +541,7 @@ if(VKB_USE_PCH)
             get_source_file_property(skip_pch "${src}" SKIP_PRECOMPILE_HEADERS)
             if(NOT skip_pch AND src MATCHES "\\.cpp$")
                 set_source_files_properties("${src}" PROPERTIES
-                    COMPILE_FLAGS "-Xclang -include-pch -Xclang \"${CMAKE_CURRENT_BINARY_DIR}/framework_pch_\$(CONFIGURATION).gch\""
+                    COMPILE_OPTIONS "-Xclang;-include-pch;-Xclang;${CMAKE_CURRENT_BINARY_DIR}/framework_pch_\$(CONFIGURATION).gch"
                 )
             endif()
         endforeach()
