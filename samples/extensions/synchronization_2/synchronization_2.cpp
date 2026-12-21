@@ -784,8 +784,10 @@ void Synchronization2::draw()
 	VkSemaphoreSubmitInfoKHR graphics_signal_semaphores[2]{};
 	graphics_signal_semaphores[0].sType     = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO_KHR;
 	graphics_signal_semaphores[0].semaphore = graphics.semaphore;
+	graphics_signal_semaphores[0].stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR;
 	graphics_signal_semaphores[1].sType     = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO_KHR;
 	graphics_signal_semaphores[1].semaphore = semaphores.render_complete;
+	graphics_signal_semaphores[1].stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR;
 	VkCommandBufferSubmitInfoKHR graphics_cb_submit_info{};
 	graphics_cb_submit_info.sType         = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO_KHR;
 	graphics_cb_submit_info.commandBuffer = draw_cmd_buffers[current_buffer];
@@ -810,6 +812,7 @@ void Synchronization2::draw()
 	VkSemaphoreSubmitInfoKHR computeSignalSemaphore{};
 	computeSignalSemaphore.sType     = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO_KHR;
 	computeSignalSemaphore.semaphore = compute.semaphore;
+	computeSignalSemaphore.stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR;
 	VkCommandBufferSubmitInfoKHR compute_cb_submit_info{};
 	compute_cb_submit_info.sType         = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO_KHR;
 	compute_cb_submit_info.commandBuffer = compute.command_buffer;
