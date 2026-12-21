@@ -37,6 +37,14 @@ ShaderQuadControl::~ShaderQuadControl()
 	}
 }
 
+void ShaderQuadControl::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
+{
+	vkb::VulkanSampleC::extend_device_create_info(scb);
+
+	assert(vkb::enables_extension(scb.get_struct<VkDeviceCreateInfo>(), VK_KHR_SHADER_QUAD_CONTROL_EXTENSION_NAME));
+	ENABLE_REQUIRED_FEATURE(get_physical_device(), scb, VkPhysicalDeviceShaderQuadControlFeaturesKHR, shaderQuadControl);
+}
+
 void ShaderQuadControl::request_device_extensions(std::unordered_map<std::string, vkb::RequestMode> &requested_extensions) const
 {
 	ApiVulkanSample::request_device_extensions(requested_extensions);
@@ -70,11 +78,6 @@ bool ShaderQuadControl::prepare(const vkb::ApplicationOptions &options)
 
 	prepared = true;
 	return true;
-}
-
-void ShaderQuadControl::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
-{
-	REQUEST_REQUIRED_FEATURE(gpu, VkPhysicalDeviceShaderQuadControlFeaturesKHR, shaderQuadControl);
 }
 
 void ShaderQuadControl::create_pipeline_layout()

@@ -38,13 +38,17 @@ AsyncComputeSample::AsyncComputeSample()
 	config.insert<vkb::BoolSetting>(1, double_buffer_hdr_frames, true);
 }
 
-void AsyncComputeSample::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
-{
 #ifdef VKB_ENABLE_PORTABILITY
+void AsyncComputeSample::extend_device_create_info(vkb::StructureChainBuilderC<VkDeviceCreateInfo> &scb)
+{
+	vkb::VulkanSampleC::extend_device_create_info(scb);
+
+	auto const &gpu = get_physical_device();
+
 	// Since sampler_info.compareEnable = VK_TRUE, must enable the mutableComparisonSamplers feature of VK_KHR_portability_subset
-	REQUEST_OPTIONAL_FEATURE(gpu, VkPhysicalDevicePortabilitySubsetFeaturesKHR, mutableComparisonSamplers);
-#endif
+	ENABLE_OPTIONAL_FEATURE(gpu, scb, VkPhysicalDevicePortabilitySubsetFeaturesKHR, mutableComparisonSamplers);
 }
+#endif
 
 void AsyncComputeSample::draw_gui()
 {

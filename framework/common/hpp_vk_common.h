@@ -103,6 +103,18 @@ inline bool is_dynamic_buffer_descriptor_type(vk::DescriptorType descriptor_type
 	return vkb::is_dynamic_buffer_descriptor_type(static_cast<VkDescriptorType>(descriptor_type));
 }
 
+inline bool enables_extension(vk::DeviceCreateInfo const *create_info, char const *extension_name)
+{
+	assert(create_info);
+	return vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, extension_name);
+}
+
+inline bool enables_extension(vk::InstanceCreateInfo const *create_info, char const *extension_name)
+{
+	assert(create_info);
+	return vkb::contains(create_info->enabledExtensionCount, create_info->ppEnabledExtensionNames, extension_name);
+}
+
 inline vk::ShaderModule load_shader(const std::string &filename, vk::Device device, vk::ShaderStageFlagBits stage)
 {
 	return static_cast<vk::ShaderModule>(vkb::load_shader(filename, device, static_cast<VkShaderStageFlagBits>(stage)));

@@ -326,4 +326,7 @@ std::vector<VkClearValue> get_clear_value();
 uint32_t get_queue_family_index(std::vector<VkQueueFamilyProperties> const &queue_family_properties,
                                 VkQueueFlagBits                             queue_flag);
 
+bool enables_extension(VkDeviceCreateInfo const *create_info, char const *extension_name);
+bool enables_extension(VkInstanceCreateInfo const *create_info, char const *extension_name);
+
 }        // namespace vkb
