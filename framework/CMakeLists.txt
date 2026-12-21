@@ -511,10 +511,9 @@ if(VKB_USE_PCH)
         set(FRAMEWORK_PCH_CACHE "${CMAKE_CURRENT_BINARY_DIR}/pch_cache")
         set(FRAMEWORK_PCH_OUTPUT "${FRAMEWORK_PCH_CACHE}/$<CONFIG>/framework_pch.gch" CACHE INTERNAL "")
 
-        # Create a dummy static library so Xcode natively compiles pch.h only once, and cmake can enforce build dependencies
-        file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp" "// empty file for dummy framework_pch lib\n")
-        add_library(framework_pch STATIC "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp")
-        add_dependencies(framework framework_pch)
+        # Create a dummy object library so Xcode natively compiles pch.h only once, and cmake can enforce build dependencies
+        file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp" "// empty file for dummy framework_pch object lib\n")
+        add_library(framework_pch OBJECT "${CMAKE_CURRENT_BINARY_DIR}/framework_pch.cpp")
 
         # Isolate framework_pch's native .gch into its own dedicated cache directory, separated by build configuration
         set_target_properties(framework_pch PROPERTIES
@@ -530,10 +529,14 @@ if(VKB_USE_PCH)
         set(PCH_FIND_CMD
             "find \"$1/$2\" -name cmake_pch.hxx.gch -type f -print0 | xargs -0 stat -f '%m%t%N' | sort -rn | head -n 1 | cut -f2-")
         add_custom_command(
-            TARGET framework_pch POST_BUILD
+            OUTPUT "${FRAMEWORK_PCH_OUTPUT}"
+            DEPENDS framework_pch
             COMMAND /bin/sh -c "PCH_FILE=$(${PCH_FIND_CMD}); test -n \"$PCH_FILE\" && cp -fp \"$PCH_FILE\" \"$3\""
                     -- "${FRAMEWORK_PCH_CACHE}" "$<CONFIG>" "${FRAMEWORK_PCH_OUTPUT}"
             VERBATIM)
+
+        add_custom_target(framework_pch_output DEPENDS "${FRAMEWORK_PCH_OUTPUT}")
+        add_dependencies(framework framework_pch_output)
 
         # Ensure framework files use the cached framework_pch.gch file (making sure we exclude the *_IMPLEMENTATION files above)
         # We can't directly use FRAMEWORK_PCH_OUTPUT here since it contains $<CONFIG> which Xcode does not support at a file level
