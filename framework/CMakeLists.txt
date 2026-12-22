@@ -523,19 +523,19 @@ if(VKB_USE_PCH)
         target_include_directories(framework_pch PRIVATE $<TARGET_PROPERTY:framework,INCLUDE_DIRECTORIES>)
         target_compile_definitions(framework_pch PRIVATE $<TARGET_PROPERTY:framework,COMPILE_DEFINITIONS>)
         target_compile_options(framework_pch PRIVATE $<TARGET_PROPERTY:framework,COMPILE_OPTIONS>)
-        target_precompile_headers(framework_pch PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
+        target_precompile_headers(framework_pch PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
 
         # Copy Xcode's latest generated .gch file (hashed path) to a deterministic path as soon as framework_pch build finishes
         set(PCH_FIND_CMD
             "find \"$1/$2\" -name cmake_pch.hxx.gch -type f -print0 | xargs -0 stat -f '%m%t%N' | sort -rn | head -n 1 | cut -f2-")
-        add_custom_command(
-            OUTPUT "${FRAMEWORK_PCH_OUTPUT}"
+        add_custom_target(framework_pch_output
+            BYPRODUCTS "${FRAMEWORK_PCH_OUTPUT}"
             DEPENDS framework_pch
             COMMAND /bin/sh -c "PCH_FILE=$(${PCH_FIND_CMD}); test -n \"$PCH_FILE\" && cp -fp \"$PCH_FILE\" \"$3\""
                     -- "${FRAMEWORK_PCH_CACHE}" "$<CONFIG>" "${FRAMEWORK_PCH_OUTPUT}"
             VERBATIM)
 
-        add_custom_target(framework_pch_output DEPENDS "${FRAMEWORK_PCH_OUTPUT}")
         add_dependencies(framework framework_pch_output)
 
         # Ensure framework files use the cached framework_pch.gch file (making sure we exclude the *_IMPLEMENTATION files above)
