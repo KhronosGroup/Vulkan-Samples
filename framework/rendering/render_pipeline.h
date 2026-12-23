@@ -44,10 +44,13 @@ template <vkb::BindingType bindingType>
 class RenderPipeline
 {
   public:
-	using ClearValueType      = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::ClearValue, VkClearValue>::type;
-	using SubpassContentsType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::SubpassContents, VkSubpassContents>::type;
+	using ClearValueType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::ClearValue, VkClearValue>::type;
+	using SubpassContentsType =
+	    typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::SubpassContents, VkSubpassContents>::type;
 
-	using LoadStoreInfoType = typename std::conditional<bindingType == vkb::BindingType::Cpp, vkb::common::HPPLoadStoreInfo, vkb::LoadStoreInfo>::type;
+	using LoadStoreInfoType = typename std::
+	    conditional<bindingType == vkb::BindingType::Cpp, vkb::common::HPPLoadStoreInfo, vkb::LoadStoreInfo>::type;
 
   public:
 	RenderPipeline(std::vector<std::unique_ptr<vkb::rendering::Subpass<bindingType>>> &&subpasses = {});
@@ -67,7 +70,9 @@ class RenderPipeline
 	/**
 	 * @brief Record draw commands for each Subpass
 	 */
-	void draw(vkb::core::CommandBuffer<bindingType> &command_buffer, vkb::rendering::RenderTarget<bindingType> &render_target, SubpassContentsType contents = {});
+	void draw(vkb::core::CommandBuffer<bindingType>     &command_buffer,
+	          vkb::rendering::RenderTarget<bindingType> &render_target,
+	          SubpassContentsType                        contents = {});
 
 	/**
 	 * @return Subpass currently being recorded, or the first one if drawing has not started
@@ -107,9 +112,14 @@ class RenderPipeline
 	               vk::SubpassContents              contents);
 
   private:
-	size_t                                                   active_subpass_index = 0;
-	std::vector<vk::ClearValue>                              clear_value{vk::ClearColorValue{0.0f, 0.0f, 0.0f, 1.0f}, vk::ClearDepthStencilValue{0.0f, ~0U}};                                                    // Defaults for swapchain and depth attachment
-	std::vector<vkb::common::HPPLoadStoreInfo>               load_store{{vk::AttachmentLoadOp::eClear, vk::AttachmentStoreOp::eStore}, {vk::AttachmentLoadOp::eClear, vk::AttachmentStoreOp::eDontCare}};        // Defaults for swapchain and depth attachment
+	size_t                      active_subpass_index = 0;
+	std::vector<vk::ClearValue> clear_value{
+	    vk::ClearColorValue{0.0f, 0.0f, 0.0f, 1.0f},
+	    vk::ClearDepthStencilValue{0.0f, ~0U}};        // Defaults for swapchain and depth attachment
+	std::vector<vkb::common::HPPLoadStoreInfo> load_store{
+	    {vk::AttachmentLoadOp::eClear, vk::AttachmentStoreOp::eStore},
+	    {vk::AttachmentLoadOp::eClear,
+	     vk::AttachmentStoreOp::eDontCare}};        // Defaults for swapchain and depth attachment
 	std::vector<std::unique_ptr<vkb::rendering::SubpassCpp>> subpasses;
 };
 
@@ -119,7 +129,8 @@ using RenderPipelineCpp = RenderPipeline<vkb::BindingType::Cpp>;
 // Member function definitions
 
 template <vkb::BindingType bindingType>
-RenderPipeline<bindingType>::RenderPipeline(std::vector<std::unique_ptr<vkb::rendering::Subpass<bindingType>>> &&subpasses_)
+RenderPipeline<bindingType>::RenderPipeline(
+    std::vector<std::unique_ptr<vkb::rendering::Subpass<bindingType>>> &&subpasses_)
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -127,7 +138,8 @@ RenderPipeline<bindingType>::RenderPipeline(std::vector<std::unique_ptr<vkb::ren
 	}
 	else
 	{
-		subpasses = std::move(reinterpret_cast<std::vector<std::unique_ptr<vkb::rendering::SubpassCpp>> &&>(subpasses_));
+		subpasses =
+		    std::move(reinterpret_cast<std::vector<std::unique_ptr<vkb::rendering::SubpassCpp>> &&>(subpasses_));
 	}
 
 	prepare();
@@ -148,7 +160,9 @@ void RenderPipeline<bindingType>::add_subpass(std::unique_ptr<vkb::rendering::Su
 }
 
 template <vkb::BindingType bindingType>
-void RenderPipeline<bindingType>::draw(vkb::core::CommandBuffer<bindingType> &command_buffer, vkb::rendering::RenderTarget<bindingType> &render_target, SubpassContentsType contents)
+void RenderPipeline<bindingType>::draw(vkb::core::CommandBuffer<bindingType>     &command_buffer,
+                                       vkb::rendering::RenderTarget<bindingType> &render_target,
+                                       SubpassContentsType                        contents)
 {
 	assert(!subpasses.empty() && "Render pipeline should contain at least one sub-pass");
 
@@ -200,7 +214,8 @@ void RenderPipeline<bindingType>::draw_impl(vkb::core::CommandBufferCpp     &com
 			{
 				subpass->set_debug_name(fmt::format("RP subpass #{}", i));
 			}
-			ScopedDebugLabel subpass_debug_label{reinterpret_cast<vkb::core::CommandBufferC const &>(command_buffer), subpass->get_debug_name().c_str()};
+			ScopedDebugLabel subpass_debug_label{reinterpret_cast<vkb::core::CommandBufferC const &>(command_buffer),
+			                                     subpass->get_debug_name().c_str()};
 		}
 
 		subpass->draw(command_buffer);
@@ -208,7 +223,8 @@ void RenderPipeline<bindingType>::draw_impl(vkb::core::CommandBufferCpp     &com
 }
 
 template <vkb::BindingType bindingType>
-const std::vector<typename RenderPipeline<bindingType>::ClearValueType> &RenderPipeline<bindingType>::get_clear_value() const
+const std::vector<typename RenderPipeline<bindingType>::ClearValueType> &
+    RenderPipeline<bindingType>::get_clear_value() const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
@@ -221,7 +237,8 @@ const std::vector<typename RenderPipeline<bindingType>::ClearValueType> &RenderP
 }
 
 template <vkb::BindingType bindingType>
-const std::vector<typename RenderPipeline<bindingType>::LoadStoreInfoType> &RenderPipeline<bindingType>::get_load_store() const
+const std::vector<typename RenderPipeline<bindingType>::LoadStoreInfoType> &
+    RenderPipeline<bindingType>::get_load_store() const
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{

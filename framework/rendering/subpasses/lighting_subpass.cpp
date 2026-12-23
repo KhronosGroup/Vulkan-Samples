@@ -26,11 +26,13 @@
 
 namespace vkb
 {
-LightingSubpass::LightingSubpass(
-    vkb::rendering::RenderContextC &render_context, vkb::core::ShaderSource &&vertex_shader, vkb::core::ShaderSource &&fragment_shader, sg::Camera &cam, vkb::scene_graph::SceneC &scene_) :
+LightingSubpass::LightingSubpass(vkb::rendering::RenderContextC &render_context,
+                                 vkb::core::ShaderSource       &&vertex_shader,
+                                 vkb::core::ShaderSource       &&fragment_shader,
+                                 sg::Camera                     &cam,
+                                 vkb::scene_graph::SceneC       &scene_) :
     Subpass{render_context, std::move(vertex_shader), std::move(fragment_shader)}, camera{cam}, scene{scene_}
-{
-}
+{}
 
 void LightingSubpass::prepare()
 {
@@ -46,9 +48,11 @@ void LightingSubpass::draw(vkb::core::CommandBufferC &command_buffer)
 	command_buffer.bind_lighting(get_lighting_state(), 0, 4);
 
 	// Get shaders from cache
-	auto &resource_cache     = command_buffer.get_device().get_resource_cache();
-	auto &vert_shader_module = resource_cache.request_shader_module(VK_SHADER_STAGE_VERTEX_BIT, get_vertex_shader(), lighting_variant);
-	auto &frag_shader_module = resource_cache.request_shader_module(VK_SHADER_STAGE_FRAGMENT_BIT, get_fragment_shader(), lighting_variant);
+	auto &resource_cache = command_buffer.get_device().get_resource_cache();
+	auto &vert_shader_module =
+	    resource_cache.request_shader_module(VK_SHADER_STAGE_VERTEX_BIT, get_vertex_shader(), lighting_variant);
+	auto &frag_shader_module =
+	    resource_cache.request_shader_module(VK_SHADER_STAGE_FRAGMENT_BIT, get_fragment_shader(), lighting_variant);
 
 	std::vector<vkb::core::ShaderModuleC *> shader_modules{&vert_shader_module, &frag_shader_module};
 
@@ -88,7 +92,8 @@ void LightingSubpass::draw(vkb::core::CommandBufferC &command_buffer)
 	light_uniform.inv_resolution.y = 1.0f / render_target.get_extent().height;
 
 	// Inverse view projection
-	light_uniform.inv_view_proj = glm::inverse(vkb::rendering::vulkan_style_projection(camera.get_projection()) * camera.get_view());
+	light_uniform.inv_view_proj =
+	    glm::inverse(vkb::rendering::vulkan_style_projection(camera.get_projection()) * camera.get_view());
 
 	// Allocate a buffer using the buffer pool from the active frame to store uniform values and bind it
 	auto &render_frame = get_render_context().get_active_frame();

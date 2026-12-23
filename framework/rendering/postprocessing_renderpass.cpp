@@ -29,9 +29,7 @@ PostProcessingSubpass::PostProcessingSubpass(PostProcessingRenderPass       *par
                                              vkb::core::ShaderSource       &&triangle_vs,
                                              vkb::core::ShaderSource       &&fs,
                                              vkb::core::ShaderVariant      &&fs_variant) :
-    Subpass(render_context, std::move(triangle_vs), std::move(fs)),
-    parent{parent},
-    fs_variant{std::move(fs_variant)}
+    Subpass(render_context, std::move(triangle_vs), std::move(fs)), parent{parent}, fs_variant{std::move(fs_variant)}
 {
 	set_disable_depth_stencil_attachment(true);
 
@@ -51,7 +49,8 @@ PostProcessingSubpass::PostProcessingSubpass(PostProcessingSubpass &&to_move) :
     sampled_images{std::move(to_move.sampled_images)}
 {}
 
-PostProcessingSubpass &PostProcessingSubpass::bind_input_attachment(const std::string &name, uint32_t new_input_attachment)
+PostProcessingSubpass &PostProcessingSubpass::bind_input_attachment(const std::string &name,
+                                                                    uint32_t           new_input_attachment)
 {
 	input_attachments[name] = new_input_attachment;
 
@@ -71,7 +70,8 @@ void PostProcessingSubpass::unbind_sampled_image(const std::string &name)
 	sampled_images.erase(name);
 }
 
-PostProcessingSubpass &PostProcessingSubpass::bind_sampled_image(const std::string &name, core::SampledImage &&new_image)
+PostProcessingSubpass &PostProcessingSubpass::bind_sampled_image(const std::string   &name,
+                                                                 core::SampledImage &&new_image)
 {
 	auto it = sampled_images.find(name);
 	if (it != sampled_images.end())
@@ -87,7 +87,8 @@ PostProcessingSubpass &PostProcessingSubpass::bind_sampled_image(const std::stri
 	return *this;
 }
 
-PostProcessingSubpass &PostProcessingSubpass::bind_storage_image(const std::string &name, const core::ImageView &new_image)
+PostProcessingSubpass &PostProcessingSubpass::bind_storage_image(const std::string     &name,
+                                                                 const core::ImageView &new_image)
 {
 	auto it = storage_images.find(name);
 	if (it != storage_images.end())
@@ -127,7 +128,8 @@ void PostProcessingSubpass::draw(vkb::core::CommandBufferC &command_buffer)
 	// Get shaders from cache
 	auto &resource_cache     = command_buffer.get_device().get_resource_cache();
 	auto &vert_shader_module = resource_cache.request_shader_module(VK_SHADER_STAGE_VERTEX_BIT, get_vertex_shader());
-	auto &frag_shader_module = resource_cache.request_shader_module(VK_SHADER_STAGE_FRAGMENT_BIT, get_fragment_shader(), fs_variant);
+	auto &frag_shader_module =
+	    resource_cache.request_shader_module(VK_SHADER_STAGE_FRAGMENT_BIT, get_fragment_shader(), fs_variant);
 
 	std::vector<vkb::core::ShaderModuleC *> shader_modules{&vert_shader_module, &frag_shader_module};
 
@@ -148,7 +150,8 @@ void PostProcessingSubpass::draw(vkb::core::CommandBufferC &command_buffer)
 	{
 		// Bind buffer to set = 0, binding = 0
 		auto &uniform_alloc = *parent->uniform_buffer_alloc;
-		command_buffer.bind_buffer(uniform_alloc.get_buffer(), uniform_alloc.get_offset(), uniform_alloc.get_size(), 0, 0, 0);
+		command_buffer.bind_buffer(
+		    uniform_alloc.get_buffer(), uniform_alloc.get_offset(), uniform_alloc.get_size(), 0, 0, 0);
 	}
 
 	const auto &bindings = pipeline_layout.get_descriptor_set_layout(0);
@@ -171,11 +174,14 @@ void PostProcessingSubpass::draw(vkb::core::CommandBufferC &command_buffer)
 			const auto &view = it.second.get_image_view(render_target);
 
 			// Get the properties for the image format. We need to check whether a linear sampler is valid.
-			const VkFormatProperties fmtProps          = get_render_context().get_device().get_gpu().get_format_properties(view.get_format());
-			bool                     has_linear_filter = (fmtProps.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT);
+			const VkFormatProperties fmtProps =
+			    get_render_context().get_device().get_gpu().get_format_properties(view.get_format());
+			bool has_linear_filter =
+			    (fmtProps.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT);
 
-			const auto &sampler = it.second.get_sampler() ? *it.second.get_sampler() :
-			                                                (has_linear_filter ? *parent->default_sampler : *parent->default_sampler_nearest);
+			const auto &sampler = it.second.get_sampler() ?
+			                          *it.second.get_sampler() :
+			                          (has_linear_filter ? *parent->default_sampler : *parent->default_sampler_nearest);
 
 			command_buffer.bind_image(view, sampler, 0, layout_binding->binding, 0);
 		}
@@ -197,14 +203,15 @@ void PostProcessingSubpass::draw(vkb::core::CommandBufferC &command_buffer)
 	draw_func(command_buffer, render_target);
 }
 
-void PostProcessingSubpass::default_draw_func(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &)
+void PostProcessingSubpass::default_draw_func(vkb::core::CommandBufferC &command_buffer,
+                                              vkb::rendering::RenderTargetC &)
 {
 	command_buffer.draw(3, 1, 0, 0);
 }
 
-PostProcessingRenderPass::PostProcessingRenderPass(PostProcessingPipeline *parent, std::unique_ptr<core::Sampler> &&default_sampler) :
-    PostProcessingPass{parent},
-    default_sampler{std::move(default_sampler)}
+PostProcessingRenderPass::PostProcessingRenderPass(PostProcessingPipeline          *parent,
+                                                   std::unique_ptr<core::Sampler> &&default_sampler) :
+    PostProcessingPass{parent}, default_sampler{std::move(default_sampler)}
 {
 	if (this->default_sampler == nullptr)
 	{
@@ -230,15 +237,15 @@ PostProcessingRenderPass::PostProcessingRenderPass(PostProcessingPipeline *paren
 		sampler_info.minFilter = VK_FILTER_NEAREST;
 		sampler_info.magFilter = VK_FILTER_NEAREST;
 
-		this->default_sampler_nearest = std::make_unique<vkb::core::Sampler>(get_render_context().get_device(), sampler_info);
+		this->default_sampler_nearest =
+		    std::make_unique<vkb::core::Sampler>(get_render_context().get_device(), sampler_info);
 	}
 }
 
-void PostProcessingRenderPass::update_load_stores(
-    const AttachmentSet                 &input_attachments,
-    const SampledAttachmentSet          &sampled_attachments,
-    const AttachmentSet                 &output_attachments,
-    const vkb::rendering::RenderTargetC &fallback_render_target)
+void PostProcessingRenderPass::update_load_stores(const AttachmentSet                 &input_attachments,
+                                                  const SampledAttachmentSet          &sampled_attachments,
+                                                  const AttachmentSet                 &output_attachments,
+                                                  const vkb::rendering::RenderTargetC &fallback_render_target)
 {
 	if (!load_stores_dirty)
 	{
@@ -253,14 +260,13 @@ void PostProcessingRenderPass::update_load_stores(
 	for (uint32_t j = 0; j < static_cast<uint32_t>(render_target.get_attachments().size()); j++)
 	{
 		const bool is_input   = input_attachments.find(j) != input_attachments.end();
-		const bool is_sampled = std::ranges::find_if(sampled_attachments,
-		                                             [&render_target, j](auto &pair) {
-			                                             // NOTE: if RT not set, default is the currently-active one
-			                                             auto *sampled_rt = pair.first ? pair.first : &render_target;
-			                                             // unpack attachment
-			                                             uint32_t attachment = pair.second & ATTACHMENT_BITMASK;
-			                                             return attachment == j && sampled_rt == &render_target;
-		                                             }) != sampled_attachments.end();
+		const bool is_sampled = std::ranges::find_if(sampled_attachments, [&render_target, j](auto &pair) {
+			                        // NOTE: if RT not set, default is the currently-active one
+			                        auto *sampled_rt = pair.first ? pair.first : &render_target;
+			                        // unpack attachment
+			                        uint32_t attachment = pair.second & ATTACHMENT_BITMASK;
+			                        return attachment == j && sampled_rt == &render_target;
+		                        }) != sampled_attachments.end();
 		const bool is_output  = output_attachments.find(j) != output_attachments.end();
 
 		VkAttachmentLoadOp load;
@@ -357,8 +363,8 @@ void PostProcessingRenderPass::transition_attachments(const AttachmentSet       
 			continue;
 		}
 
-		ensure_src_access(prev_pass_barrier_info.image_write_access, prev_pass_barrier_info.pipeline_stage,
-		                  prev_layout);
+		ensure_src_access(
+		    prev_pass_barrier_info.image_write_access, prev_pass_barrier_info.pipeline_stage, prev_layout);
 
 		vkb::ImageMemoryBarrier barrier;
 		barrier.old_layout      = render_target.get_layout(input);
@@ -392,8 +398,10 @@ void PostProcessingRenderPass::transition_attachments(const AttachmentSet       
 		if (prev_layout == VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
 		{
 			// Synchronize with previous pass writes as barrier below might do image transition
-			prev_pass_barrier_info.pipeline_stage |= VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
-			prev_pass_barrier_info.image_read_access |= VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+			prev_pass_barrier_info.pipeline_stage |=
+			    VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+			prev_pass_barrier_info.image_read_access |=
+			    VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 
 			// The resolving depth occurs in the COLOR_ATTACHMENT_OUT stage, not in the EARLY\LATE_FRAGMENT_TESTS stage
 			// and the corresponding access mask is COLOR_ATTACHMENT_WRITE_BIT, not DEPTH_STENCIL_ATTACHMENT_WRITE_BIT.
@@ -405,8 +413,8 @@ void PostProcessingRenderPass::transition_attachments(const AttachmentSet       
 		}
 		else
 		{
-			ensure_src_access(prev_pass_barrier_info.image_read_access, prev_pass_barrier_info.pipeline_stage,
-			                  prev_layout);
+			ensure_src_access(
+			    prev_pass_barrier_info.image_read_access, prev_pass_barrier_info.pipeline_stage, prev_layout);
 		}
 
 		vkb::ImageMemoryBarrier barrier;
@@ -427,7 +435,8 @@ void PostProcessingRenderPass::transition_attachments(const AttachmentSet       
 		assert(output < views.size());
 		const VkFormat      attachment_format = views[output].get_format();
 		const bool          is_depth_stencil  = vkb::is_depth_format(attachment_format);
-		const VkImageLayout output_layout     = is_depth_stencil ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL : VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		const VkImageLayout output_layout     = is_depth_stencil ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL :
+		                                                           VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 		if (render_target.get_layout(output) == output_layout)
 		{
 			// No-op
@@ -440,9 +449,11 @@ void PostProcessingRenderPass::transition_attachments(const AttachmentSet       
 		barrier.src_access_mask = 0;
 		if (is_depth_stencil)
 		{
-			barrier.dst_access_mask = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
-			barrier.src_stage_mask  = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
-			barrier.dst_stage_mask  = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+			barrier.dst_access_mask =
+			    VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+			barrier.src_stage_mask = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
+			barrier.dst_stage_mask =
+			    VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 		}
 		else
 		{
@@ -459,7 +470,8 @@ void PostProcessingRenderPass::transition_attachments(const AttachmentSet       
 	//       so we don't want to transition them to UNDEFINED layout here
 }
 
-void PostProcessingRenderPass::prepare_draw(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &fallback_render_target)
+void PostProcessingRenderPass::prepare_draw(vkb::core::CommandBufferC     &command_buffer,
+                                            vkb::rendering::RenderTargetC &fallback_render_target)
 {
 	// Collect all input, output, and sampled-from attachments from all subpasses (steps)
 	AttachmentSet        input_attachments, output_attachments;
@@ -497,13 +509,13 @@ void PostProcessingRenderPass::prepare_draw(vkb::core::CommandBufferC &command_b
 		}
 	}
 
-	transition_attachments(input_attachments, sampled_attachments, output_attachments,
-	                       command_buffer, fallback_render_target);
-	update_load_stores(input_attachments, sampled_attachments, output_attachments,
-	                   fallback_render_target);
+	transition_attachments(
+	    input_attachments, sampled_attachments, output_attachments, command_buffer, fallback_render_target);
+	update_load_stores(input_attachments, sampled_attachments, output_attachments, fallback_render_target);
 }
 
-void PostProcessingRenderPass::draw(vkb::core::CommandBufferC &command_buffer, vkb::rendering::RenderTargetC &default_render_target)
+void PostProcessingRenderPass::draw(vkb::core::CommandBufferC     &command_buffer,
+                                    vkb::rendering::RenderTargetC &default_render_target)
 {
 	prepare_draw(command_buffer, default_render_target);
 
@@ -511,7 +523,8 @@ void PostProcessingRenderPass::draw(vkb::core::CommandBufferC &command_buffer, v
 	{
 		// Allocate a buffer (using the buffer pool from the active frame to store uniform values) and bind it
 		auto &render_frame   = parent->get_render_context().get_active_frame();
-		uniform_buffer_alloc = std::make_shared<BufferAllocationC>(render_frame.allocate_buffer(VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, uniform_data.size()));
+		uniform_buffer_alloc = std::make_shared<BufferAllocationC>(
+		    render_frame.allocate_buffer(VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, uniform_data.size()));
 		uniform_buffer_alloc->update(uniform_data);
 	}
 
