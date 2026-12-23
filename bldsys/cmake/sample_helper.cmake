@@ -165,6 +165,9 @@ endif()
     # (a PCH can only be reused when the language flags match, e.g. samples that set CMAKE_CXX_EXTENSIONS OFF cannot)
     if(VKB_USE_PCH AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
         target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
+        if (MSVC)
+            target_compile_options(${PROJECT_NAME} PRIVATE /W${VKB_WARNING_LEVEL_MSVC})
+        endif()
     endif()
 
     # # inherit include directories from framework target
