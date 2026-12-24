@@ -64,7 +64,14 @@ add_library(${PROJECT_NAME} STATIC ${SRC})
 target_link_libraries(${PROJECT_NAME} PUBLIC framework)
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
 if(VKB_USE_PCH)
-    target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
+    if(CMAKE_GENERATOR STREQUAL "Xcode")
+        # Configure the apps target to include the cached framework_pch.gch precompiled header file
+        add_dependencies(${PROJECT_NAME} framework_pch_output)
+        target_compile_options(${PROJECT_NAME} PRIVATE
+            "SHELL:$<$<COMPILE_LANGUAGE:CXX>:-Xclang -include-pch -Xclang ${FRAMEWORK_PCH_OUTPUT}>")
+    else()
+        target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
+    endif()
 endif()
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # apps.cpp includes "<category>/<sample>/<sample>.h"

@@ -164,7 +164,14 @@ endif()
     # reuse the framework's precompiled header instead of parsing vulkan.hpp/glm/spdlog again in every sample
     # (a PCH can only be reused when the language flags match, e.g. samples that set CMAKE_CXX_EXTENSIONS OFF cannot)
     if(VKB_USE_PCH AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
-        target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
+        if(CMAKE_GENERATOR STREQUAL "Xcode")
+            # Configure the sample target to include the cached framework_pch.gch precompiled header file
+            add_dependencies(${PROJECT_NAME} framework_pch_output)
+            target_compile_options(${PROJECT_NAME} PRIVATE
+                "SHELL:$<$<COMPILE_LANGUAGE:CXX>:-Xclang -include-pch -Xclang ${FRAMEWORK_PCH_OUTPUT}>")
+        else()
+            target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
+        endif()
     endif()
 
     # # inherit include directories from framework target
