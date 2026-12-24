@@ -507,7 +507,7 @@ if(VKB_USE_PCH)
         PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
     if(CMAKE_GENERATOR STREQUAL "Xcode")
-        # Xcode generator does not support target_precompile_headers( REUSE_FROM ) so generate precompiled headers manually
+        # Xcode generator does not reuse via target_precompile_headers( REUSE_FROM ) so share precompiled headers manually
         set(FRAMEWORK_PCH_CACHE "${CMAKE_CURRENT_BINARY_DIR}/pch_cache")
         set(FRAMEWORK_PCH_OUTPUT "${FRAMEWORK_PCH_CACHE}/$<CONFIG>/framework_pch.gch" CACHE INTERNAL "")
 
@@ -532,7 +532,7 @@ if(VKB_USE_PCH)
         add_custom_target(framework_pch_output
             BYPRODUCTS "${FRAMEWORK_PCH_OUTPUT}"
             DEPENDS framework_pch
-            COMMAND /bin/sh -c "PCH_FILE=$(${PCH_FIND_CMD}); test -n \"$PCH_FILE\" && cp -fp \"$PCH_FILE\" \"$3\""
+            COMMAND /bin/sh -c "set -eu; PCH_FILE=$(${PCH_FIND_CMD}); if [ -z \"$PCH_FILE\" ]; then echo \"Error: no cmake_pch.hxx.gch found under $1/$2\" >&2; exit 1; fi; cp -fp \"$PCH_FILE\" \"$3\""
                     -- "${FRAMEWORK_PCH_CACHE}" "$<CONFIG>" "${FRAMEWORK_PCH_OUTPUT}"
             VERBATIM)
 
